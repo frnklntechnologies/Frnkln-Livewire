@@ -27,7 +27,7 @@ class SearchController extends Controller
     public function search(Request $request): JsonResponse
     {
         $query = trim((string) $request->get('q', ''));
-        if (strlen($query) < 2) {
+        if (mb_strlen($query) < 2) {
             return response()->json([]);
         }
 
@@ -68,15 +68,9 @@ class SearchController extends Controller
         }
 
         $canEdit = $this->canAccess($user, 'users.edit');
-        $trimmedQuery = trim($query);
-        $driver = User::getConnectionResolver()->connection()->getDriverName();
-        $operator = $driver === 'pgsql' ? 'ilike' : 'like';
 
         return User::with('roles')
-            ->where(function ($q) use ($trimmedQuery, $operator) {
-                $q->where('name', $operator, "%{$trimmedQuery}%")
-                    ->orWhere('email', $operator, "%{$trimmedQuery}%");
-            })
+            ->whereSearch(['name', 'email'], $query)
             ->limit(5)
             ->get()
             ->map(fn (User $u) => [
@@ -105,7 +99,7 @@ class SearchController extends Controller
 
         $canEdit = $this->canAccess($user, 'roles.edit');
 
-        return Role::where('name', 'like', "%{$query}%")
+        return Role::query()->whereSearch('name', $query)
             ->limit(5)
             ->get()
             ->map(fn (Role $r) => [
@@ -136,10 +130,7 @@ class SearchController extends Controller
         $isVisualBuilderDefault = filter_var(Setting::getValue('general.enable_visual_builder', true), FILTER_VALIDATE_BOOLEAN)
             && filter_var(Setting::getValue('general.default_visual_builder', false), FILTER_VALIDATE_BOOLEAN);
 
-        return Page::where(function ($q) use ($query) {
-            $q->where('title', 'like', "%{$query}%")
-                ->orWhere('slug', 'like', "%{$query}%");
-        })
+        return Page::query()->whereSearch(['title', 'slug'], $query)
             ->limit(5)
             ->get()
             ->map(fn (Page $p) => [
@@ -168,10 +159,7 @@ class SearchController extends Controller
 
         $canEdit = $this->canAccess($user, 'menus.edit');
 
-        return Menu::where(function ($q) use ($query) {
-            $q->where('name', 'like', "%{$query}%")
-                ->orWhere('location', 'like', "%{$query}%");
-        })
+        return Menu::query()->whereSearch(['name', 'location'], $query)
             ->limit(3)
             ->get()
             ->map(fn (Menu $m) => [
@@ -199,10 +187,7 @@ class SearchController extends Controller
         }
 
         return KanbanTask::with(['column', 'assignees'])
-            ->where(function ($q) use ($query) {
-                $q->where('title', 'like', "%{$query}%")
-                    ->orWhere('description', 'like', "%{$query}%");
-            })
+            ->whereSearch(['title', 'description'], $query)
             ->latest('id')
             ->limit(6)
             ->get()

@@ -25,20 +25,28 @@ $approxWidth = match($width) {
         open: false,
         top: 0,
         left: 0,
+        panel: null,
         toggle() {
-            if (!this.open) {
-                this.updatePos();
+            if (this.open) {
+                this.open = false;
+                return;
             }
-            this.open = !this.open;
+            this.updatePos();
+            this.open = true;
+            // Re-position with the menu's real height once it is rendered (it varies per menu).
+            this.$nextTick(() => this.updatePos());
         },
         updatePos() {
             const rect = this.$refs.trigger.getBoundingClientRect();
             const w = {{ $approxWidth }};
+            const gap = 6;
+            const height = (this.panel && this.panel.offsetHeight) || 180;
             const spaceBelow = window.innerHeight - rect.bottom;
-            if (spaceBelow < 180 && rect.top > 180) {
-                this.top = Math.max(10, rect.top - 180);
+            // Open upwards only when it does not fit below and there is more room above.
+            if (spaceBelow < height + gap + 10 && rect.top > spaceBelow) {
+                this.top = Math.max(10, rect.top - height - gap);
             } else {
-                this.top = rect.bottom + 6;
+                this.top = rect.bottom + gap;
             }
 
             let mode = '{{ $align }}';
@@ -80,6 +88,7 @@ $approxWidth = match($width) {
     <template x-teleport="body">
         <div
             x-show="open"
+            x-init="panel = $el"
             @click.outside="open = false"
             x-transition:enter="transition ease-out duration-150"
             x-transition:enter-start="opacity-0 scale-95"

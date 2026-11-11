@@ -14,25 +14,24 @@ class PostSearchProvider implements SearchProviderInterface
 
     public function search(string $query): array
     {
-        return Post::with('category')
-            ->where('title', 'like', "%{$query}%")
-            ->orWhere('summary', 'like', "%{$query}%")
-            ->orWhere('content', 'like', "%{$query}%")
+        return Post::with('categories')
+            ->whereSearch(['title', 'description', 'content'], $query)
             ->latest('id')
             ->limit(5)
             ->get()
-            ->map(function ($p) {
-                $cat = $p->category?->name ?? 'Sem categoria';
-                $date = $p->published_at ? date('d/m/Y', strtotime($p->published_at)) : date('d/m/Y', strtotime($p->created_at));
+            ->map(function (Post $post): array {
+                $category = $post->categories->first()?->name ?? __('search.no_category');
+                $date = ($post->published_at ?? $post->created_at)?->format('d/m/Y');
+                $isPublished = $post->status === 'published';
 
                 return [
-                    'type' => 'Post do Blog',
-                    'title' => $p->title,
-                    'subtitle' => "Categoria: {$cat} • {$date}",
-                    'url' => route('blog.posts.edit', $p->uuid ?: $p->id),
+                    'type' => __('search.types.blog_post'),
+                    'title' => $post->title,
+                    'subtitle' => implode(' • ', array_filter([__('search.category', ['category' => $category]), $date])),
+                    'url' => route('blog.posts.edit', $post->uuid ?: $post->id),
                     'icon' => 'NewsIcon',
-                    'badge' => $p->status === 'published' ? 'Publicado' : 'Rascunho',
-                    'badge_variant' => $p->status === 'published' ? 'success' : 'secondary',
+                    'badge' => $isPublished ? __('common.published') : __('common.draft'),
+                    'badge_variant' => $isPublished ? 'success' : 'secondary',
                     'category' => 'blog',
                 ];
             })->toArray();

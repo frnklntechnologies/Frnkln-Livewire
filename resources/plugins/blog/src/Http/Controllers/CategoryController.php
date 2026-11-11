@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Plugins\Blog\Models\Category;
 use Plugins\Blog\Tables\CategoriesTable;
+use Plugins\Blog\Tables\PostsTable;
 
 class CategoryController extends Controller
 {
@@ -123,6 +124,9 @@ class CategoryController extends Controller
             'category' => $category,
             'categories' => $categories,
             'lock' => $lockResult['lock'] ?? null,
+            'postsTable' => Gate::allows('blog.posts.view')
+                ? (new PostsTable($request))->forCategory($category)->toArray()
+                : null,
         ]);
     }
 

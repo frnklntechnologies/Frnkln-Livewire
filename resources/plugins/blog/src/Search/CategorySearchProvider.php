@@ -15,18 +15,16 @@ class CategorySearchProvider implements SearchProviderInterface
     public function search(string $query): array
     {
         return Category::withCount('posts')
-            ->where('name', 'like', "%{$query}%")
-            ->orWhere('slug', 'like', "%{$query}%")
-            ->orWhere('description', 'like', "%{$query}%")
+            ->whereSearch(['name', 'slug', 'description'], $query)
             ->limit(5)
             ->get()
-            ->map(fn ($c) => [
-                'type' => 'Categoria do Blog',
-                'title' => $c->name,
-                'subtitle' => "Slug: /{$c->slug} • {$c->posts_count} posts vinculados",
-                'url' => route('blog.categories.edit', $c->uuid ?: $c->id),
+            ->map(fn (Category $category): array => [
+                'type' => __('search.types.blog_category'),
+                'title' => $category->name,
+                'subtitle' => "/{$category->slug}",
+                'url' => route('blog.categories.edit', $category->uuid ?: $category->id),
                 'icon' => 'Folder01Icon',
-                'badge' => "{$c->posts_count} posts",
+                'badge' => __('search.posts_count', ['count' => $category->posts_count]),
                 'badge_variant' => 'info',
                 'category' => 'blog',
             ])->toArray();

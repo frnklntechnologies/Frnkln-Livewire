@@ -1089,7 +1089,7 @@ export default function visualPageBuilder(config) {
         // Media Picker Integration
         openMediaPickerFor(targetType, elementId, subIndex = null) {
             const isMultiple = targetType === 'gallery_add';
-            const mediaType = targetType === 'block_video' ? 'videos' : 'images';
+            const mediaType = targetType === 'block_video' ? 'video' : 'image';
 
             window.dispatchEvent(new CustomEvent('open-media-picker', {
                 detail: {

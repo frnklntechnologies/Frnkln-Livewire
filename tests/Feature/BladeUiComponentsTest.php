@@ -260,3 +260,12 @@ BLADE);
         ->not->toContain('<select')
         ->not->toContain('x-ref="searchInput"');
 });
+
+test('teleported dropdown positions itself with the rendered menu height', function () {
+    $html = Blade::render('<x-ui.dropdown :teleport="true"><x-slot:trigger><button>Open</button></x-slot:trigger><a href="#">Item</a></x-ui.dropdown>');
+
+    expect($html)
+        ->toContain('x-init="panel = $el"')
+        ->toContain('this.panel.offsetHeight')
+        ->not->toContain('rect.top - 180');
+});

@@ -325,6 +325,10 @@ class PostController extends Controller
 
         $postTitle = $post->title;
         $postId = $post->id;
+        $postPaths = array_map(
+            fn (string $url) => parse_url($url, PHP_URL_PATH),
+            [route('blog.posts.edit', $post->uuid ?: $post->id), route('blog.posts.edit', $post->id)],
+        );
         $post->delete();
 
         try {
@@ -350,7 +354,14 @@ class PostController extends Controller
             // Failsafe
         }
 
-        return redirect()->route('blog.posts.index')->with('success', __('blog::blog.flash_post_deleted'));
+        // Stay on the page the delete came from (e.g. a category's posts table), unless it was this post's own edit page.
+        $previous = url()->previous(route('blog.posts.index'));
+        $cameFromDeletedPost = in_array(parse_url($previous, PHP_URL_PATH), $postPaths, true);
+        $redirect = $cameFromDeletedPost || $previous === url()->current()
+            ? redirect()->route('blog.posts.index')
+            : redirect()->to($previous);
+
+        return $redirect->with('success', __('blog::blog.flash_post_deleted'));
     }
 
     public function bulkDestroy(Request $request)

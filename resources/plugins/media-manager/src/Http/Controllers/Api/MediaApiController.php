@@ -57,8 +57,9 @@ class MediaApiController extends Controller
         }
 
         // Filter by type
-        if ($request->has('type') && $request->type !== 'everything') {
-            $mediaQuery->where('type', $request->type);
+        $type = $this->normalizeType($request->string('type')->toString());
+        if ($type !== null) {
+            $mediaQuery->where('type', $type);
         }
 
         // Search
@@ -156,5 +157,25 @@ class MediaApiController extends Controller
                 'max_file_size_mb' => app(ChunkUploadService::class)->getChunkMaxFileSizeMb(),
             ],
         ]);
+    }
+
+    /**
+     * Normalize the requested type filter, accepting plural aliases (e.g. "images").
+     * Returns null when no type filter should be applied.
+     */
+    private function normalizeType(string $type): ?string
+    {
+        $type = strtolower(trim($type));
+
+        if ($type === '' || in_array($type, ['everything', 'all'], true)) {
+            return null;
+        }
+
+        return match ($type) {
+            'images' => 'image',
+            'videos' => 'video',
+            'documents' => 'document',
+            default => $type,
+        };
     }
 }

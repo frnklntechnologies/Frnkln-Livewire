@@ -31,4 +31,5 @@ return [
         'draft' => 'Draft',
         'published' => 'Published',
     ],
+    'posts_in_category' => 'Posts linked to this category.',
 ];

@@ -14,23 +14,22 @@ class MediaSearchProvider implements SearchProviderInterface
 
     public function search(string $query): array
     {
-        return Media::where('name', 'like', "%{$query}%")
-            ->orWhere('file_name', 'like', "%{$query}%")
-            ->orWhere('alt', 'like', "%{$query}%")
+        return Media::query()
+            ->whereSearch(['name', 'alt_text'], $query)
+            ->latest('id')
             ->limit(5)
             ->get()
-            ->map(function ($m) {
-                $ext = strtoupper(pathinfo($m->file_name ?? $m->name, PATHINFO_EXTENSION) ?: $m->mime_type ?? 'ARQUIVO');
-                $size = $m->size ? number_format($m->size / 1024, 1).' KB' : null;
-                $details = array_filter([$ext, $size]);
+            ->map(function (Media $media): array {
+                $extension = strtoupper(pathinfo($media->name ?: (string) $media->path, PATHINFO_EXTENSION) ?: (string) $media->mime_type);
+                $size = $media->size ? number_format($media->size / 1024, 1).' KB' : null;
 
                 return [
-                    'type' => 'Mídia',
-                    'title' => $m->name,
-                    'subtitle' => implode(' • ', $details),
-                    'url' => route('media.index').'?search='.urlencode($m->name),
+                    'type' => __('search.types.media'),
+                    'title' => $media->name,
+                    'subtitle' => implode(' • ', array_filter([$extension, $size])),
+                    'url' => route('media.index', ['search' => $media->name]),
                     'icon' => 'Image01Icon',
-                    'badge' => $ext,
+                    'badge' => $extension ?: __('search.types.media'),
                     'badge_variant' => 'secondary',
                     'category' => 'media',
                 ];

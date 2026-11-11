@@ -1,6 +1,7 @@
 @props([
     'category',
     'categories' => [],
+    'postsTable' => null,
 ])
 
 @php
@@ -123,5 +124,20 @@
                 </x-ui.card>
             </div>
         </form>
+
+        {{-- Posts of this category --}}
+        @if($postsTable)
+            {{-- Same 4-column grid as the form, so the table lines up with the main (left) column --}}
+            <div class="mt-6 grid gap-6 lg:grid-cols-4">
+                <div class="lg:col-span-3 min-w-0 space-y-3">
+                    <x-heading
+                        variant="small"
+                        :title="__('blog::posts.title')"
+                        :description="__('blog::categories.posts_in_category')" />
+
+                    <x-smart-table :table="$postsTable" wrap-in-card />
+                </div>
+            </div>
+        @endif
     </div>
 </x-layouts.app>

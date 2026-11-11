@@ -462,6 +462,38 @@ test('media api index endpoint can query by folder identifier', function () {
     expect(collect($response->json('media.data'))->pluck('id'))->toContain($subMedia->id);
 });
 
+test('media api index endpoint accepts plural type aliases when filtering by folder', function (string $type) {
+    $folder = Folder::create([
+        'user_id' => $this->user->id,
+        'name' => 'Gallery',
+    ]);
+
+    $image = Media::create([
+        'user_id' => $this->user->id,
+        'media_folder_id' => $folder->id,
+        'name' => 'photo.jpg',
+        'path' => 'media/photo.jpg',
+        'mime_type' => 'image/jpeg',
+        'size' => 2048,
+        'type' => 'image',
+    ]);
+
+    $response = $this->actingAs($this->user)
+        ->get(route('media.api.index', ['folder_id' => $folder->uuid, 'type' => $type]));
+
+    $response->assertOk();
+    expect(collect($response->json('media.data'))->pluck('id')->all())->toBe([$image->id]);
+})->with(['image', 'images']);
+
+test('media picker callers send singular media types', function () {
+    $builderScript = file_get_contents(resource_path('dashboard/js/components/visual-page-builder.js'));
+    $profileView = file_get_contents(resource_path('dashboard/views/pages/account/profile.blade.php'));
+
+    expect($builderScript)->not->toContain("'videos' : 'images'")
+        ->and($profileView)->not->toContain('callback: (selected)')
+        ->and($profileView)->toContain('onSelect: (url)');
+});
+
 test('user can force delete a soft deleted folder by uuid', function () {
     Permission::firstOrCreate(['name' => 'media.folders.force_delete']);
     $this->user->givePermissionTo('media.folders.force_delete');

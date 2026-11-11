@@ -8,6 +8,7 @@ use Frnkln\Tables\Filters\Filter;
 use Frnkln\Tables\TableAbstract;
 use Frnkln\Tables\Traits\HasEditLock;
 use Illuminate\Database\Eloquent\Builder;
+use Plugins\Blog\Models\Category;
 use Plugins\Blog\Models\Post;
 
 class PostsTable extends TableAbstract
@@ -20,9 +21,32 @@ class PostsTable extends TableAbstract
 
     protected int $perPage = 10;
 
+    /** When set, only posts linked to this category are listed (category edit page). */
+    protected ?int $categoryId = null;
+
+    /**
+     * Limit the table to the posts of one category.
+     */
+    public function forCategory(Category $category): static
+    {
+        $this->categoryId = $category->id;
+
+        return $this;
+    }
+
+    public function id(): string
+    {
+        return $this->categoryId === null ? parent::id() : 'CategoryPostsTable';
+    }
+
     public function query(): Builder
     {
-        return Post::query()->with(['author', 'categories', 'tags']);
+        return Post::query()
+            ->with(['author', 'categories', 'tags'])
+            ->when($this->categoryId !== null, fn (Builder $query) => $query->whereHas(
+                'categories',
+                fn (Builder $categories) => $categories->where('blog_categories.id', $this->categoryId),
+            ));
     }
 
     public function columns(): array

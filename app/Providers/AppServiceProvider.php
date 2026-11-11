@@ -14,10 +14,12 @@ use App\Services\MailConfiguratorService;
 use App\Services\NotificationService;
 use App\Services\SettingsService;
 use App\Services\UiBlocksRegistry;
+use App\Support\SearchQuery;
 use Carbon\CarbonImmutable;
 use Frnkln\Core\Frnkln;
 use Frnkln\Themes\ThemeManager;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
@@ -103,6 +105,12 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->configureFrontendAssets();
+
+        // Case- and accent-insensitive search used by the global search and plugin search providers.
+        EloquentBuilder::macro('whereSearch', function (array|string $columns, string $term): EloquentBuilder {
+            /** @var EloquentBuilder $this */
+            return SearchQuery::apply($this, $columns, $term);
+        });
     }
 
     /**

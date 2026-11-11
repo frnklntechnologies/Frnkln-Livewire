@@ -5,6 +5,8 @@
  */
 export default function mediaPicker(config) {
     const t = (key) => config.i18n?.[key] ?? key;
+    const typeAliases = { images: 'image', videos: 'video', documents: 'document', all: 'everything' };
+    const normalizeType = (type) => typeAliases[type] ?? (type || 'everything');
 
     return {
         adminDir: config.adminDir,
@@ -21,7 +23,7 @@ export default function mediaPicker(config) {
         uploading: false,
         uploadName: '',
         search: '',
-        filterType: config.filterType,
+        filterType: normalizeType(config.filterType),
         viewMode: 'grid',
         isDragging: false,
         maxUploadSizeMb: 10,
@@ -68,7 +70,7 @@ export default function mediaPicker(config) {
                 if (e.detail && (!e.detail.id || e.detail.id === config.pickerId)) {
                     this.onSelectCallback = e.detail.onSelect || null;
                     if (e.detail.type) {
-                        this.filterType = e.detail.type;
+                        this.filterType = normalizeType(e.detail.type);
                     }
                     if (typeof e.detail.multiple !== 'undefined') {
                         this.isMultiple = Boolean(e.detail.multiple);

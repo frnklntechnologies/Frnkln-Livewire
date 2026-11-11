@@ -31,4 +31,5 @@ return [
         'draft' => 'Rascunho',
         'published' => 'Publicado',
     ],
+    'posts_in_category' => 'Posts vinculados a esta categoria.',
 ];

@@ -70,10 +70,10 @@
                                             size="sm"
                                             @click="$dispatch('open-media-picker', {
                                                 multiple: false,
-                                                types: ['image'],
-                                                callback: (selected) => {
-                                                    if (selected && selected.length > 0) {
-                                                        avatar = selected[0].url;
+                                                type: 'image',
+                                                onSelect: (url) => {
+                                                    if (url) {
+                                                        avatar = url;
                                                     }
                                                 }
                                             })"

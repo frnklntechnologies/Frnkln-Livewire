@@ -15,19 +15,17 @@ class SliderSearchProvider implements SearchProviderInterface
     public function search(string $query): array
     {
         return Slider::withCount('items')
-            ->where('name', 'like', "%{$query}%")
-            ->orWhere('key', 'like', "%{$query}%")
-            ->orWhere('description', 'like', "%{$query}%")
+            ->whereSearch(['name', 'key', 'description'], $query)
             ->limit(5)
             ->get()
-            ->map(fn ($s) => [
-                'type' => 'Slider',
-                'title' => $s->name,
-                'subtitle' => "Chave: [slider alias=\"{$s->key}\"] • {$s->items_count} slides",
-                'url' => route('slider.edit', $s->uuid ?: $s->id),
+            ->map(fn (Slider $slider): array => [
+                'type' => __('search.types.slider'),
+                'title' => $slider->name,
+                'subtitle' => __('search.slider_key', ['key' => $slider->key]).' • '.__('search.slides_count', ['count' => $slider->items_count]),
+                'url' => route('slider.edit', $slider->uuid ?: $slider->id),
                 'icon' => 'GalleryThumbnailsIcon',
-                'badge' => $s->status === 'published' ? 'Publicado' : 'Rascunho',
-                'badge_variant' => $s->status === 'published' ? 'success' : 'secondary',
+                'badge' => $slider->status === 'published' ? __('common.published') : __('common.draft'),
+                'badge_variant' => $slider->status === 'published' ? 'success' : 'secondary',
                 'category' => 'slider',
             ])->toArray();
     }
