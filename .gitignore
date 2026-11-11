@@ -21,3 +21,7 @@ Homestead.yaml
 
 # Local, per-developer Claude Code settings
 /.claude/settings.local.json
+
+# Local packaging scripts
+/create-clean-zip.bat
+/create-clean-zip.ps1
