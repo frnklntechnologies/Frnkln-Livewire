@@ -5,6 +5,8 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Services\PageRendererService;
 use App\Services\UiBlocksRegistry;
+use Frnkln\Themes\Blocks\ThemeBlockCatalog;
+use Frnkln\Themes\ThemeManager;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ViewErrorBag;
 use Plugins\Blog\Models\Post;
@@ -38,9 +40,22 @@ test('consora is the default theme', function () {
     expect(config('frnkln.themes.default'))->toBe('consora');
 });
 
-test('the dataset covers every registered consora block', function () {
-    expect(collect(ConsoraBlocks::definitions())->pluck('type')->sort()->values()->all())
+test('the dataset covers every block in the consora blocks folder, all of them valid', function () {
+    $theme = app(ThemeManager::class)->get('consora');
+
+    expect($theme['blocks_errors'] ?? [])->toBe([])
+        ->and(collect(app(ThemeBlockCatalog::class)->blocks('consora'))->pluck('type')->sort()->values()->all())
         ->toBe(collect(CONSORA_BLOCK_TYPES)->sort()->values()->all());
+});
+
+test('consora blocks are discovered from the theme folder and use the icons option set', function () {
+    $block = app(UiBlocksRegistry::class)->getBlock('consora/features');
+    $iconField = collect($block['fields'][0]['fields'])->firstWhere('key', 'icon');
+
+    expect($block['view'])->toBe('consora-blocks::features.view')
+        ->and($block['strictProps'])->toBeTrue()
+        ->and($iconField['options'])->toBe(Consora::iconOptions())
+        ->and(ConsoraBlocks::defaults('hero')['slides'][0]['image'])->toStartWith('/vendor/themes/consora/img/');
 });
 
 test('every consora block is registered as a view-backed theme section with translated labels', function (string $type) {

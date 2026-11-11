@@ -85,6 +85,9 @@ class PageBuilderController extends Controller
             'registeredBlocks' => app(UiBlocksRegistry::class)->getBlocks(),
             'lock' => $lockResult['lock'] ?? null,
             'activeTheme' => $activeTheme,
+            'installedThemes' => collect($themeManager->all())
+                ->map(fn (array $theme, string $id): string => (string) ($theme['manifest']['name'] ?? $id))
+                ->all(),
             'themeMode' => $themeMode,
             'themeManifest' => $activeManifest['manifest'] ?? null,
             'theme' => $this->themeContextService->getThemeSettings(),

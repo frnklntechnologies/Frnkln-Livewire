@@ -1,0 +1,38 @@
+{
+    "icon": "Building03Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nosso negócio floresce",
+        "heading": "Impulsionando o progresso com\niniciativas de alcance global",
+        "text": "Trabalhamos com organizações que olham para frente e apoiamos iniciativas com impacto mensurável. Unimos visão estratégica, decisões orientadas por dados e foco no longo prazo para transformar desafios complexos em oportunidades sustentáveis.",
+        "buttonText": "Saiba mais",
+        "buttonUrl": "/sobre-nos",
+        "image": "{theme_assets}/img/consulting/business/thumb-1.png"
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "text",
+            "type": "textarea"
+        },
+        {
+            "key": "buttonText",
+            "type": "text"
+        },
+        {
+            "key": "buttonUrl",
+            "type": "url"
+        },
+        {
+            "key": "image",
+            "type": "image"
+        }
+    ]
+}

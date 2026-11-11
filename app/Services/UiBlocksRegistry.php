@@ -40,7 +40,9 @@ class UiBlocksRegistry
      *  - `fields`: inspector schema edited by the generic inspector (text, textarea, url, number, select,
      *    toggle, image, slider, repeater with nested `fields`);
      *  - `section`: true when the view renders a complete page section, so a section holding only such
-     *    blocks is output without the builder's own section/row/column wrappers.
+     *    blocks is output without the builder's own section/row/column wrappers;
+     *  - `strictProps`: true to drop saved props that are neither default props nor fields before rendering
+     *    (always set for theme blocks, see Frnkln\Themes\Blocks\ThemeBlockCatalog).
      *
      * @param  array<string, mixed>  $block
      */
@@ -114,6 +116,25 @@ class UiBlocksRegistry
     }
 
     /**
+     * Whether a saved block belongs to a theme (any namespace other than `core/` and `plugin/`).
+     */
+    public static function isThemeBlockType(string $type): bool
+    {
+        $namespace = strstr($type, '/', true);
+
+        return $namespace !== false && $namespace !== '' && ! in_array($namespace, ['core', 'plugin'], true);
+    }
+
+    /**
+     * Whether a saved theme block can no longer be rendered (its theme is not active or no longer ships it).
+     * Its data stays in the page so it comes back when the theme is reactivated.
+     */
+    public function isUnavailable(string $type): bool
+    {
+        return self::isThemeBlockType($type) && $this->getBlock($type) === null;
+    }
+
+    /**
      * Whether the block renders a whole page section through its own view.
      */
     public function isSectionBlock(string $type): bool
@@ -139,7 +160,14 @@ class UiBlocksRegistry
             return null;
         }
 
-        $props = array_replace((array) ($block['defaultProps'] ?? []), $props);
+        $defaults = (array) ($block['defaultProps'] ?? []);
+
+        if (! empty($block['strictProps'])) {
+            $allowedKeys = array_merge(array_keys($defaults), array_column((array) ($block['fields'] ?? []), 'key'));
+            $props = array_intersect_key($props, array_flip($allowedKeys));
+        }
+
+        $props = array_replace($defaults, $props);
 
         return view($view, array_merge($context, ['props' => $props, 'blockType' => $type]))->render();
     }

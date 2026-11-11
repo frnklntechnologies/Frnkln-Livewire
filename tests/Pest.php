@@ -1,5 +1,6 @@
 <?php
 
+use Frnkln\Themes\Blocks\ThemeBlockCatalog;
 use Frnkln\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\View;
@@ -67,4 +68,5 @@ function useTheme(string $themeId): void
     View::replaceNamespace('website', resource_path("themes/{$themeId}/resources/views"));
     View::getFinder()->flush();
     $themeManager->registerActiveProvider();
+    app(ThemeBlockCatalog::class)->register($themeId);
 }

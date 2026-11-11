@@ -40,7 +40,32 @@ Blade Component / View ('{plugin}::components.{bloco}') com 100% de Paridade Vis
 
 ---
 
-## 2. Registro no Backend (`ServiceProvider`)
+## 1.1 Blocos de TEMA: pasta `blocks/` descoberta pelo core (obrigatório)
+
+Elementos de um tema **não** são registrados em PHP pelo tema. Cada elemento é uma pasta autocontida, e o core descobre, valida e registra somente os blocos do tema **ativo**:
+
+```
+resources/themes/{tema}/
+├── theme.json                 "supports": ["builder-blocks"]   ← o tema declara a capacidade
+└── blocks/
+    ├── options.json           (opcional) conjuntos de opções: { "icons": [ { "value": "x", "label": "X" } ] }
+    └── {bloco}/               nome kebab-case (^[a-z0-9][a-z0-9-]*$)
+        ├── block.json         só dados: name?, description?, icon, section, defaultProps, fields
+        └── view.blade.php     renderizada com $props (site público e iframe do builder)
+```
+
+- O core deriva `type` = `{tema}/{bloco}`, `category` = `theme` e `view` = `{tema}-blocks::{bloco}.view`. Chaves desconhecidas no `block.json` (inclusive `type`, `view`, `category`) invalidam o bloco.
+- `name`/`description` padrão: `{tema}::blocks.{bloco_snake}.name|description`; `label` de campo padrão: `{tema}::blocks.fields.{key_snake}`.
+- Todo campo precisa de entrada em `defaultProps`; tipos aceitos: text, textarea, url, number, select, toggle, image, slider, category, repeater (itens sem repeater aninhado).
+- `"options": "icons"` usa um conjunto nomeado: registrado pelo provider do tema (`ThemeBlockCatalog::registerOptionSet('{tema}', 'icons', fn () => [...])`) ou declarado em `blocks/options.json`.
+- `{theme_assets}` nos defaults vira `/vendor/themes/{tema}`.
+- Props salvas que não são `defaultProps` nem campos são descartadas antes de renderizar (`strictProps`). A view continua responsável por escapar (`{{ }}`) e sanitizar URLs.
+- Pastas com symlink, JSON inválido, manifestos > 256 KB ou sem `view.blade.php` são ignorados um a um e registrados em log. Diagnóstico: `php artisan frnkln:theme:blocks {tema}` (reconstrói o manifesto e lista erros; exit 1 se houver).
+- Presets de página: `app(ThemeBlockCatalog::class)->pageContent('{tema}', ['hero', ['cta', [...props]]])`.
+
+---
+
+## 2. Registro no Backend (`ServiceProvider`) — blocos de PLUGIN
 
 No `ServiceProvider` do plugin, utilize o `UiBlocksRegistry` e `ShortcodeManager`:
 1. **Compartilhar dados reais** com o builder (`$registry->register(...)`).

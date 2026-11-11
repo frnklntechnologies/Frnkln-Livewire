@@ -18,8 +18,10 @@ A standard Frnkln theme is structured as follows:
 
 ```
 resources/themes/{theme-id}/
-├── theme.json                  # Theme metadata manifest
+├── theme.json                  # Theme metadata manifest ("supports": ["builder-blocks"] to ship builder blocks)
 ├── screenshot.png              # Theme preview thumbnail (PNG)
+├── blocks/                     # Visual Builder blocks, one folder each: {name}/block.json + {name}/view.blade.php
+│                               # (discovered by the core; see frnkln-builder-element-development §1.1)
 ├── routes/
 │   └── web.php                 # Theme-specific web routes (e.g. custom landing pages)
 ├── resources/

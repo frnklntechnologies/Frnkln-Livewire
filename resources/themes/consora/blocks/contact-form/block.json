@@ -1,0 +1,44 @@
+{
+    "icon": "Mail01Icon",
+    "section": true,
+    "defaultProps": {
+        "text": "Com mais de 25 anos de experiência,\nunimos conhecimento e inovação para\nentregar soluções de impacto sob medida\npara cada cliente.",
+        "video": "{theme_assets}/videos/paperplane.mp4",
+        "personName": "Sérgio Gonçalves",
+        "personRole": "CEO e fundador",
+        "heading": "Ajudamos empresas a\ncrescer sem limites",
+        "buttonText": "Quero uma consultoria",
+        "privacyText": "Usamos seus dados apenas para responder ao seu contato. Veja nossa política de privacidade."
+    },
+    "fields": [
+        {
+            "key": "text",
+            "type": "textarea"
+        },
+        {
+            "key": "video",
+            "type": "text",
+            "help": "consora::blocks.fields.video_help"
+        },
+        {
+            "key": "personName",
+            "type": "text"
+        },
+        {
+            "key": "personRole",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "buttonText",
+            "type": "text"
+        },
+        {
+            "key": "privacyText",
+            "type": "textarea"
+        }
+    ]
+}

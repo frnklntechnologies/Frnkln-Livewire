@@ -1,0 +1,59 @@
+{
+    "icon": "HelpCircleIcon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Perguntas frequentes",
+        "heading": "Decisões complexas,\nrespostas simples.",
+        "category": "",
+        "limit": 8,
+        "emptyText": "Nenhuma pergunta cadastrada ainda.",
+        "supportTitle": "Ainda tem alguma\ndúvida?",
+        "supportList": "Diagnóstico inicial sem custo\nResposta em até um dia útil\nAtendimento por especialistas\nProposta clara e sem surpresas",
+        "supportButtonText": "Agende uma conversa gratuita",
+        "supportButtonUrl": "/contato"
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "category",
+            "type": "text",
+            "label": "consora::blocks.fields.faq_category",
+            "help": "consora::blocks.fields.faq_category_help"
+        },
+        {
+            "key": "limit",
+            "type": "number",
+            "label": "consora::blocks.fields.faq_limit"
+        },
+        {
+            "key": "emptyText",
+            "type": "text"
+        },
+        {
+            "key": "supportTitle",
+            "type": "textarea"
+        },
+        {
+            "key": "supportList",
+            "type": "textarea",
+            "label": "consora::blocks.fields.checklist"
+        },
+        {
+            "key": "supportButtonText",
+            "type": "text",
+            "label": "consora::blocks.fields.button_text"
+        },
+        {
+            "key": "supportButtonUrl",
+            "type": "url",
+            "label": "consora::blocks.fields.button_url"
+        }
+    ]
+}

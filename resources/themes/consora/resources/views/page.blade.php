@@ -17,7 +17,7 @@
         <x-builder.renderer :content="$page['builder_content']" :sliders="$sliders ?? []" />
     @else
         @unless($withoutLayout)
-            @include('website::blocks.page-title', ['props' => [
+            @include('consora-blocks::page-title.view', ['props' => [
                 'title' => $page['title'] ?? '',
                 'subtitle' => $page['description'] ?? null,
             ]])

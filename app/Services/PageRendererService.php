@@ -43,6 +43,12 @@ class PageRendererService
      */
     protected function renderSection(array $section): string
     {
+        $types = ThemeSwitchImpactService::blockTypes(['sections' => [$section]]);
+        $registry = app(UiBlocksRegistry::class);
+        if ($types !== [] && array_all($types, fn (string $type): bool => $registry->isUnavailable($type))) {
+            return '';
+        }
+
         $settings = $section['settings'] ?? [];
         $styles = [];
 

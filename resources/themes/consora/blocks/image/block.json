@@ -1,0 +1,18 @@
+{
+    "icon": "Image02Icon",
+    "section": true,
+    "defaultProps": {
+        "image": "{theme_assets}/img/finance/banner/banner-bg-2.jpg",
+        "alt": ""
+    },
+    "fields": [
+        {
+            "key": "image",
+            "type": "image"
+        },
+        {
+            "key": "alt",
+            "type": "text"
+        }
+    ]
+}

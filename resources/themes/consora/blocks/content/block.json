@@ -1,0 +1,29 @@
+{
+    "icon": "TextFontIcon",
+    "section": true,
+    "defaultProps": {
+        "tag": "",
+        "heading": "Introdução",
+        "body": "<p>Escreva aqui o conteúdo da seção. Você pode usar <strong>negrito</strong>, <em>itálico</em>, links e listas.</p>",
+        "image": ""
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "text"
+        },
+        {
+            "key": "body",
+            "type": "textarea",
+            "help": "consora::blocks.fields.body_help"
+        },
+        {
+            "key": "image",
+            "type": "image"
+        }
+    ]
+}

@@ -35,7 +35,7 @@
                     <h2 class="tp-cn-contact-title" data-text-split data-letters-fade-in>{{ Consora::lines($props['heading'] ?? '') }}</h2>
                     @if($formAction)
                         <div class="tp-cn-contact-input-box tp-fade-anim" data-fade-from="right">
-                            @include('website::blocks.partials.form-feedback')
+                            @include('website::partials.form-feedback')
                             <form action="{{ $formAction }}" method="post">
                                 @csrf
                                 <input type="text" name="_hp_contact_check" value="" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">

@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Platform;
 
 use App\Http\Controllers\Concerns\LogsAuditEvents;
 use App\Http\Controllers\Controller;
+use App\Services\ThemeSwitchImpactService;
 use Frnkln\Themes\ThemeManager;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
@@ -48,6 +50,18 @@ class ThemesController extends Controller
             'themes' => $themes,
             'activeTheme' => $activeThemeId,
         ]);
+    }
+
+    /**
+     * What activating the theme would hide: builder pages with theme blocks the theme does not ship.
+     */
+    public function impact(string $id, ThemeSwitchImpactService $impact): JsonResponse
+    {
+        $this->authorizeThemesManage();
+
+        abort_if(! preg_match('/^[a-z0-9][a-z0-9\-]*$/', $id) || ! $this->themeManager->has($id), 404);
+
+        return response()->json($impact->forTheme($id));
     }
 
     public function activate(string $id): RedirectResponse

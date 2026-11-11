@@ -1,0 +1,28 @@
+{
+    "icon": "Image02Icon",
+    "section": true,
+    "defaultProps": {
+        "heading": "Escala com propósito para quem\ninova em ritmo acelerado",
+        "buttonText": "Agende uma reunião",
+        "buttonUrl": "/contato",
+        "image": "{theme_assets}/img/consulting/business/item-thumb.jpg"
+    },
+    "fields": [
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "buttonText",
+            "type": "text"
+        },
+        {
+            "key": "buttonUrl",
+            "type": "url"
+        },
+        {
+            "key": "image",
+            "type": "image"
+        }
+    ]
+}

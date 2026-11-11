@@ -1,0 +1,91 @@
+{
+    "icon": "Briefcase01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nossos serviços",
+        "heading": "Apoiamos quem ousa\nconquistar o extraordinário",
+        "text": "Consultoria estratégica, financeira e de tecnologia para empresas que querem crescer com segurança, eficiência e visão de futuro.",
+        "buttonText": "Ver todos os serviços",
+        "buttonUrl": "/servicos",
+        "items": [
+            {
+                "icon": "coins",
+                "title": "Consultoria financeira",
+                "text": "Planejamento, controle e estratégia financeira\npara empresas, famílias e investidores.",
+                "image": "{theme_assets}/img/consulting/service/service-thumb-1.jpg",
+                "url": "/servicos",
+                "linkText": "Saiba mais"
+            },
+            {
+                "icon": "document",
+                "title": "Auditoria e conformidade",
+                "text": "Processos revisados, riscos mapeados e controles\nque dão segurança às suas decisões.",
+                "image": "{theme_assets}/img/consulting/service/service-thumb-2.jpg",
+                "url": "/servicos",
+                "linkText": "Saiba mais"
+            },
+            {
+                "icon": "chart",
+                "title": "Dados e inteligência artificial",
+                "text": "Indicadores, automação e IA aplicados ao\nnegócio para decidir melhor e mais rápido.",
+                "image": "{theme_assets}/img/consulting/service/service-thumb-3.jpg",
+                "url": "/servicos",
+                "linkText": "Saiba mais"
+            }
+        ]
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "text",
+            "type": "textarea"
+        },
+        {
+            "key": "buttonText",
+            "type": "text"
+        },
+        {
+            "key": "buttonUrl",
+            "type": "url"
+        },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                {
+                    "key": "icon",
+                    "type": "select",
+                    "options": "icons"
+                },
+                {
+                    "key": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "text",
+                    "type": "textarea"
+                },
+                {
+                    "key": "image",
+                    "type": "image"
+                },
+                {
+                    "key": "url",
+                    "type": "url"
+                },
+                {
+                    "key": "linkText",
+                    "type": "text"
+                }
+            ]
+        }
+    ]
+}

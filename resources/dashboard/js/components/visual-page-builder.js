@@ -13,6 +13,7 @@ export default function visualPageBuilder(config) {
         categories: config.categories || [],
         blogPosts: config.blogPosts || [],
         activeTheme: config.activeTheme || 'default',
+        installedThemes: config.installedThemes || {},
         themeMode: config.themeMode || 'light',
         saveUrl: config.saveUrl,
         blockPreviewUrl: config.blockPreviewUrl || '',
@@ -1463,7 +1464,26 @@ export default function visualPageBuilder(config) {
 
         getBlockMetaName(type) {
             const found = this.registeredBlocks.find(b => b.type === type);
-            return found ? found.name : type.replace('core/', '').replace('plugin/', '');
+            if (found) return found.name;
+            if (this.isUnavailableBlock(type)) {
+                const [themeId, name] = type.split('/');
+                const label = name.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+                return `${label} (${this.installedThemes[themeId] || themeId})`;
+            }
+            return type.replace('core/', '').replace('plugin/', '');
+        },
+
+        // Theme blocks (`{theme}/{block}`) whose theme is not active or no longer ships them: data kept, not rendered.
+        isUnavailableBlock(type) {
+            const namespace = String(type || '').split('/')[0];
+            return namespace !== '' && namespace !== 'core' && namespace !== 'plugin' && !this.getRegisteredBlockMeta(type);
+        },
+        unavailableBlockMessage(type) {
+            const themeId = String(type || '').split('/')[0];
+            const themeName = this.installedThemes[themeId];
+            return themeName && themeId !== this.activeTheme
+                ? t('unavailable_theme_block').replace(':theme', themeName)
+                : t('unavailable_block');
         },
 
         getBlockCategoryLabel(type) {

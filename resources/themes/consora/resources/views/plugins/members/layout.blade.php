@@ -11,7 +11,7 @@
 ])
 
 @section('content')
-    @include('website::blocks.page-title', ['props' => ['title' => $title ?? '', 'subtitle' => $subtitle ?? null]])
+    @include('consora-blocks::page-title.view', ['props' => ['title' => $title ?? '', 'subtitle' => $subtitle ?? null]])
 
     @yield('member')
 @endsection

@@ -22,6 +22,28 @@
             themeToDelete: null,
             isActivating: false,
             isDeleting: false,
+            impact: null,
+            impactLoading: false,
+            impactFailed: false,
+            impactUrl: @js(route('themes.impact', ['id' => '__ID__'])),
+
+            async openActivate(theme) {
+                this.themeToActivate = theme;
+                this.impact = null;
+                this.impactFailed = false;
+                this.impactLoading = true;
+
+                try {
+                    const result = await window.http.get(this.impactUrl.replace('__ID__', encodeURIComponent(theme.id)));
+                    if (this.themeToActivate?.id === theme.id) {
+                        this.impact = result;
+                    }
+                } catch (error) {
+                    this.impactFailed = true;
+                } finally {
+                    this.impactLoading = false;
+                }
+            },
 
             setViewMode(mode) {
                 this.viewMode = mode;
@@ -152,7 +174,7 @@
                                         <x-ui.button
                                             size="sm"
                                             type="button"
-                                            @click="themeToActivate = {{ json_encode($theme) }}"
+                                            @click="openActivate({{ json_encode($theme) }})"
                                            
                                         >
                                             <x-hugeicons-tick-02 class="h-3.5 w-3.5" />
@@ -213,7 +235,7 @@
                                                     <x-ui.button
                                                         size="sm"
                                                         type="button"
-                                                        @click="themeToActivate = {{ json_encode($theme) }}"
+                                                        @click="openActivate({{ json_encode($theme) }})"
                                                        
                                                     >
                                                         <x-hugeicons-tick-02 class="h-3.5 w-3.5" />
@@ -296,6 +318,44 @@
                             </p>
                         </div>
                     </div>
+
+                    {{-- Theme blocks the selected theme does not ship (they stay saved but stop rendering) --}}
+                    <template x-if="impactLoading">
+                        <p class="flex items-center gap-2 text-xs text-muted-foreground">
+                            <x-hugeicons-loading-03 class="h-3.5 w-3.5 animate-spin" />
+                            <span>{{ __('themes.impact.checking') }}</span>
+                        </p>
+                    </template>
+
+                    <template x-if="impactFailed">
+                        <x-ui.alert variant="muted">
+                            <x-hugeicons-alert-circle class="h-4 w-4" />
+                            <x-ui.alert-description>{{ __('themes.impact.failed') }}</x-ui.alert-description>
+                        </x-ui.alert>
+                    </template>
+
+                    <template x-if="impact && impact.blocks > 0">
+                        <x-ui.alert variant="warning">
+                            <x-hugeicons-alert-02 class="h-4 w-4" />
+                            <x-ui.alert-title class="line-clamp-none">
+                                <span x-text="@js(__('themes.impact.title')).replace(':blocks', impact.blocks).replace(':pages', impact.pages_count)"></span>
+                            </x-ui.alert-title>
+                            <x-ui.alert-description class="space-y-2 text-xs">
+                                <p>{{ __('themes.impact.description') }}</p>
+                                <ul class="max-h-40 space-y-1 overflow-y-auto">
+                                    <template x-for="page in impact.pages" :key="page.url">
+                                        <li class="flex items-center justify-between gap-3">
+                                            <a :href="page.url" class="truncate font-medium text-foreground underline-offset-2 hover:underline" x-text="page.title"></a>
+                                            <span class="shrink-0" x-text="@js(__('themes.impact.blocks_count')).replace(':count', page.blocks)"></span>
+                                        </li>
+                                    </template>
+                                </ul>
+                                <template x-if="impact.pages_count > impact.pages.length">
+                                    <p x-text="@js(__('themes.impact.more_pages')).replace(':count', impact.pages_count - impact.pages.length)"></p>
+                                </template>
+                            </x-ui.alert-description>
+                        </x-ui.alert>
+                    </template>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 px-1 pb-1">

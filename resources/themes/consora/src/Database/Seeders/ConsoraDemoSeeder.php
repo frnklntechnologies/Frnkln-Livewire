@@ -105,7 +105,7 @@ class ConsoraDemoSeeder extends Seeder
      */
     private function blockDefaults(string $name): array
     {
-        return collect(ConsoraBlocks::definitions())->firstWhere('type', "consora/{$name}")['defaultProps'] ?? [];
+        return ConsoraBlocks::defaults($name);
     }
 
     private function image(string $name, string $bundled): string

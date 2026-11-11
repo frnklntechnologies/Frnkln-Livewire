@@ -172,6 +172,12 @@ return [
 
     'builder' => [
         'title' => 'Visual Builder',
+        'unavailable' => [
+            'title' => 'Bloco indisponível',
+            'inactive_theme' => 'Pertence ao tema :theme, que não está ativo. O conteúdo continua salvo e volta a aparecer se o tema for reativado; enquanto isso, ele não é exibido no site.',
+            'missing' => 'Este bloco não existe no tema ativo e não é exibido no site. O conteúdo continua salvo.',
+            'remove' => 'Remover bloco',
+        ],
         'search_placeholder' => 'Pesquisar bloco...',
         'browse_all' => 'Ver todos os blocos',
         'back_to_pages' => 'Voltar para Páginas',

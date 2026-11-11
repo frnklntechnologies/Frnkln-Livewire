@@ -14,6 +14,7 @@ use Frnkln\Console\Commands\ListThemesCommand;
 use Frnkln\Console\Commands\MakeCrudCommand;
 use Frnkln\Console\Commands\PublishPluginAssetsCommand;
 use Frnkln\Console\Commands\PublishThemeAssetsCommand;
+use Frnkln\Console\Commands\ThemeBlocksCommand;
 use Frnkln\Console\Commands\ValidatePluginCommand;
 use Frnkln\Core\Frnkln;
 use Frnkln\Dashboard\DashboardWidgetManager;
@@ -79,6 +80,7 @@ class FrnklnServiceProvider extends ServiceProvider
                 ActivateThemeCommand::class,
                 PublishThemeAssetsCommand::class,
                 DeleteThemeCommand::class,
+                ThemeBlocksCommand::class,
                 MakeCrudCommand::class,
                 EncryptSettingsCommand::class,
             ]);

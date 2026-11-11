@@ -1,0 +1,69 @@
+{
+    "icon": "UserGroupIcon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Quem somos",
+        "heading": "Inspirando inovação e impulsionando o\ncrescimento com planos sob medida",
+        "text": "Na Consora, transformamos ideias em resultados. Somos uma consultoria que olha para frente e ajuda empresas a prosperar em um mercado em constante mudança, com estratégia, gestão e tecnologia trabalhando juntas.",
+        "image": "{theme_assets}/img/finance/about/about-1.jpg",
+        "secondImage": "{theme_assets}/img/finance/about/about-2.jpg",
+        "facts": [
+            {
+                "number": "50",
+                "suffix": "+",
+                "text": "Especialistas apaixonados pelo que fazem."
+            },
+            {
+                "number": "15",
+                "suffix": "+",
+                "text": "Setores atendidos no Brasil e no exterior."
+            },
+            {
+                "number": "20",
+                "suffix": "+",
+                "text": "Anos ajudando empresas a prosperar."
+            }
+        ]
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "text",
+            "type": "textarea"
+        },
+        {
+            "key": "image",
+            "type": "image"
+        },
+        {
+            "key": "secondImage",
+            "type": "image"
+        },
+        {
+            "key": "facts",
+            "type": "repeater",
+            "itemLabel": "text",
+            "fields": [
+                {
+                    "key": "number",
+                    "type": "text"
+                },
+                {
+                    "key": "suffix",
+                    "type": "text"
+                },
+                {
+                    "key": "text",
+                    "type": "text"
+                }
+            ]
+        }
+    ]
+}

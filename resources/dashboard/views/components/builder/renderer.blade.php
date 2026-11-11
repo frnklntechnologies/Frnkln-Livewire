@@ -70,11 +70,16 @@
         @foreach($sections as $sIdx => $section)
             @php
                 $sectionBlocks = collect($section['rows'] ?? [])->flatMap(fn ($row) => collect($row['columns'] ?? []))->flatMap(fn ($col) => $col['blocks'] ?? []);
+                $hasOnlyUnavailableBlocks = $sectionBlocks->isNotEmpty()
+                    && $sectionBlocks->every(fn ($b) => $blocksRegistry->isUnavailable((string) ($b['type'] ?? '')));
                 $isBareSection = count($section['rows'] ?? []) === 1
                     && count($section['rows'][0]['columns'] ?? []) === 1
                     && $sectionBlocks->isNotEmpty()
                     && $sectionBlocks->every(fn ($b) => $blocksRegistry->isSectionBlock((string) ($b['type'] ?? '')));
             @endphp
+
+            {{-- Sections holding only blocks of an inactive theme render nothing (their data stays in the page). --}}
+            @continue($hasOnlyUnavailableBlocks)
 
             {{-- Sections made only of theme section-blocks render the blocks bare (they bring their own markup). --}}
             @if($isBareSection)

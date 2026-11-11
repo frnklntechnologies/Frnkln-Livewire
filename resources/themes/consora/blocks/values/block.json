@@ -1,0 +1,53 @@
+{
+    "icon": "CheckListIcon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nossos valores",
+        "heading": "Conhecimento no centro.\nEstratégia independente em ação.",
+        "text": "Começamos ouvindo, com atenção e intenção. Cada decisão parte de dados reais, sinais do mercado e da visão das pessoas, não de suposições ou modismos. É essa base que nos permite entender os verdadeiros desafios e oportunidades.",
+        "checklist": "Precisão apoiada por tecnologia.\nInovação com responsabilidade financeira.\nDecisões orientadas por dados.\nO interesse do cliente vem em primeiro lugar.",
+        "image": "{theme_assets}/img/finance/value/thumb-1.jpg",
+        "graphTitle": "Receita de vendas",
+        "graphDate": "Últimos 30 dias",
+        "graphValue": "+769,5%",
+        "graphText": "Crescimento desde\na semana passada"
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "text",
+            "type": "textarea"
+        },
+        {
+            "key": "checklist",
+            "type": "textarea"
+        },
+        {
+            "key": "image",
+            "type": "image"
+        },
+        {
+            "key": "graphTitle",
+            "type": "text"
+        },
+        {
+            "key": "graphDate",
+            "type": "text"
+        },
+        {
+            "key": "graphValue",
+            "type": "text"
+        },
+        {
+            "key": "graphText",
+            "type": "textarea"
+        }
+    ]
+}

@@ -23,6 +23,8 @@ class ThemeValidator
             'description' => ['nullable', 'string', 'max:1000'],
             'provider' => ['nullable', 'string', 'max:250'],
             'minimum_core_version' => ['nullable', 'string', 'regex:/^\d+\.\d+\.\d+$/'],
+            'supports' => ['nullable', 'array', 'list', 'max:50'],
+            'supports.*' => ['string', 'max:64', 'regex:/^[a-z][a-z0-9\-]*$/'],
         ]);
 
         return $validator->fails() ? $validator->errors()->toArray() : [];

@@ -1,0 +1,76 @@
+{
+    "icon": "UserMultiple02Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nosso time",
+        "heading": "O time experiente certo para\num futuro próspero para a sua empresa",
+        "items": [
+            {
+                "name": "Cristina Sanches",
+                "role": "Diretora de Estratégia",
+                "image": "{theme_assets}/img/finance/team/team-thumb-1.jpg",
+                "linkedin": "https://www.linkedin.com",
+                "email": "cristina@consora.com.br"
+            },
+            {
+                "name": "Marcos Albuquerque",
+                "role": "Sócio de Finanças Corporativas",
+                "image": "{theme_assets}/img/finance/team/team-thumb-2.jpg",
+                "linkedin": "https://www.linkedin.com",
+                "email": "marcos@consora.com.br"
+            },
+            {
+                "name": "Helena Duarte",
+                "role": "Líder de Dados e IA",
+                "image": "{theme_assets}/img/finance/team/team-thumb-3.jpg",
+                "linkedin": "https://www.linkedin.com",
+                "email": "helena@consora.com.br"
+            },
+            {
+                "name": "Rafael Monteiro",
+                "role": "Gerente de Projetos",
+                "image": "{theme_assets}/img/finance/team/team-thumb-4.jpg",
+                "linkedin": "https://www.linkedin.com",
+                "email": "rafael@consora.com.br"
+            }
+        ]
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "items",
+            "type": "repeater",
+            "label": "consora::blocks.fields.members",
+            "itemLabel": "name",
+            "fields": [
+                {
+                    "key": "name",
+                    "type": "text"
+                },
+                {
+                    "key": "role",
+                    "type": "text"
+                },
+                {
+                    "key": "image",
+                    "type": "image"
+                },
+                {
+                    "key": "linkedin",
+                    "type": "url"
+                },
+                {
+                    "key": "email",
+                    "type": "text"
+                }
+            ]
+        }
+    ]
+}

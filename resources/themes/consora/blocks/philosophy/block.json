@@ -1,0 +1,68 @@
+{
+    "icon": "Idea01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Filosofia Consora",
+        "heading": "Intervenções estratégicas ousadas que\nmudam o rumo dos negócios",
+        "items": [
+            {
+                "icon": "briefcase",
+                "title": "Profundo conhecimento setorial",
+                "text": "Construída a partir das tecnologias, modelos de negócio e ecossistemas que moldam o mercado de cada cliente.",
+                "url": "/servicos"
+            },
+            {
+                "icon": "handshake",
+                "title": "Parceria de verdade",
+                "text": "Uma atuação próxima e colaborativa para criar soluções duradouras, com foco em impacto mensurável.",
+                "url": "/sobre-nos"
+            },
+            {
+                "icon": "chart",
+                "title": "Filosofia guiada por evidências",
+                "text": "Transformamos análise e pesquisa em insights baseados em dados que resolvem os problemas centrais.",
+                "url": "/servicos"
+            },
+            {
+                "icon": "lightbulb",
+                "title": "Experiência do mundo real",
+                "text": "Convertemos insights em ação, rompendo barreiras estratégicas para gerar resultados concretos.",
+                "url": "/portfolio"
+            }
+        ]
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                {
+                    "key": "icon",
+                    "type": "select",
+                    "options": "icons"
+                },
+                {
+                    "key": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "text",
+                    "type": "textarea"
+                },
+                {
+                    "key": "url",
+                    "type": "url"
+                }
+            ]
+        }
+    ]
+}

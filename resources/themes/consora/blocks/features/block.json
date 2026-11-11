@@ -1,0 +1,52 @@
+{
+    "icon": "CheckmarkBadge01Icon",
+    "section": true,
+    "defaultProps": {
+        "items": [
+            {
+                "icon": "badge-check",
+                "title": "Flexibilidade e adaptação",
+                "text": "Ajustamos abordagem, prioridades e planos sempre que o cenário muda, sem perder de vista os seus objetivos.",
+                "url": "/servicos"
+            },
+            {
+                "icon": "target",
+                "title": "Análise e pesquisa de mercado",
+                "text": "Estudos de mercado, concorrência e clientes que embasam cada decisão com dados confiáveis.",
+                "url": "/servicos"
+            },
+            {
+                "icon": "support",
+                "title": "Atendimento próximo e contínuo",
+                "text": "Um time dedicado acompanha a sua empresa em cada etapa, com respostas rápidas e claras.",
+                "url": "/contato"
+            }
+        ]
+    },
+    "fields": [
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                {
+                    "key": "icon",
+                    "type": "select",
+                    "options": "icons"
+                },
+                {
+                    "key": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "text",
+                    "type": "textarea"
+                },
+                {
+                    "key": "url",
+                    "type": "url"
+                }
+            ]
+        }
+    ]
+}

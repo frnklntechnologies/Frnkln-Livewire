@@ -2,6 +2,8 @@
 
 namespace Frnkln\Themes;
 
+use Frnkln\Themes\Blocks\ThemeBlockCatalog;
+use Frnkln\Themes\Blocks\ThemeBlockLoader;
 use Illuminate\Filesystem\Filesystem;
 use Throwable;
 
@@ -15,12 +17,22 @@ use Throwable;
  */
 class ThemeManifest
 {
+    /**
+     * Shape version of each cached entry; a cache written by an older core is rebuilt instead of trusted.
+     */
+    public const SCHEMA_VERSION = 2;
+
+    protected ThemeBlockLoader $blockLoader;
+
     public function __construct(
         protected Filesystem $files,
         protected ThemeValidator $validator,
         protected string $themesPath,
         protected string $manifestPath,
-    ) {}
+        ?ThemeBlockLoader $blockLoader = null,
+    ) {
+        $this->blockLoader = $blockLoader ?? new ThemeBlockLoader;
+    }
 
     /**
      * @return array<string, array{id:string,path:string,manifest:array}>
@@ -37,7 +49,7 @@ class ThemeManifest
                 $manifest = $this->normalizePaths($manifest);
                 $valid = true;
                 foreach ($manifest as $entry) {
-                    if (isset($entry['path']) && ! is_dir($entry['path'])) {
+                    if (($entry['schema'] ?? null) !== self::SCHEMA_VERSION || (isset($entry['path']) && ! is_dir($entry['path']))) {
                         $valid = false;
                         break;
                     }
@@ -132,6 +144,7 @@ class ThemeManifest
                 'id' => $id,
                 'path' => $relativePath,
                 'manifest' => $data,
+                'schema' => self::SCHEMA_VERSION,
             ];
 
             // An invalid settings schema does not block the theme; its extra settings tabs are just not shown.
@@ -143,11 +156,37 @@ class ThemeManifest
                 ]);
                 $manifest[$id]['settings_errors'] = $settingsErrors;
             }
+
+            if (in_array(ThemeBlockCatalog::SUPPORT_FLAG, (array) ($data['supports'] ?? []), true)) {
+                $this->addBlocks($manifest[$id], $directory, $id);
+            }
         }
 
         $this->write($manifest);
 
         return $manifest;
+    }
+
+    /**
+     * Builder blocks shipped in the theme's blocks/ folder. Invalid blocks are skipped one by one and logged;
+     * they never block the theme itself.
+     *
+     * @param  array<string, mixed>  $entry
+     */
+    protected function addBlocks(array &$entry, string $directory, string $id): void
+    {
+        $loaded = $this->blockLoader->load($directory, $id);
+
+        $entry['blocks'] = $loaded['blocks'];
+        $entry['block_options'] = $loaded['options'];
+
+        if ($loaded['errors'] !== []) {
+            logger()->warning('Theme builder blocks skipped: blocks/ failed validation.', [
+                'path' => $directory,
+                'errors' => $loaded['errors'],
+            ]);
+            $entry['blocks_errors'] = $loaded['errors'];
+        }
     }
 
     public function rebuild(): array

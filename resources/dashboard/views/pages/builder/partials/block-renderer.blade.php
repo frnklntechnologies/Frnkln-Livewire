@@ -14,6 +14,25 @@
     </div>
 </template>
 
+{{-- Theme blocks whose theme is inactive (or that the active theme no longer ships): kept in the page, hidden on the site. --}}
+<template x-if="isUnavailableBlock(block.type) && !previewMode">
+    <div class="p-3">
+        <x-ui.alert variant="warning">
+            <x-hugeicons-alert-02 class="h-4 w-4" />
+            <x-ui.alert-title>
+                <span x-text="@js(__('pages.builder.unavailable.title')) + ': ' + getBlockMetaName(block.type)"></span>
+            </x-ui.alert-title>
+            <x-ui.alert-description class="space-y-2 text-xs">
+                <p x-text="unavailableBlockMessage(block.type)"></p>
+                <x-ui.button type="button" variant="outline" size="sm" @click.stop="deleteBlock(block.id)">
+                    <x-hugeicons-delete-02 class="h-3.5 w-3.5 mr-2" />
+                    {{ __('pages.builder.unavailable.remove') }}
+                </x-ui.button>
+            </x-ui.alert-description>
+        </x-ui.alert>
+    </div>
+</template>
+
 {{-- Visual Builder Canvas Block Renderer --}}
 
 {{-- 1. HEADING (core/heading) --}}

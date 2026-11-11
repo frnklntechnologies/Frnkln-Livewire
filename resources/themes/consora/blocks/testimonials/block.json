@@ -1,0 +1,67 @@
+{
+    "icon": "UserStar01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Depoimentos",
+        "heading": "O que os nossos clientes\ndizem sobre a Consora",
+        "items": [
+            {
+                "quote": "A experiência deles em finanças e conformidade foi decisiva para o crescimento da nossa empresa. Admiramos a postura sempre proativa.",
+                "name": "Cristóvão Moreira",
+                "role": "Diretor financeiro, Vértice Indústria",
+                "avatar": "{theme_assets}/img/accounting/testimonial/user-1.jpg"
+            },
+            {
+                "quote": "Trouxeram clareza e estrutura para os nossos números. O planejamento tributário ficou simples, preciso e sem estresse.",
+                "name": "Juliana Rocha",
+                "role": "CEO, Nativa Cosméticos",
+                "avatar": "{theme_assets}/img/accounting/testimonial/user-2.jpg"
+            },
+            {
+                "quote": "Em seis meses reorganizamos processos e reduzimos custos operacionais em 18%. Um time que entende o negócio.",
+                "name": "Paulo Henrique",
+                "role": "COO, LogPrime",
+                "avatar": "{theme_assets}/img/accounting/testimonial/user-3.jpg"
+            },
+            {
+                "quote": "O diagnóstico foi certeiro e o acompanhamento, impecável. Hoje decidimos com dados, não com intuição.",
+                "name": "Marina Lopes",
+                "role": "Sócia, Lopes & Prado",
+                "avatar": "{theme_assets}/img/accounting/testimonial/user-4.jpg"
+            }
+        ]
+    },
+    "fields": [
+        {
+            "key": "tag",
+            "type": "text"
+        },
+        {
+            "key": "heading",
+            "type": "textarea"
+        },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "name",
+            "fields": [
+                {
+                    "key": "quote",
+                    "type": "textarea"
+                },
+                {
+                    "key": "name",
+                    "type": "text"
+                },
+                {
+                    "key": "role",
+                    "type": "text"
+                },
+                {
+                    "key": "avatar",
+                    "type": "image"
+                }
+            ]
+        }
+    ]
+}

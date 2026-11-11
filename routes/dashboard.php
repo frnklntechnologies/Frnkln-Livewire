@@ -89,6 +89,7 @@ Route::middleware(['auth:web', 'verified'])->prefix(Helpers::adminPrefix())->gro
     Route::prefix('themes')->name('themes.')->group(function () {
         Route::get('/', [ThemesController::class, 'index'])->name('index');
         Route::get('/{id}/screenshot', [ThemesController::class, 'screenshot'])->name('screenshot');
+        Route::get('/{id}/impact', [ThemesController::class, 'impact'])->middleware('throttle:60,1')->name('impact');
         Route::post('/{id}/activate', [ThemesController::class, 'activate'])->middleware('throttle:frnkln.destructive')->name('activate');
         Route::delete('/{id}', [ThemesController::class, 'destroy'])->middleware('throttle:frnkln.destructive')->name('destroy');
     });

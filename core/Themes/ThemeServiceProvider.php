@@ -2,6 +2,8 @@
 
 namespace Frnkln\Themes;
 
+use Frnkln\Themes\Blocks\ThemeBlockCatalog;
+use Frnkln\Themes\Blocks\ThemeBlockLoader;
 use Frnkln\Themes\Services\ThemeAssetManager;
 use Frnkln\Themes\Services\ThemeLifecycleManager;
 use Illuminate\Filesystem\Filesystem;
@@ -15,12 +17,15 @@ class ThemeServiceProvider extends ServiceProvider
 
         $this->app->singleton(ThemeAssetManager::class, fn () => new ThemeAssetManager);
 
+        $this->app->singleton(ThemeBlockLoader::class, fn () => new ThemeBlockLoader);
+
         $this->app->singleton(ThemeManifest::class, function ($app) {
             return new ThemeManifest(
                 $app->make(Filesystem::class),
                 $app->make(ThemeValidator::class),
                 (string) config('frnkln.themes.path', resource_path('themes')),
                 (string) config('frnkln.themes.manifest', base_path('bootstrap/cache/themes.php')),
+                $app->make(ThemeBlockLoader::class),
             );
         });
 
@@ -40,6 +45,8 @@ class ThemeServiceProvider extends ServiceProvider
                 $app->make(ThemeLifecycleManager::class),
             );
         });
+
+        $this->app->singleton(ThemeBlockCatalog::class, fn ($app) => new ThemeBlockCatalog($app->make(ThemeManager::class)));
     }
 
     public function boot(): void
@@ -48,5 +55,7 @@ class ThemeServiceProvider extends ServiceProvider
         $themeManager->discover();
         $themeManager->registerAutoload();
         $themeManager->registerActiveProvider();
+
+        $this->app->make(ThemeBlockCatalog::class)->registerActive();
     }
 }

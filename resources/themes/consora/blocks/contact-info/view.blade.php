@@ -42,7 +42,7 @@
             @if($formAction)
                 <div class="col-lg-7">
                     <div class="tp-contact-from mb-30 tp-fade-anim" data-delay=".5" data-fade-from="right">
-                        @include('website::blocks.partials.form-feedback')
+                        @include('website::partials.form-feedback')
                         <form action="{{ $formAction }}" method="post">
                             @csrf
                             <input type="text" name="_hp_contact_check" value="" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">

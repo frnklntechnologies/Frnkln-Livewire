@@ -1,0 +1,23 @@
+{
+    "icon": "Heading01Icon",
+    "section": true,
+    "defaultProps": {
+        "title": "Sobre nós",
+        "subtitle": "Experiência profunda em diversos setores e foco em desempenho\npara ajudar empresas a superar a complexidade.",
+        "image": "{theme_assets}/img/breadcrumb/image-1.jpg"
+    },
+    "fields": [
+        {
+            "key": "title",
+            "type": "text"
+        },
+        {
+            "key": "subtitle",
+            "type": "textarea"
+        },
+        {
+            "key": "image",
+            "type": "image"
+        }
+    ]
+}
