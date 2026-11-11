@@ -1,0 +1,13 @@
+{
+    "id": "media-manager",
+    "name": "Media Manager",
+    "icon": "CameraLensIcon",
+    "description": "Complete media management system with folder organization, upload, and file management.",
+    "version": "1.0.0",
+    "author": "Frnkln Technologies",
+    "provider": "Plugins\\MediaManager\\Providers\\MediaManagerServiceProvider",
+    "class": "Plugins\\MediaManager\\MediaManagerPlugin",
+    "dependencies": [],
+    "permissions_namespace": "media",
+    "settings_url": "settings.media"
+}

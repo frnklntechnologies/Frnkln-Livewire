@@ -1,0 +1,295 @@
+/*
+ * Compiled in the browser by the Tailwind v4 runtime (public/vendor/libs/js/tailwindcss-browser.js).
+ * Relative @import files are inlined server-side by FrontendAssetService; JS plugins are not supported,
+ * so tw-animate-css, @tailwindcss/typography and tailwind-scrollbar-hide live as native CSS in ./vendor.
+ * The runtime only sees class names in the DOM, so theme variables are static (always emitted) for the
+ * var(--color-*) references in inline <style> blocks, style attributes and scripts.
+ */
+@import 'tailwindcss' theme(static);
+@import './vendor/tw-animate.css';
+@import './vendor/typography.css';
+@import './vendor/scrollbar-hide.css';
+
+/* Static component CSS lives in ./components (one file per component) instead of <style> blocks in views. */
+@import './components/app-logo.css';
+@import './components/badge.css';
+@import './components/rich-text-editor.css';
+@import './components/menu-form.css';
+@import './components/builder-canvas.css';
+@import './components/error-page.css';
+@import './components/flatpickr.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Tokens ---------- */
+@theme inline static {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-highlight: var(--highlight);
+    --color-brand: var(--brand);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.165 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.165 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.165 0 0);
+    --primary: oklch(0.274 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.968 0 0);
+    --secondary-foreground: oklch(0.274 0 0);
+    --muted: oklch(0.968 0 0);
+    --muted-foreground: oklch(0.552 0 0);
+    --accent: oklch(0.968 0 0);
+    --accent-foreground: oklch(0.274 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.274 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.274 0 0);
+    --sidebar-accent: oklch(0.33 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.33 0 0);
+    --sidebar-ring: oklch(0.44 0 0);
+    /* --chart-*, --highlight e --brand: mantenha os valores originais */
+
+    --loading-bar-color: #D92D20;
+    --livewire-progress-bar-color: #D92D20;
+
+    /* Scrollbar */
+    --sb-rgb: 150 150 150;
+    --sb-alpha: 0.35;
+
+}
+
+.dark,
+[data-theme='dark'] {
+    --background: oklch(0.165 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.165 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.165 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.274 0 0);
+    --secondary: oklch(0.24 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.24 0 0);
+    --muted-foreground: oklch(0.71 0 0);
+    --accent: oklch(0.24 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.27 0 0);
+    --input: oklch(0.27 0 0);
+    --ring: oklch(0.44 0 0);
+    --sidebar: oklch(0.24 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.274 0 0);
+    --sidebar-accent: oklch(0.30 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.28 0 0);
+    --sidebar-ring: oklch(0.44 0 0);
+
+    --loading-bar-color: #D92D20;
+    --livewire-progress-bar-color: #D92D20;
+
+    --sb-rgb: 255 255 255;
+    --sb-alpha: 0.22;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+        scrollbar-width: thin;
+        scrollbar-color: rgb(var(--sb-rgb) / var(--sb-alpha)) transparent;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        overflow-x: clip;
+    }
+
+    /* Icon weight: Hugeicons ship their strokes at stroke-width="1.5"; this thickens every one of them at once
+       (CSS overrides SVG presentation attributes). Icons drawn with other widths keep their own. */
+    :root {
+        --icon-stroke-width: 2;
+    }
+
+    svg[stroke-width='1.5'],
+    svg [stroke-width='1.5'] {
+        stroke-width: var(--icon-stroke-width);
+    }
+
+    /* Evita o "gap" à direita do Radix / react-remove-scroll */
+    body[data-scroll-locked] {
+        --removed-body-scroll-bar-size: 0px !important;
+        margin-right: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px var(--background) inset !important;
+        -webkit-text-fill-color: var(--foreground) !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    [data-vaul-drawer]::after {
+        display: none !important;
+    }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+
+    .no-scrollbar,
+    .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar,
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+
+    .logo-shadow {
+        filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.3)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.2));
+    }
+
+    .text-shadow-strong {
+        text-shadow: 0 4px 8px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.3);
+    }
+}
+
+/* Scrollbar mais discreta em sidebar / drawer */
+[data-sidebar='content'],
+[data-slot='sidebar-content'],
+[data-slot='drawer-body'],
+[data-drawer='body'],
+.sidebar-scrollbar {
+    --sb-alpha: 0.25;
+}
+
+:is(.dark, [data-theme='dark']) :is([data-sidebar='content'], [data-slot='sidebar-content'], [data-slot='drawer-body'], [data-drawer='body'], .sidebar-scrollbar) {
+    --sb-alpha: 0.18;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* On-demand Alpine components stay hidden until their chunk is loaded and initialised. */
+[data-alpine-lazy] {
+    visibility: hidden;
+}
+
+/* ---------- Checkbox ---------- */
+input[type='checkbox'][data-slot='checkbox']:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23ffffff' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+:is(.dark, [data-theme='dark']) input[type='checkbox'][data-slot='checkbox']:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23111111' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+}
+
+/* ---------- Progress bar de navegação (Frnkln & Livewire NProgress) ---------- */
+#frnkln-progress-bar {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 2px;
+    background-color: #D92D20;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+    transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 250ms ease;
+}
+
+#frnkln-progress-bar .frnkln-progress-peg {
+    display: block;
+    position: absolute;
+    right: 0px;
+    width: 100px;
+    height: 100%;
+    box-shadow: 0 0 10px #D92D20, 0 0 5px #D92D20;
+    opacity: 1;
+    transform: rotate(3deg) translate(0px, -4px);
+}
+
+#nprogress {
+    pointer-events: none;
+}
+
+#nprogress .bar {
+    background: #D92D20 !important;
+    position: fixed;
+    z-index: 999999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px !important;
+}
+
+#nprogress .peg {
+    box-shadow: 0 0 10px #D92D20, 0 0 5px #D92D20 !important;
+}
+
+#nprogress .spinner-icon {
+    border-top-color: #D92D20 !important;
+    border-left-color: #D92D20 !important;
+}

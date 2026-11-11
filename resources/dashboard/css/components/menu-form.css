@@ -1,0 +1,11 @@
+/* Menu form: drag-and-drop states for the menu item tree (SortableJS ghost/chosen classes). */
+
+.menu-drag-ghost {
+    opacity: 0.45 !important;
+    background: rgba(var(--primary-rgb, 59, 130, 246), 0.08) !important;
+    border: 2px dashed rgba(var(--primary-rgb, 59, 130, 246), 0.5) !important;
+    transition: margin-left 0.1s ease-out;
+}
+.menu-drag-chosen {
+    cursor: grabbing !important;
+}

@@ -1,0 +1,75 @@
+{
+    "title": "Slider",
+    "description": "Configure a velocidade de transição e animações dos sliders.",
+    "sections": [
+        {
+            "name": "general",
+            "title": "Comportamento Geral",
+            "description": "Opções de reprodução e controles dos sliders.",
+            "fields": [
+                {
+                    "name": "autoplay",
+                    "label": "Reprodução Automática (Autoplay)",
+                    "type": "toggle",
+                    "default": true,
+                    "help": "Avança os slides automaticamente sem precisar de interação do usuário."
+                },
+                {
+                    "name": "speed",
+                    "label": "Intervalo de Transição (ms)",
+                    "type": "number",
+                    "default": 4000,
+                    "span": 6,
+                    "help": "Tempo em milissegundos que cada slide fica visível (ex: 4000 = 4 segundos)."
+                },
+                {
+                    "name": "animation_effect",
+                    "label": "Efeito de Transição",
+                    "type": "select",
+                    "default": "slide",
+                    "span": 6,
+                    "options": [
+                        {
+                            "value": "slide",
+                            "label": "Deslizar (Slide)"
+                        },
+                        {
+                            "value": "fade",
+                            "label": "Esmaecer (Fade)"
+                        },
+                        {
+                            "value": "zoom",
+                            "label": "Zoom Suave"
+                        }
+                    ]
+                },
+                {
+                    "name": "pause_on_hover",
+                    "label": "Pausar ao passar o mouse",
+                    "type": "toggle",
+                    "default": true,
+                    "help": "Pausa a reprodução automática quando o usuário passa o cursor sobre o slide."
+                }
+            ]
+        },
+        {
+            "name": "controls",
+            "title": "Controles Visuais",
+            "description": "Exibição de setas de navegação e indicadores de página",
+            "fields": [
+                {
+                    "name": "show_arrows",
+                    "label": "Exibir Setas Laterais",
+                    "type": "toggle",
+                    "default": true
+                },
+                {
+                    "name": "show_dots",
+                    "label": "Exibir Marcadores (Dots)",
+                    "type": "toggle",
+                    "default": true
+                }
+            ]
+        }
+    ]
+}

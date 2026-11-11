@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/enthec/webappanalyzer/main/schema.json",
+  "Frnkln CMS": {
+    "cats": [
+      1
+    ],
+    "description": "Frnkln is a modular, high-performance CMS built with Laravel.",
+    "website": "https://frnkln.com.br",
+    "icon": "frnkln.svg",
+    "cpe": "cpe:2.3:a:frnkln:frnkln_cms:*:*:*:*:*:*:*:*",
+    "implies": [
+      "Laravel",
+      "PHP"
+    ],
+    "meta": {
+      "generator": "^Frnkln CMS(?: ([\\d.]+))?\\;version:\\1"
+    },
+    "js": {
+      "Frnkln": "",
+      "Frnkln.version": "([\\d.]+)\\;version:\\1"
+    },
+    "dom": {
+      "meta[name=\"generator\"][content*=\"Frnkln CMS\"]": {}
+    }
+  }
+}

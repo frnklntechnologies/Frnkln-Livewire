@@ -1,0 +1,24 @@
+{
+    "id": "members",
+    "name": "Members",
+    "icon": "UsersIcon",
+    "description": "Member management and authentication system integrated with the active theme.",
+    "version": "1.0.0",
+    "author": "Frnkln Technologies",
+    "provider": "Plugins\\Members\\Providers\\MembersServiceProvider",
+    "class": "Plugins\\Members\\MembersPlugin",
+    "dependencies": [],
+    "permissions_namespace": "members",
+    "settings_url": "settings.members",
+    "blueprints": {
+        "entities": [
+            {
+                "alias": "member",
+                "model": "Plugins\\Members\\Models\\Member",
+                "label": "Membros",
+                "category": "Membros",
+                "icon": "UsersIcon"
+            }
+        ]
+    }
+}

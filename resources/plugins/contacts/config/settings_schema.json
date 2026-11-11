@@ -1,0 +1,100 @@
+{
+    "title": "contacts::contacts.settings.title",
+    "description": "contacts::contacts.settings.description",
+    "sections": [
+        {
+            "name": "general",
+            "title": "contacts::contacts.settings.sections.general.title",
+            "description": "contacts::contacts.settings.sections.general.description",
+            "fields": [
+                {
+                    "name": "enabled",
+                    "label": "contacts::contacts.settings.fields.enabled",
+                    "type": "toggle",
+                    "default": true,
+                    "help": "contacts::contacts.settings.fields.enabled_help"
+                },
+                {
+                    "name": "initial_status",
+                    "label": "contacts::contacts.settings.fields.initial_status",
+                    "type": "select",
+                    "default": "new",
+                    "span": 6,
+                    "options": [
+                        { "value": "new", "label": "contacts::contacts.settings.options.status_new" },
+                        { "value": "in_progress", "label": "contacts::contacts.settings.options.status_in_progress" }
+                    ]
+                },
+                {
+                    "name": "success_message",
+                    "label": "contacts::contacts.settings.fields.success_message",
+                    "type": "textarea",
+                    "default": "Sua mensagem foi enviada com sucesso! Entraremos em contato em breve.",
+                    "span": 12,
+                    "help": "contacts::contacts.settings.fields.success_message_help"
+                },
+                {
+                    "name": "error_message",
+                    "label": "contacts::contacts.settings.fields.error_message",
+                    "type": "textarea",
+                    "default": "Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.",
+                    "span": 12,
+                    "help": "contacts::contacts.settings.fields.error_message_help"
+                }
+            ]
+        },
+        {
+            "name": "notifications",
+            "title": "contacts::contacts.settings.sections.notifications.title",
+            "description": "contacts::contacts.settings.sections.notifications.description",
+            "fields": [
+                {
+                    "name": "enable_email_notifications",
+                    "label": "contacts::contacts.settings.fields.enable_email_notifications",
+                    "type": "toggle",
+                    "default": true,
+                    "help": "contacts::contacts.settings.fields.enable_email_notifications_help"
+                },
+                {
+                    "name": "notification_emails",
+                    "label": "contacts::contacts.settings.fields.notification_emails",
+                    "type": "text",
+                    "default": "",
+                    "span": 12,
+                    "placeholder": "contacts::contacts.settings.fields.notification_emails_placeholder",
+                    "help": "contacts::contacts.settings.fields.notification_emails_help"
+                },
+                {
+                    "name": "default_subject",
+                    "label": "contacts::contacts.settings.fields.default_subject",
+                    "type": "text",
+                    "default": "Novo contato recebido pelo site",
+                    "span": 12,
+                    "help": "contacts::contacts.settings.fields.default_subject_help"
+                }
+            ]
+        },
+        {
+            "name": "security",
+            "title": "contacts::contacts.settings.sections.security.title",
+            "description": "contacts::contacts.settings.sections.security.description",
+            "fields": [
+                {
+                    "name": "enable_honeypot",
+                    "label": "contacts::contacts.settings.fields.enable_honeypot",
+                    "type": "toggle",
+                    "default": true,
+                    "help": "contacts::contacts.settings.fields.enable_honeypot_help"
+                },
+                {
+                    "name": "min_seconds_between_submissions",
+                    "label": "contacts::contacts.settings.fields.min_seconds_between_submissions",
+                    "type": "number",
+                    "default": 15,
+                    "span": 6,
+                    "help": "contacts::contacts.settings.fields.min_seconds_between_submissions_help"
+                }
+            ]
+        }
+    ]
+}

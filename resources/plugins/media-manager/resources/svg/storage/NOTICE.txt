@@ -1,0 +1,8 @@
+Storage provider logos (except amazon-s3.svg), downloaded unmodified from theSVG (https://thesvg.org, github.com/glincker/thesvg).
+Logos are trademarks of their owners and are used only to identify each storage provider.
+
+amazon-s3.svg            AWS logo already used by the mail settings (Amazon SES); trademark of Amazon Web Services
+wasabi.svg               wasabi/default.svg                             CC0-1.0
+cloudflare-r2.svg        cloudflare/default.svg                         CC0-1.0
+digitalocean-spaces.svg  digitalocean/default.svg                       CC0-1.0
+bunnycdn.svg             bunny-net/default.svg                          brand use (bunny.net)

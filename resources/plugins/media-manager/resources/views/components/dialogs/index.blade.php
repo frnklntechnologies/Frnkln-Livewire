@@ -1,0 +1,10 @@
+{{-- Modals & Dialogs Bundle --}}
+@include('media-manager::components.dialogs.create-folder-dialog')
+@include('media-manager::components.dialogs.rename-dialog')
+@include('media-manager::components.dialogs.move-dialog')
+@include('media-manager::components.dialogs.delete-dialog')
+@include('media-manager::components.dialogs.force-delete-dialog')
+@include('media-manager::components.dialogs.restore-dialog')
+@include('media-manager::components.dialogs.empty-trash-dialog')
+@include('media-manager::components.dialogs.upload-dialog')
+@include('media-manager::components.dialogs.image-editor-dialog')

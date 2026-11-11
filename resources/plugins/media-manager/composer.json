@@ -1,0 +1,18 @@
+{
+    "name": "frnkln/media-manager-plugin",
+    "description": "Media Manager Plugin for Laravel",
+    "type": "laravel-plugin",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Plugins\\MediaManager\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-permission": "^6.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

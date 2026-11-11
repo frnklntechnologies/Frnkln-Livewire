@@ -1,0 +1,12 @@
+{
+    "id": "faq",
+    "name": "FAQs",
+    "icon": "HelpSquareIcon",
+    "description": "Frequently Asked Questions with categories and builder block",
+    "version": "1.0.0",
+    "author": "Frnkln",
+    "provider": "Plugins\\Faq\\Providers\\FaqServiceProvider",
+    "class": "Plugins\\Faq\\FaqPlugin",
+    "dependencies": [],
+    "permissions_namespace": "faq"
+}

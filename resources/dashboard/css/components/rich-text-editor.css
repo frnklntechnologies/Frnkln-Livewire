@@ -1,0 +1,60 @@
+/* Rich text editor (Tiptap/ProseMirror) styles: placeholder, tables, UI-block embeds. */
+
+.plate-editor-wrapper .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--color-muted-foreground, #71717a);
+}
+.plate-editor-wrapper .ProseMirror p.is-empty:not(:first-child)::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--color-muted-foreground, #71717a);
+}
+.plate-editor-wrapper .ProseMirror :is(td, th) > :is(p, ul, ol) {
+    margin: 0;
+}
+.plate-editor-wrapper .ProseMirror table {
+    margin: 0.75rem 0;
+}
+.plate-editor-wrapper .ui-block-embed,
+.plate-editor-wrapper .ck-ui-block {
+    display: block;
+    position: relative;
+    background-color: var(--color-muted, #f4f4f5);
+    border: 1.5px solid var(--color-border, #e4e4e7);
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 8px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--color-foreground, #18181b);
+    cursor: default;
+}
+.plate-editor-wrapper .ui-block-embed::after,
+.plate-editor-wrapper .ck-ui-block::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-muted-foreground, #71717a);
+    text-transform: uppercase;
+    background: var(--color-secondary, #e4e4e7);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Video embeds: the iframe ignores the mouse so the block can be selected, dragged or deleted like an image. */
+.plate-editor-wrapper .video-embed iframe {
+    pointer-events: none;
+}
+.plate-editor-wrapper .video-embed.ProseMirror-selectednode {
+    outline: 2px solid var(--color-primary, #6366f1);
+    outline-offset: 2px;
+}

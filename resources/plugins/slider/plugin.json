@@ -1,0 +1,15 @@
+{
+    "id": "slider",
+    "name": "Slider",
+    "icon": "GalleryThumbnailsIcon",
+    "description": "Create and manage image sliders for your website.",
+    "version": "1.0.0",
+    "author": "Frnkln Technologies",
+    "provider": "Plugins\\Slider\\Providers\\SliderServiceProvider",
+    "class": "Plugins\\Slider\\SliderPlugin",
+    "dependencies": [
+        "media-manager"
+    ],
+    "permissions_namespace": "slider",
+    "settings_url": "settings.slider"
+}

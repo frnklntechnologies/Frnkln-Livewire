@@ -1,0 +1,50 @@
+/* App logo animation. Was an inline <style> inside the logo <svg>, re-sent every time the logo rendered. */
+
+.app-logo-fx { --gap: 72; --dir: 1; --w: 321; isolation: isolate; cursor: pointer; }
+.app-logo-fx.is-static { cursor: default; }
+.app-logo-rail { --d: calc(var(--w) + var(--gap)); transform-box: fill-box; transform-origin: center; will-change: transform; backface-visibility: hidden; }
+.app-logo-rail--2 { --dir: -1; }
+.app-logo-rail--3 { --w: 196.167; }
+.app-logo-ghost { transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); opacity: 0.9; will-change: transform, opacity; backface-visibility: hidden; }
+@keyframes app-logo-slide {
+    0% { transform: translate3d(0, 0, 0); }
+    48% { transform: translate3d(calc(var(--d) * var(--dir) * 1px), 0, 0); }
+    62% { transform: translate3d(calc(var(--d) * var(--dir) * 0.88px), 0, 0); }
+    78% { transform: translate3d(calc(var(--d) * var(--dir) * 0.32px), 0, 0); }
+    90% { transform: translate3d(calc(var(--d) * var(--dir) * -0.015px), 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes app-logo-ghost-fade {
+    0% { opacity: 0.9; transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); }
+    24% { opacity: 0.35; }
+    48% { opacity: 0.1; }
+    68% { opacity: 0.45; }
+    88% { opacity: 0.82; }
+    100% { opacity: 0.9; transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); }
+}
+.app-logo-fx:not(.is-static):hover .app-logo-rail,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail {
+    animation: app-logo-slide 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.app-logo-fx:not(.is-static):hover .app-logo-ghost,
+.app-logo-fx:not(.is-static).is-on .app-logo-ghost {
+    animation: app-logo-ghost-fade 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.app-logo-fx:not(.is-static):hover .app-logo-rail--1,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail--1 { animation-delay: 0s; }
+.app-logo-fx:not(.is-static):hover .app-logo-rail--2,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail--2 { animation-delay: 0.08s; }
+.app-logo-fx:not(.is-static):hover .app-logo-rail--3,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail--3 { animation-delay: 0.16s; }
+.app-logo-fx:not(.is-static):hover .app-logo-rail--1 .app-logo-ghost,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail--1 .app-logo-ghost { animation-delay: 0s; }
+.app-logo-fx:not(.is-static):hover .app-logo-rail--2 .app-logo-ghost,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail--2 .app-logo-ghost { animation-delay: 0.08s; }
+.app-logo-fx:not(.is-static):hover .app-logo-rail--3 .app-logo-ghost,
+.app-logo-fx:not(.is-static).is-on .app-logo-rail--3 .app-logo-ghost { animation-delay: 0.16s; }
+@media (prefers-reduced-motion: reduce) {
+    .app-logo-fx .app-logo-rail, .app-logo-fx .app-logo-ghost {
+        animation: none !important;
+        transform: none !important;
+    }
+}

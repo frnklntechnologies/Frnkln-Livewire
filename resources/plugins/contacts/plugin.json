@@ -1,0 +1,24 @@
+{
+    "id": "contacts",
+    "name": "Contacts",
+    "icon": "Mail01Icon",
+    "description": "Complete contact form system with shortcode, message management, replies, and private notes.",
+    "version": "1.0.1",
+    "author": "Frnkln Technologies",
+    "provider": "Plugins\\Contacts\\Providers\\ContactsServiceProvider",
+    "class": "Plugins\\Contacts\\ContactsPlugin",
+    "dependencies": [],
+    "permissions_namespace": "contacts",
+    "settings_url": "settings.contacts",
+    "blueprints": {
+        "entities": [
+            {
+                "alias": "contact",
+                "model": "Plugins\\Contacts\\Models\\Contact",
+                "label": "Contacts",
+                "category": "Communication",
+                "icon": "Mail01Icon"
+            }
+        ]
+    }
+}

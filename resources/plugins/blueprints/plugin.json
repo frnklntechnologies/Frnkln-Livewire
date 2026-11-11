@@ -1,0 +1,13 @@
+{
+    "id": "blueprints",
+    "name": "Blueprints",
+    "icon": "CustomFieldIcon",
+    "description": "Blueprints plugin for Frnkln entities and modules.",
+    "version": "1.0.0",
+    "author": "Frnkln Technologies",
+    "provider": "Plugins\\Blueprints\\Providers\\BlueprintsServiceProvider",
+    "class": "Plugins\\Blueprints\\BlueprintsPlugin",
+    "dependencies": [],
+    "permissions_namespace": "blueprints",
+    "settings_url": "settings.blueprints"
+}

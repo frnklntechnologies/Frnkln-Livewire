@@ -1,0 +1,15 @@
+{
+    "id": "blog",
+    "name": "Blog",
+    "icon": "NewsIcon",
+    "description": "Featured blog system with posts, networking, categories and tags.",
+    "version": "1.0.0",
+    "author": "Frnkln Technologies",
+    "provider": "Plugins\\Blog\\Providers\\BlogServiceProvider",
+    "class": "Plugins\\Blog\\BlogPlugin",
+    "dependencies": [
+        "media-manager"
+    ],
+    "permissions_namespace": "blog",
+    "settings_url": "settings.blog"
+}

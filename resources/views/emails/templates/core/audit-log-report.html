@@ -1,0 +1,27 @@
+<div style="margin-bottom: 24px;">
+    <h2 style="color: #111827; font-size: 20px; font-weight: 700; margin: 0 0 8px 0;">Relatório de Auditoria do Sistema</h2>
+    <p style="color: #4b5563; font-size: 14px; line-height: 1.5; margin: 0;">
+        Olá Administrador, abaixo você confere o resumo dos eventos e atividades recentes registradas na plataforma <strong>{{ site_name }}</strong>.
+    </p>
+</div>
+
+<div style="margin: 24px 0; overflow-x: auto;">
+    {{ audit_logs_table }}
+</div>
+
+<div style="background-color: #eff6ff; border: 1px solid #3b82f6; border-radius: 4px; padding: 14px 18px; margin: 24px 0;">
+    <p style="margin: 0; font-size: 13px; color: #1e40af; line-height: 1.5;">
+        <strong>Monitoramento de Segurança:</strong> Caso identifique qualquer atividade não autorizada ou anômala neste relatório, tome as devidas ações imediatas de proteção na conta afetada.
+    </p>
+</div>
+
+<div class="button-container" style="margin: 28px 0; text-align: center;">
+    <a href="{{ action_url }}" class="cta-button" style="display: inline-block; padding: 12px 28px; background: #1a1a1a; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600;">
+        Acessar Painel de Logs
+    </a>
+</div>
+
+<p style="font-size: 13px; color: #6b7280; margin-top: 24px;">
+    Atenciosamente,<br>
+    <strong>Equipe de Segurança &bull; {{ site_name }}</strong>
+</p>

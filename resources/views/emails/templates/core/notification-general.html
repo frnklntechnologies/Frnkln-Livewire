@@ -1,0 +1,23 @@
+<div style="margin-bottom: 24px;">
+    <h2 style="color: #111827; font-size: 20px; font-weight: 700; margin: 0 0 8px 0;">{{ title }}</h2>
+    <p style="color: #4b5563; font-size: 14px; line-height: 1.5; margin: 0;">
+        Olá <strong>{{ name }}</strong>, você recebeu uma nova notificação em <strong>{{ site_name }}</strong>:
+    </p>
+</div>
+
+<div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 18px 20px; margin: 20px 0;">
+    <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.6;">
+        {{ message }}
+    </p>
+</div>
+
+<div class="button-container" style="margin: 28px 0; text-align: center;">
+    <a href="{{ action_url }}" class="cta-button" style="display: inline-block; padding: 12px 28px; background: #1a1a1a; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600;">
+        Visualizar Detalhes
+    </a>
+</div>
+
+<p style="font-size: 13px; color: #6b7280; margin-top: 24px;">
+    Atenciosamente,<br>
+    <strong>Equipe {{ site_name }}</strong>
+</p>
