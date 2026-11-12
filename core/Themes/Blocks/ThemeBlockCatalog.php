@@ -119,6 +119,7 @@ class ThemeBlockCatalog
                 'strictProps' => true,
                 'defaultProps' => $definition['defaultProps'],
                 'fields' => $this->resolveFields($definition['fields'], $themeId, $optionSets),
+                'thumbnail' => $definition['thumbnail'] ?? null,
             ];
         }
 
@@ -203,10 +204,11 @@ class ThemeBlockCatalog
                     ? $this->optionSet($themeId, $field['options'], $fileOptionSets)
                     : $field['options'];
 
-                $field['options'] = array_map(fn (array $option): array => [
+                $field['options'] = array_map(fn (array $option): array => array_filter([
                     'value' => (string) $option['value'],
                     'label' => $this->translate((string) $option['label']),
-                ], $options);
+                    'image' => isset($option['image']) ? (string) $option['image'] : null,
+                ], fn ($value): bool => $value !== null), $options);
             }
 
             if (isset($field['fields'])) {

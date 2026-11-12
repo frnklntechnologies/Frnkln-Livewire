@@ -1,0 +1,36 @@
+{
+    "icon": "CheckmarkBadge01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Por que escolher a Landor",
+        "heading": "Uma qualidade excepcional\nque não *se compara*",
+        "image": "{theme_assets}/img/choose/choose-bg-2.png",
+        "items": [
+            { "icon": "users", "title": "Atendimento próximo", "text": "Um consultor dedicado acompanha você da visita à entrega das chaves.", "url": "/servicos" },
+            { "icon": "compass", "title": "Estratégia sob medida", "text": "Cada projeto nasce de um estudo do terreno, do bairro e do público.", "url": "/servicos" },
+            { "icon": "badge-check", "title": "Clientes satisfeitos", "text": "Milhares de famílias e investidores que voltam e indicam a Landor.", "url": "/servicos" },
+            { "icon": "ruler", "title": "Arquitetura autoral", "text": "Projetos assinados que unem beleza, conforto e eficiência.", "url": "/servicos" },
+            { "icon": "leaf", "title": "Vida em comunidade", "text": "Áreas comuns pensadas para convivência, lazer e bem-estar.", "url": "/servicos" },
+            { "icon": "key", "title": "Atenção personalizada", "text": "Personalização de plantas e acabamentos para cada estilo de vida.", "url": "/servicos" },
+            { "icon": "home", "title": "Bairros planejados", "text": "Localizações escolhidas pela mobilidade, serviços e valorização.", "url": "/servicos" },
+            { "icon": "shield", "title": "Segurança jurídica", "text": "Documentação clara e acompanhamento em todas as etapas da compra.", "url": "/servicos" }
+        ]
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "image", "type": "image", "label": "landor::blocks.fields.background_image" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "help": "landor::blocks.fields.choose_items_help",
+            "fields": [
+                { "key": "icon", "type": "select", "options": "icons" },
+                { "key": "title", "type": "text" },
+                { "key": "text", "type": "textarea" },
+                { "key": "url", "type": "url", "label": "landor::blocks.fields.link_url" }
+            ]
+        }
+    ]
+}

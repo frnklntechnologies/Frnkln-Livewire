@@ -72,6 +72,7 @@ return [
         'kanban' => 'Kanban',
         'appearance' => 'Aparência',
         'themes' => 'Temas',
+        'widgets' => 'Widgets',
         'theme_options' => 'Opções do Tema',
         'menus' => 'Menus',
         'custom_css' => 'Custom CSS',

@@ -4,11 +4,13 @@ namespace Frnkln\Themes\Settings;
 
 use Frnkln\Forms\Fields\Field;
 use Frnkln\Forms\SchemaSettingsForm;
+use Frnkln\Themes\Options\ThemeOptions;
 use Frnkln\Themes\ThemeManager;
 
 /**
- * The extra settings tabs of the active theme (see ThemeSettingsSchema), stored as `theme.{field}`.
- * Switching themes switches the tabs; values of other themes stay stored and come back with them.
+ * The option tabs of a theme (see ThemeSettingsSchema), stored per theme by ThemeOptions
+ * (`theme_options.{theme}.{field}`). Switching themes switches the tabs; values of other themes stay stored
+ * and come back with them.
  */
 class ThemeSettingsForm extends SchemaSettingsForm
 {
@@ -26,7 +28,7 @@ class ThemeSettingsForm extends SchemaSettingsForm
     }
 
     /**
-     * Form of the active theme, or null when it declares no (valid) settings schema.
+     * Form of the active theme, or null when it declares no (valid) options schema.
      */
     public static function forActiveTheme(): ?self
     {
@@ -35,19 +37,27 @@ class ThemeSettingsForm extends SchemaSettingsForm
             return null;
         }
 
-        return self::forTheme((string) $theme['id'], self::absolutePath((string) ($theme['path'] ?? '')));
+        return self::forTheme((string) $theme['id'], ThemeSettingsSchema::absolutePath((string) ($theme['path'] ?? '')));
     }
 
     public static function forTheme(string $themeId, string $themePath): ?self
     {
         $schema = ThemeSettingsSchema::load($themePath);
+
+        // A child theme without options of its own edits its parent's schema (stored under the child id).
+        if ($schema === null) {
+            $parent = app(ThemeManager::class)->get($themeId)['manifest']['inherit'] ?? null;
+            $parentTheme = is_string($parent) ? app(ThemeManager::class)->get($parent) : null;
+            $schema = $parentTheme ? ThemeSettingsSchema::load(ThemeSettingsSchema::absolutePath((string) $parentTheme['path'])) : null;
+        }
+
         if ($schema === null) {
             return null;
         }
 
         $errors = ThemeSettingsSchema::errors($schema);
         if ($errors !== []) {
-            logger()->warning("Theme [{$themeId}] settings schema ignored: ".implode(' ', $errors));
+            logger()->warning("Theme [{$themeId}] options schema ignored: ".implode(' ', $errors));
 
             return null;
         }
@@ -76,9 +86,29 @@ class ThemeSettingsForm extends SchemaSettingsForm
         ], $this->toArray()['schema']['sections']);
     }
 
+    public function saveValidated(array $validated): array
+    {
+        $saved = parent::saveValidated($validated);
+        app(ThemeOptions::class)->flush();
+
+        return $saved;
+    }
+
     protected function settingKey(string $fieldName): string
     {
-        return "theme.{$fieldName}";
+        return ThemeOptions::key($this->themeId, $fieldName);
+    }
+
+    protected function makeField(array $rawField): Field
+    {
+        $field = parent::makeField($rawField);
+
+        // Font pickers without options offer the bundled list of web-safe and popular Google fonts.
+        if (($rawField['type'] ?? null) === 'font' && empty($rawField['options'])) {
+            $field->options(array_map(fn (string $font): array => ['value' => $font, 'label' => $font], ThemeFonts::FAMILIES));
+        }
+
+        return $field;
     }
 
     protected function defaultRules(string $type, array $rawField): array
@@ -94,7 +124,8 @@ class ThemeSettingsForm extends SchemaSettingsForm
             Field::TYPE_IMAGE, Field::TYPE_MEDIA => [$required, 'string', 'max:2048'],
             Field::TYPE_COLOR => [$required, 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
             Field::TYPE_DATE, Field::TYPE_DATETIME => [$required, 'date'],
-            Field::TYPE_SELECT, Field::TYPE_RADIO => [$required, 'in:'.implode(',', $this->optionValues($rawField))],
+            Field::TYPE_SELECT, Field::TYPE_RADIO, 'image_select' => [$required, 'in:'.implode(',', $this->optionValues($rawField))],
+            'font' => [$required, 'string', 'max:100', 'regex:/^[A-Za-z0-9 \-]+$/'],
             Field::TYPE_MULTI_SELECT => [$required, 'array'],
             default => [$required, 'string', 'max:255'],
         };
@@ -110,14 +141,5 @@ class ThemeSettingsForm extends SchemaSettingsForm
             fn ($option): string => (string) (is_array($option) ? ($option['value'] ?? '') : $option),
             (array) ($rawField['options'] ?? []),
         );
-    }
-
-    private static function absolutePath(string $path): string
-    {
-        if ($path === '' || preg_match('#^([a-zA-Z]:[\\\\/]|/)#', $path)) {
-            return $path;
-        }
-
-        return base_path($path);
     }
 }

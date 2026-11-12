@@ -3,18 +3,17 @@
 namespace Plugins\Members\Http\Controllers\Concerns;
 
 use App\Services\ThemeContextService;
+use Frnkln\Themes\Theme;
 
 trait ProvidesThemeContext
 {
     /**
      * Public member pages use the active theme's own version when it provides one
-     * (website::plugins.members.{name}), so they follow the theme's markup; the plugin views are the fallback.
+     * (theme::plugins.members.{name}), so they follow the theme's markup; the plugin views are the fallback.
      */
     protected function memberView(string $name): string
     {
-        $themeView = "website::plugins.members.{$name}";
-
-        return view()->exists($themeView) ? $themeView : "members::{$name}";
+        return app(Theme::class)->pluginView('members', $name, "members::{$name}");
     }
 
     /**

@@ -28,4 +28,22 @@ return [
     // Notifications Preferences
     'notifications_module_title' => 'Blog',
     'notifications_module_desc' => 'Article publications, category updates, and new reader comments.',
+
+    // Theme widgets
+    'admin_bar' => [
+        'edit_post' => 'Edit post',
+    ],
+    'widgets' => [
+        'recent_posts' => [
+            'name' => 'Recent posts',
+            'description' => 'Latest published posts, with their date.',
+        ],
+        'categories' => [
+            'name' => 'Blog categories',
+            'description' => 'List of the published categories.',
+        ],
+        'fields' => [
+            'limit' => 'Number of items',
+        ],
+    ],
 ];

@@ -183,7 +183,7 @@ test('page edit endpoint passes is_homepage flag correctly', function () {
     expect($responseOther->viewData('page')['is_homepage'])->toBeFalse();
 });
 
-test('welcome controller loads the selected homepage with null slug', function () {
+test('the public controller loads the selected homepage with null slug', function () {
     $customHome = Page::create([
         'title' => 'Termos de uso',
         'slug' => null,
@@ -196,14 +196,14 @@ test('welcome controller loads the selected homepage with null slug', function (
 
     $response = $this->get('/');
     $response->assertOk();
-    $response->assertViewIs('website::page');
+    $response->assertViewIs('theme::page');
 
     $page = $response->viewData('page');
     expect($page)->not->toBeNull();
     expect($page['title'])->toBe('Termos de uso');
 });
 
-test('welcome controller loads the default landing page when home page is seeded initial page', function () {
+test('the public controller loads the default landing page when home page is seeded initial page', function () {
     $seededHome = Page::create([
         'title' => 'Página Inicial',
         'slug' => null,
@@ -216,10 +216,10 @@ test('welcome controller loads the default landing page when home page is seeded
 
     $response = $this->get('/');
     $response->assertOk();
-    $response->assertViewIs('website::index');
+    $response->assertViewIs('theme::index');
 });
 
-test('welcome controller loads a published slug page and compiles shortcodes', function () {
+test('the public controller loads a published slug page and compiles shortcodes', function () {
     $blogPage = Page::create([
         'title' => 'Blog Page',
         'slug' => 'blog',
@@ -230,7 +230,7 @@ test('welcome controller loads a published slug page and compiles shortcodes', f
 
     $response = $this->get('/blog');
     $response->assertOk();
-    $response->assertViewIs('website::page');
+    $response->assertViewIs('theme::page');
 
     $page = $response->viewData('page');
     expect($page)->not->toBeNull();

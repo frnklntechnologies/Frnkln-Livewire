@@ -1,0 +1,35 @@
+{
+    "icon": "UserGroupIcon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nossa equipe",
+        "heading": "Unimos criatividade e inovação para\npreparar seus espaços para o futuro e\nfortalecer *comunidades*",
+        "buttonText": "Conheça a equipe",
+        "buttonUrl": "/time",
+        "items": [
+            { "name": "Cristiano Moreira", "role": "Diretor de engenharia", "image": "{theme_assets}/img/team/team-member-1.jpg", "url": "/time" },
+            { "name": "Jonas Pereira", "role": "Arquiteto responsável", "image": "{theme_assets}/img/team/team-member-2.jpg", "url": "/time" },
+            { "name": "Daniel Andrade", "role": "Gerente de vendas", "image": "{theme_assets}/img/team/team-member-3.jpg", "url": "/time" },
+            { "name": "Marcos Tavares", "role": "Corretor sênior", "image": "{theme_assets}/img/team/team-member-1.jpg", "url": "/time" },
+            { "name": "Alexandre Souza", "role": "Consultor de investimentos", "image": "{theme_assets}/img/team/team-member-2.jpg", "url": "/time" },
+            { "name": "Bruno Carvalho", "role": "Gestor de obras", "image": "{theme_assets}/img/team/team-member-3.jpg", "url": "/time" }
+        ]
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "buttonUrl", "type": "url" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "name",
+            "fields": [
+                { "key": "name", "type": "text" },
+                { "key": "role", "type": "text" },
+                { "key": "image", "type": "image" },
+                { "key": "url", "type": "url", "label": "landor::blocks.fields.link_url" }
+            ]
+        }
+    ]
+}

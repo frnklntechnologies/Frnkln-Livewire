@@ -1,0 +1,167 @@
+{
+    "sections": [
+        {
+            "name": "contact",
+            "title": "landor::settings.contact.title",
+            "description": "landor::settings.contact.description",
+            "icon": "contact-01",
+            "fields": [
+                {
+                    "name": "contact_phone",
+                    "label": "landor::settings.contact.phone",
+                    "type": "text",
+                    "default": "+55 11 4002-8922",
+                    "placeholder": "+55 11 4002-8922",
+                    "help": "landor::settings.contact.phone_help",
+                    "span": 6
+                },
+                {
+                    "name": "contact_email",
+                    "label": "landor::settings.contact.email",
+                    "type": "email",
+                    "default": "contato@landor.com.br",
+                    "placeholder": "contato@imobiliaria.com.br",
+                    "help": "landor::settings.contact.email_help",
+                    "span": 6
+                },
+                {
+                    "name": "contact_address",
+                    "label": "landor::settings.contact.address",
+                    "type": "text",
+                    "default": "São Paulo – SP",
+                    "placeholder": "Av. Brigadeiro Faria Lima, 3000 – São Paulo – SP",
+                    "help": "landor::settings.contact.address_help"
+                }
+            ]
+        },
+        {
+            "name": "header",
+            "title": "landor::settings.header.title",
+            "description": "landor::settings.header.description",
+            "icon": "cursor-pointer-01",
+            "fields": [
+                {
+                    "name": "header_cta_text",
+                    "label": "landor::settings.header.cta_text",
+                    "type": "text",
+                    "placeholder": "landor::settings.header.cta_text_placeholder",
+                    "help": "landor::settings.header.cta_text_help",
+                    "span": 6
+                },
+                {
+                    "name": "header_cta_url",
+                    "label": "landor::settings.header.cta_url",
+                    "type": "url",
+                    "default": "/contato",
+                    "placeholder": "/contato",
+                    "help": "landor::settings.header.cta_url_help",
+                    "span": 6
+                },
+                {
+                    "name": "site_logo_light",
+                    "label": "landor::settings.header.logo_light",
+                    "type": "image",
+                    "help": "landor::settings.header.logo_light_help"
+                }
+            ]
+        },
+        {
+            "name": "footer",
+            "title": "landor::settings.footer.title",
+            "description": "landor::settings.footer.description",
+            "icon": "layout-bottom",
+            "fields": [
+                {
+                    "name": "footer_heading",
+                    "label": "landor::settings.footer.heading",
+                    "type": "textarea",
+                    "placeholder": "landor::settings.footer.heading_placeholder",
+                    "help": "landor::settings.footer.heading_help"
+                },
+                {
+                    "name": "footer_button_text",
+                    "label": "landor::settings.footer.button_text",
+                    "type": "text",
+                    "placeholder": "landor::settings.footer.button_text_placeholder",
+                    "span": 6
+                },
+                {
+                    "name": "footer_button_url",
+                    "label": "landor::settings.footer.button_url",
+                    "type": "url",
+                    "default": "/contato",
+                    "placeholder": "/contato",
+                    "span": 6
+                },
+                {
+                    "name": "footer_big_logo",
+                    "label": "landor::settings.footer.big_logo",
+                    "type": "image",
+                    "help": "landor::settings.footer.big_logo_help"
+                }
+            ]
+        },
+        {
+            "name": "appearance",
+            "title": "landor::settings.appearance.title",
+            "description": "landor::settings.appearance.description",
+            "icon": "paint-board",
+            "fields": [
+                {
+                    "name": "primary_color",
+                    "label": "landor::settings.appearance.primary_color",
+                    "type": "color",
+                    "default": "#000000",
+                    "css_var": ["--tp-theme-color", "--color-brand-primary"],
+                    "help": "landor::settings.appearance.primary_color_help",
+                    "span": 6
+                },
+                {
+                    "name": "accent_color",
+                    "label": "landor::settings.appearance.accent_color",
+                    "type": "color",
+                    "default": "#D9D813",
+                    "css_var": ["--tp-secoundery-color", "--color-brand-accent"],
+                    "help": "landor::settings.appearance.accent_color_help",
+                    "span": 6
+                },
+                {
+                    "name": "highlight_color",
+                    "label": "landor::settings.appearance.highlight_color",
+                    "type": "color",
+                    "default": "#E6641C",
+                    "css_var": ["--tp-orange-color", "--color-landor-orange"],
+                    "span": 6
+                },
+                {
+                    "name": "body_text_color",
+                    "label": "landor::settings.appearance.body_text_color",
+                    "type": "color",
+                    "default": "#404038",
+                    "css_var": ["--tp-body-color", "--color-landor-body"],
+                    "span": 6
+                },
+                {
+                    "name": "body_font",
+                    "label": "landor::settings.appearance.body_font",
+                    "type": "font",
+                    "default": "Manrope",
+                    "fallback": "sans-serif",
+                    "css_var": "--tp-theme-font",
+                    "help": "landor::settings.appearance.font_help",
+                    "span": 6
+                },
+                {
+                    "name": "accent_font",
+                    "label": "landor::settings.appearance.accent_font",
+                    "type": "font",
+                    "default": "Playfair Display",
+                    "fallback": "serif",
+                    "css_var": "--tp-playfair-font",
+                    "help": "landor::settings.appearance.accent_font_help",
+                    "span": 6
+                }
+            ]
+        }
+    ]
+}

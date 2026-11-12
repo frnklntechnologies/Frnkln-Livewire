@@ -1,0 +1,28 @@
+{
+    "icon": "GridViewIcon",
+    "section": true,
+    "defaultProps": {
+        "image": "{theme_assets}/img/hero/hero-gallery-1.jpg",
+        "backText": "landor",
+        "activeItem": 2,
+        "items": [
+            { "title": "Construção de alto padrão", "text": "Projetos executados com materiais selecionados, acabamento impecável e garantia de entrega." },
+            { "title": "Atendimento especializado", "text": "Uma equipe dedicada acompanha cada cliente, do primeiro contato à entrega das chaves." },
+            { "title": "Parceria de verdade", "text": "Transparência em cada etapa, com suporte ao morador mesmo depois da mudança." }
+        ]
+    },
+    "fields": [
+        { "key": "image", "type": "image", "label": "landor::blocks.fields.background_image" },
+        { "key": "backText", "type": "text", "help": "landor::blocks.fields.back_text_help" },
+        { "key": "activeItem", "type": "number", "help": "landor::blocks.fields.active_item_help" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                { "key": "title", "type": "text" },
+                { "key": "text", "type": "textarea" }
+            ]
+        }
+    ]
+}

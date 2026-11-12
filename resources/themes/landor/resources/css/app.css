@@ -1,0 +1,481 @@
+/*
+ * Landor theme: the template's own stylesheets (Bootstrap + main.css) are linked as static files.
+ * Tailwind is loaded without preflight, only for builder blocks and rich content, so the template's
+ * unlayered rules always win over these layered utilities.
+ */
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme) theme(static);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/*
+ * Plugin areas rendered with Tailwind inside the theme ([data-plugin-area], e.g. the member pages).
+ * The template's global element rules (`* { margin:0; padding:0 }`, `a, button { background: transparent }`,
+ * fixed-height bordered inputs, heading sizes…) are unlayered and would beat the layered utilities, so inside
+ * these areas they are reverted to the layers: the utilities apply, and a scoped base reset (Tailwind's
+ * preflight, limited to the area) stands in for browser defaults. The rest of the site is untouched.
+ */
+@layer base {
+  [data-plugin-area] :where(*, ::before, ::after) {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    box-sizing: border-box;
+  }
+
+  [data-plugin-area] :where(h1, h2, h3, h4, h5, h6, p) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  [data-plugin-area] :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  [data-plugin-area] :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  [data-plugin-area] :where(img, svg, video) {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+[data-plugin-area] :is(*, ::before, ::after) {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
+[data-plugin-area] :is(a, button) {
+  color: revert-layer;
+  border: revert-layer;
+  border-radius: revert-layer;
+  background: revert-layer;
+}
+
+[data-plugin-area] :is(h1, h2, h3, h4, h5, h6, p) {
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+  color: revert-layer;
+  font-family: revert-layer;
+}
+
+[data-plugin-area] :is(input, textarea, select) {
+  height: revert-layer;
+  width: revert-layer;
+  line-height: revert-layer;
+  font-size: revert-layer;
+  padding: revert-layer;
+  color: revert-layer;
+  border: revert-layer;
+  background-color: revert-layer;
+}
+
+@theme static {
+  --color-landor-primary: #000000;
+  --color-landor-accent: #d9d813;
+  --color-landor-orange: #e6641c;
+  --color-landor-body: #404038;
+  --color-landor-gray: #f5f5f5;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Brand tokens (same names as theme.json): plugins rendered inside the theme, like the member area, use them. */
+:root {
+  --color-brand-primary: #000000;
+  --color-brand-primary-hover: #262626;
+  --color-brand-accent: #d9d813;
+}
+
+/* Tailwind's `collapse` utility (visibility: collapse) would hide Bootstrap's open .collapse panels. */
+.collapse {
+  visibility: visible;
+}
+
+/* Rich text from the editor (pages, posts and the free-text block), in the template's typography. */
+.landor-content > * + * {
+  margin-top: 1.25rem;
+}
+
+.landor-content h2,
+.landor-content h3,
+.landor-content h4 {
+  font-weight: 600;
+  color: var(--tp-theme-color);
+  margin-top: 2.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.landor-content h2 {
+  font-size: 34px;
+}
+
+.landor-content h3 {
+  font-size: 26px;
+}
+
+.landor-content p,
+.landor-content li {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--tp-body-color);
+}
+
+.landor-content ul,
+.landor-content ol {
+  padding-left: 1.5rem;
+}
+
+.landor-content ul {
+  list-style: disc;
+}
+
+.landor-content ol {
+  list-style: decimal;
+}
+
+.landor-content a {
+  color: var(--tp-orange-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.landor-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.landor-content blockquote {
+  background: var(--tp-theme-color);
+  color: var(--tp-white-color);
+  border-radius: 20px;
+  padding: 36px 40px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.landor-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.landor-content th,
+.landor-content td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+/* Optional subtitle under the page-title heading (the template has none). */
+.landor-breadcrumb-subtitle {
+  max-width: 640px;
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Post meta, tags and share links under the article. */
+.landor-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tp-body-color);
+}
+
+.landor-post-meta span + span::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 22px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: var(--tp-orange-color);
+}
+
+.landor-post-lead {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.landor-post-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.landor-post-share {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--tp-theme-color);
+}
+
+.landor-post-share a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--tp-gray-color);
+  color: var(--tp-theme-color);
+  transition: all 0.3s ease;
+}
+
+.landor-post-share a:hover {
+  background: var(--tp-orange-color);
+  color: var(--tp-white-color);
+}
+
+/* Form feedback, in the template's palette. */
+.landor-alert {
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--tp-secoundery-color);
+  color: var(--tp-theme-color);
+}
+
+.landor-alert.is-error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.landor-field-error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #b42318;
+}
+
+.landor-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--tp-body-color);
+}
+
+/* Header language switch (the template has none). */
+.landor-locale {
+  align-items: center;
+  gap: 6px;
+}
+
+.landor-locale form {
+  display: inline;
+}
+
+.landor-locale button {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.landor-locale button.is-active,
+.landor-locale button:hover {
+  opacity: 1;
+}
+
+.landor-locale form + form::before {
+  content: '/';
+  margin-right: 6px;
+  opacity: 0.4;
+}
+
+.header-sticky .landor-locale button.tp-text-white {
+  color: var(--tp-white-color);
+}
+
+/* Burger lines on the transparent (dark) header. */
+.landor-bar-white span {
+  background-color: var(--tp-white-color) !important;
+}
+
+/* Footer: address line and copyright row (the template ships no copyright text). */
+.landor-footer-address {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.landor-footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.landor-footer-legal {
+  display: flex;
+  gap: 24px;
+}
+
+.landor-footer-legal a:hover {
+  color: var(--tp-secoundery-color);
+}
+
+/* The template's dark footer band uses a background image the theme does not ship: keep the gradient readable. */
+.tp-footer-top.tp-linear-bg {
+  background-color: #131316;
+}
+
+/* 404 card: the template draws it on a background image the theme does not ship. */
+.landor-error-card {
+  background-color: var(--tp-white-color);
+}
+
+/* Contact and member forms built with the template's inputs. */
+.landor-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.landor-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--tp-body-color);
+  cursor: pointer;
+}
+
+.landor-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tp-theme-color);
+}
+
+.landor-form-footer {
+  margin: 25px 0 0;
+  text-align: center;
+  color: var(--tp-body-color);
+}
+
+.landor-form-footer a,
+.landor-link {
+  font-weight: 600;
+  color: var(--tp-theme-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Small label above contact/member form titles and FAQ answers coming from the rich text editor. */
+.landor-contect-tag {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tp-orange-color);
+}
+
+.landor-faq-answer > * + * {
+  margin-top: 12px;
+}
+
+.landor-btn-inline {
+  width: auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.landor-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--tp-secoundery-color);
+  color: var(--tp-theme-color);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.landor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landor-member-hello {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.landor-member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 991px) {
+  .landor-member-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Builder canvas preview: scroll-triggered reveals never fire inside the iframe, so show everything up front. */
+.landor-preview #loading {
+  display: none !important;
+}
+
+.landor-preview .tp_fade_anim,
+.landor-preview .char-animate,
+.landor-preview .char-animate .word,
+.landor-preview .reval-line,
+.landor-preview [data-parallax-y] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/*
+ * Frnkln admin bar (signed-in staff): the core pushes the page down by --frnkln-admin-bar-height. The template's
+ * absolute/fixed headers and the GSAP ScrollSmoother wrapper (fixed, inline top: 0) are positioned against the
+ * viewport, so they move below the bar themselves.
+ */
+html:has(#frnkln-admin-bar) .tp-header-transparent,
+html:has(#frnkln-admin-bar) .header-sticky {
+  top: var(--frnkln-admin-bar-height, 0px);
+}
+
+html:has(#frnkln-admin-bar) #smooth-wrapper {
+  top: var(--frnkln-admin-bar-height, 0px) !important;
+  height: calc(100% - var(--frnkln-admin-bar-height, 0px)) !important;
+}

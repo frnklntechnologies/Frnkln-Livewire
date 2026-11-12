@@ -5,18 +5,20 @@ namespace Frnkln\Themes\Settings;
 use Illuminate\Support\Facades\File;
 
 /**
- * Settings tabs a theme adds to Settings → Theme, declared in
- * resources/themes/{theme}/config/settings_schema.(json|php):
+ * Theme options: the settings tabs a theme adds to Settings → Theme, declared in
+ * resources/themes/{theme}/config/options.json (settings_schema.json/.php are still read for older themes):
  *
  *   {
  *     "sections": [
  *       { "name": "contact", "title": "theme::settings.contact.title", "description": "…", "icon": "contact-01",
- *         "fields": [ { "name": "contact_phone", "label": "…", "type": "phone", "default": "…" } ] }
+ *         "fields": [ { "name": "contact_phone", "label": "…", "type": "phone", "default": "…" },
+ *                     { "name": "primary_color", "type": "color", "css_var": "--color-brand-primary" } ] }
  *     ]
  *   }
  *
- * Each section becomes one tab; each field is stored as `theme.{name}`, so it reaches the theme views
- * in `$theme[name]` (with the declared default when empty). Labels may be translation keys of the theme.
+ * Each section becomes one tab; each field is stored per theme (see ThemeOptions) and reaches the theme views
+ * in `$theme[name]` and `theme_option('name')`, with the declared default when empty. `css_var` fields are
+ * printed as `:root` custom properties by @themeHead. Theme options have a single value (no translations).
  */
 class ThemeSettingsSchema
 {
@@ -27,7 +29,9 @@ class ThemeSettingsSchema
      */
     public const RESERVED_FIELDS = [
         'site_title', 'site_description', 'seo_index', 'seo_og_image', 'copyright', 'date_format',
-        'site_logo', 'favicon', 'social_links', 'homepage_id', 'active', 'tab',
+        'site_logo', 'favicon', 'social_links', 'homepage_id', 'active', 'tab', 'locale', 'show_admin_bar',
+        // Stored per theme by Appearance → Custom CSS.
+        'custom_css',
     ];
 
     /**
@@ -37,8 +41,15 @@ class ThemeSettingsSchema
      */
     public const FIELD_TYPES = [
         'text', 'textarea', 'email', 'number', 'select', 'multi_select', 'checkbox', 'toggle', 'date', 'datetime',
-        'radio', 'range', 'color', 'url', 'currency', 'phone', 'image', 'media',
+        'radio', 'range', 'color', 'url', 'currency', 'phone', 'image', 'media', 'font', 'image_select',
     ];
+
+    /**
+     * Schema files, in lookup order.
+     *
+     * @var array<int, string>
+     */
+    public const FILES = ['config/options.json', 'config/settings_schema.json', 'config/settings_schema.php'];
 
     /**
      * Schema of a theme directory, or null when the theme declares none or the file is not valid JSON/PHP.
@@ -47,21 +58,47 @@ class ThemeSettingsSchema
      */
     public static function load(string $themePath): ?array
     {
-        $jsonFile = rtrim($themePath, '/\\').'/config/settings_schema.json';
-        if (File::exists($jsonFile)) {
-            $decoded = json_decode(File::get($jsonFile), true);
-
-            return is_array($decoded) ? $decoded : null;
+        $file = self::file($themePath);
+        if ($file === null) {
+            return null;
         }
 
-        $phpFile = rtrim($themePath, '/\\').'/config/settings_schema.php';
-        if (File::exists($phpFile)) {
-            $data = require $phpFile;
+        if (str_ends_with($file, '.php')) {
+            $data = require $file;
 
             return is_array($data) ? $data : null;
         }
 
+        $decoded = json_decode(File::get($file), true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+
+    /**
+     * Absolute path of the theme's schema file, or null when it declares none.
+     */
+    public static function file(string $themePath): ?string
+    {
+        foreach (self::FILES as $relative) {
+            $candidate = rtrim($themePath, '/\\').'/'.$relative;
+            if (File::exists($candidate)) {
+                return $candidate;
+            }
+        }
+
         return null;
+    }
+
+    /**
+     * Theme paths in the manifest are relative to the project root.
+     */
+    public static function absolutePath(string $path): string
+    {
+        if ($path === '' || preg_match('#^([a-zA-Z]:[\\\\/]|/)#', $path)) {
+            return $path;
+        }
+
+        return base_path($path);
     }
 
     /**
@@ -132,8 +169,14 @@ class ThemeSettingsSchema
                 if (! in_array($type, self::FIELD_TYPES, true)) {
                     $errors[] = "{$fieldWhere}.type \"{$type}\" is not supported (".implode(', ', self::FIELD_TYPES).').';
                 }
-                if (in_array($type, ['select', 'radio', 'multi_select'], true) && empty($field['options'])) {
+                if (in_array($type, ['select', 'radio', 'multi_select', 'image_select'], true) && empty($field['options'])) {
                     $errors[] = "{$fieldWhere}.options is required for {$type} fields.";
+                }
+                foreach ((array) ($field['css_var'] ?? []) as $property) {
+                    if (! is_string($property) || ! preg_match('/^--[a-z0-9-]+$/i', $property)) {
+                        $errors[] = "{$fieldWhere}.css_var must be a CSS custom property name (e.g. --color-brand-primary) or a list of them.";
+                        break;
+                    }
                 }
             }
         }

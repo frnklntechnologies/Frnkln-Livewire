@@ -28,4 +28,22 @@ return [
     // Notifications Preferences
     'notifications_module_title' => 'Blog',
     'notifications_module_desc' => 'Publicação de artigos, criação de categorias e novos comentários recebidos.',
+
+    // Widgets de tema
+    'admin_bar' => [
+        'edit_post' => 'Editar post',
+    ],
+    'widgets' => [
+        'recent_posts' => [
+            'name' => 'Posts recentes',
+            'description' => 'Últimos posts publicados, com data.',
+        ],
+        'categories' => [
+            'name' => 'Categorias do blog',
+            'description' => 'Lista das categorias publicadas.',
+        ],
+        'fields' => [
+            'limit' => 'Quantidade',
+        ],
+    ],
 ];

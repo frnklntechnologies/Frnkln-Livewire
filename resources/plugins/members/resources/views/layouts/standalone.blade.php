@@ -1,4 +1,4 @@
-{{-- Standalone member area, used only when the active theme has no website::layouts.theme. --}}
+{{-- Standalone member area, used only when the active theme has no layout of its own (theme::layouts.base). --}}
 @php
     $title ??= __('client.member_portal');
     $subtitle ??= null;

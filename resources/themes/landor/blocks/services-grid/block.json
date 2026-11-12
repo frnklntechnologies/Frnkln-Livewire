@@ -1,0 +1,36 @@
+{
+    "icon": "DashboardSquare01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nossos serviços",
+        "heading": "Soluções completas para\ncada etapa do seu *imóvel*",
+        "buttonText": "Fale com um especialista",
+        "buttonUrl": "/contato",
+        "items": [
+            { "icon": "building", "title": "Gestão de obras", "text": "Planejamento, controle de custos e qualidade em cada etapa da construção.", "image": "{theme_assets}/img/services/services-2-img-1.jpg", "url": "/contato" },
+            { "icon": "chart", "title": "Vendas e marketing", "text": "Lançamentos, estande e campanhas digitais com equipe comercial própria.", "image": "{theme_assets}/img/services/services-2-img-2.jpg", "url": "/contato" },
+            { "icon": "ruler", "title": "Arquitetura e design", "text": "Projetos autorais que equilibram estética, conforto e eficiência.", "image": "{theme_assets}/img/services/services-2-img-3.jpg", "url": "/contato" },
+            { "icon": "coins", "title": "Investimento e capital", "text": "Oportunidades de investimento com análise de risco e retorno.", "image": "{theme_assets}/img/services/services-2-img-4.jpg", "url": "/contato" },
+            { "icon": "key", "title": "Locação e administração", "text": "Administração de imóveis com repasse garantido e suporte ao inquilino.", "image": "{theme_assets}/img/services/services-2-img-5.jpg", "url": "/contato" },
+            { "icon": "home", "title": "Incorporação imobiliária", "text": "Do estudo do terreno ao lançamento, com viabilidade e aprovação.", "image": "{theme_assets}/img/services/services-showcase-1.jpg", "url": "/contato" }
+        ]
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "buttonUrl", "type": "url" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                { "key": "icon", "type": "select", "options": "icons" },
+                { "key": "title", "type": "text" },
+                { "key": "text", "type": "textarea" },
+                { "key": "image", "type": "image" },
+                { "key": "url", "type": "url", "label": "landor::blocks.fields.link_url" }
+            ]
+        }
+    ]
+}

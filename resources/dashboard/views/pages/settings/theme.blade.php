@@ -5,6 +5,7 @@
     $copyright = old('copyright', $settings['copyright'] ?? '');
     $dateFormat = old('date_format', $settings['date_format'] ?? 'F j, Y');
     $seoIndex = (bool) old('seo_index', $settings['seo_index'] ?? true);
+    $showAdminBar = (bool) old('show_admin_bar', $settings['show_admin_bar'] ?? true);
     $siteLogo = old('site_logo', $settings['site_logo'] ?? '');
     $favicon = old('favicon', $settings['favicon'] ?? '');
     $seoOgImage = old('seo_og_image', $settings['seo_og_image'] ?? '');
@@ -209,6 +210,19 @@
                             </p>
                         </div>
 
+                        {{-- Admin bar on the public site (signed-in staff only) --}}
+                        <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border bg-card/60 transition-colors" data-setting="show_admin_bar">
+                            <div class="min-w-0 space-y-1">
+                                <label for="show_admin_bar" class="text-sm font-medium text-foreground">
+                                    {{ __('settings.show_admin_bar') }}
+                                </label>
+                                <p class="text-xs text-muted-foreground">
+                                    {{ __('settings.show_admin_bar_help') }}
+                                </p>
+                            </div>
+                            <x-ui.switch id="show_admin_bar" name="show_admin_bar" :checked="$showAdminBar" />
+                        </div>
+
                         {{-- Date Format (Combobox / Command) --}}
                         <div class="space-y-3">
                             <label for="date_format" class="text-sm font-medium text-foreground">
@@ -280,7 +294,7 @@
                 </x-ui.card>
             </div>
 
-            {{-- Panels of the active theme's tabs: one settings section each, fields stored as theme.{field}. --}}
+            {{-- Panels of the active theme's tabs: one options section each, stored per theme (theme_options.{theme}.{field}). --}}
             @foreach($themeTabs ?? [] as $themeTab)
                 <div x-show="activeTab === @js($themeTab['id'])" x-cloak class="space-y-6" data-theme-panel="{{ $themeTab['id'] }}">
                     <x-smart-form.section

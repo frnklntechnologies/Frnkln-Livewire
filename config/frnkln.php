@@ -107,6 +107,20 @@ return [
         'blacklist' => [],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Public Site Locales
+    |--------------------------------------------------------------------------
+    |
+    | Locales visitors can switch to (POST /locale) and that translatable theme
+    | options keep one value for. The default locale stores the base value.
+    |
+    */
+    'locales' => [
+        'pt_BR' => 'Português (Brasil)',
+        'en' => 'English',
+    ],
+
     'themes' => [
         /*
         |----------------------------------------------------------------------
@@ -135,7 +149,7 @@ return [
         | or when the persisted theme id is missing from disk.
         |
         */
-        'default' => 'consora',
+        'default' => 'landor',
     ],
 
     /*

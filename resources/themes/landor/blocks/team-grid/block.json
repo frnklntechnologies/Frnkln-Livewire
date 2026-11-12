@@ -1,0 +1,30 @@
+{
+    "icon": "UserMultiple02Icon",
+    "section": true,
+    "defaultProps": {
+        "items": [
+            { "name": "Cristiano Moreira", "text": "Diretor de engenharia, 15 anos\nde obras residenciais e comerciais.", "image": "{theme_assets}/img/team/team-member-1.jpg", "linkedin": "https://www.linkedin.com", "instagram": "", "email": "cristiano@landor.com.br", "phone": "" },
+            { "name": "Jonas Pereira", "text": "Arquiteto responsável, apaixonado\npor projetos autorais.", "image": "{theme_assets}/img/team/team-member-2.jpg", "linkedin": "https://www.linkedin.com", "instagram": "", "email": "jonas@landor.com.br", "phone": "" },
+            { "name": "Daniel Andrade", "text": "Gerente de vendas, 10 anos\nde mercado imobiliário.", "image": "{theme_assets}/img/team/team-member-3.jpg", "linkedin": "https://www.linkedin.com", "instagram": "", "email": "daniel@landor.com.br", "phone": "" },
+            { "name": "Marina Lopes", "text": "Corretora sênior, especialista\nem imóveis de alto padrão.", "image": "{theme_assets}/img/team/team-member-5.jpg", "linkedin": "https://www.linkedin.com", "instagram": "", "email": "marina@landor.com.br", "phone": "" },
+            { "name": "Alexandre Souza", "text": "Consultor de investimentos\nimobiliários e renda.", "image": "{theme_assets}/img/team/team-member-6.jpg", "linkedin": "https://www.linkedin.com", "instagram": "", "email": "alexandre@landor.com.br", "phone": "" },
+            { "name": "Beatriz Nunes", "text": "Atendimento ao cliente e\npós-venda.", "image": "{theme_assets}/img/team/team-member-7.jpg", "linkedin": "https://www.linkedin.com", "instagram": "", "email": "beatriz@landor.com.br", "phone": "" }
+        ]
+    },
+    "fields": [
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "name",
+            "fields": [
+                { "key": "name", "type": "text" },
+                { "key": "text", "type": "textarea" },
+                { "key": "image", "type": "image" },
+                { "key": "linkedin", "type": "url" },
+                { "key": "instagram", "type": "url" },
+                { "key": "email", "type": "text" },
+                { "key": "phone", "type": "text" }
+            ]
+        }
+    ]
+}

@@ -18,6 +18,10 @@ return [
     'editors' => [
         'css_title' => 'Custom CSS',
         'css_desc' => 'Add custom CSS to your website',
+        'css_global_title' => 'Site CSS',
+        'css_global_desc' => 'Applied to every theme.',
+        'css_theme_title' => ':theme theme CSS',
+        'css_theme_desc' => 'Saved with the active theme and applied after the site CSS, only while this theme is active.',
         'js_title' => 'Custom JS',
         'js_desc' => 'Add custom JavaScript to your website',
         'html_title' => 'Custom HTML',

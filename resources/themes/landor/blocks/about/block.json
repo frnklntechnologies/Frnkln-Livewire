@@ -1,0 +1,38 @@
+{
+    "icon": "Building03Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Sobre nós",
+        "heading": "Criamos empreendimentos marcantes\nque geram valor duradouro\npara *moradores e investidores*",
+        "badgeLabel": "Desde",
+        "badgeValue": "1998",
+        "secondBadgeLabel": "Projetos",
+        "secondBadgeValue": "2860",
+        "image": "{theme_assets}/img/about/about-thumb.jpg",
+        "videoUrl": "https://www.youtube.com/watch?v=ZXvQzO6C-qc",
+        "videoTitle": "Criamos\nmodernidade",
+        "text": "Somos uma incorporadora independente dedicada a entregar soluções imobiliárias inovadoras. Nosso time atua em incorporação, gestão de ativos e construção, com foco em qualidade, sustentabilidade e atendimento próximo a cada cliente.",
+        "highlight": "Vamos construir algo memorável!",
+        "ctaText": "Tem alguma dúvida? Fale direto com o nosso time.",
+        "phone": "",
+        "buttonText": "Saiba mais",
+        "buttonUrl": "/sobre-nos"
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "badgeLabel", "type": "text" },
+        { "key": "badgeValue", "type": "text" },
+        { "key": "secondBadgeLabel", "type": "text" },
+        { "key": "secondBadgeValue", "type": "text" },
+        { "key": "image", "type": "image" },
+        { "key": "videoUrl", "type": "url", "help": "landor::blocks.fields.video_url_help" },
+        { "key": "videoTitle", "type": "textarea" },
+        { "key": "text", "type": "textarea" },
+        { "key": "highlight", "type": "text" },
+        { "key": "ctaText", "type": "textarea" },
+        { "key": "phone", "type": "text", "help": "landor::blocks.fields.phone_help" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "buttonUrl", "type": "url" }
+    ]
+}

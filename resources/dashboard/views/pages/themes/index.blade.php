@@ -258,6 +258,42 @@
             <p class="text-base font-medium">{{ __('client.no_themes_found') }}</p>
         </div>
 
+        {{-- Demo content of the active theme (presets of its theme.json) --}}
+        @if(! empty($presets))
+            <x-ui.card class="mt-6">
+                <x-card-head icon="package" :title="__('themes.presets.title')" />
+                <x-ui.card-content class="space-y-4">
+                    @foreach($presets as $preset)
+                        <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border bg-card/60 transition-colors">
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold">{{ $preset['name'] }}</p>
+                                @if($preset['description'])
+                                    <p class="text-xs text-muted-foreground">{{ $preset['description'] }}</p>
+                                @endif
+                            </div>
+                            @if($canImportPresets)
+                                <x-ui.alert-dialog
+                                    :title="__('themes.presets.confirm_title', ['name' => $preset['name']])"
+                                    :description="__('themes.presets.confirm_description')"
+                                    :confirm-text="__('themes.presets.import')"
+                                    :cancel-text="__('common.cancel')"
+                                    confirm-variant="default"
+                                    :action="route('themes.presets.import', ['id' => $activeTheme, 'preset' => $preset['id']])"
+                                >
+                                    <x-slot:trigger>
+                                        <x-ui.button type="button" variant="outline" size="sm">
+                                            <x-hugeicons-download-04 class="mr-2 h-4 w-4" />
+                                            {{ __('themes.presets.import') }}
+                                        </x-ui.button>
+                                    </x-slot:trigger>
+                                </x-ui.alert-dialog>
+                            @endif
+                        </div>
+                    @endforeach
+                </x-ui.card-content>
+            </x-ui.card>
+        @endif
+
         {{-- Preview Modal Dialog --}}
         <div x-show="previewModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
             <div @click.outside="previewModalOpen = false" class="w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-xl space-y-4">
@@ -353,6 +389,26 @@
                                 <template x-if="impact.pages_count > impact.pages.length">
                                     <p x-text="@js(__('themes.impact.more_pages')).replace(':count', impact.pages_count - impact.pages.length)"></p>
                                 </template>
+                            </x-ui.alert-description>
+                        </x-ui.alert>
+                    </template>
+
+                    {{-- Plugins the theme requires (theme.json required_plugins) --}}
+                    <template x-if="impact && (impact.plugins_missing || []).length">
+                        <x-ui.alert variant="destructive">
+                            <x-hugeicons-plug-01 class="h-4 w-4" />
+                            <x-ui.alert-title>{{ __('themes.required_plugins') }}</x-ui.alert-title>
+                            <x-ui.alert-description class="text-xs">
+                                <p x-text="@js(__('themes.required_plugins_missing')).replace(':plugins', impact.plugins_missing.join(', '))"></p>
+                            </x-ui.alert-description>
+                        </x-ui.alert>
+                    </template>
+                    <template x-if="impact && (impact.plugins_to_enable || []).length">
+                        <x-ui.alert variant="info">
+                            <x-hugeicons-plug-01 class="h-4 w-4" />
+                            <x-ui.alert-title>{{ __('themes.required_plugins') }}</x-ui.alert-title>
+                            <x-ui.alert-description class="text-xs">
+                                <p x-text="@js(__('themes.required_plugins_enable')).replace(':plugins', impact.plugins_to_enable.join(', '))"></p>
                             </x-ui.alert-description>
                         </x-ui.alert>
                     </template>

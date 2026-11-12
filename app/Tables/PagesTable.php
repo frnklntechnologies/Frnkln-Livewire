@@ -9,6 +9,7 @@ use Frnkln\Tables\Columns\Column;
 use Frnkln\Tables\Filters\Filter;
 use Frnkln\Tables\TableAbstract;
 use Frnkln\Tables\Traits\HasEditLock;
+use Frnkln\Themes\Theme;
 use Illuminate\Database\Eloquent\Builder;
 
 class PagesTable extends TableAbstract
@@ -39,11 +40,10 @@ class PagesTable extends TableAbstract
                 return ! empty($blogPageId) && (string) $row->id === (string) $blogPageId;
             }),
             Column::make('template')->label(__('pages.fields.template'))->type(Column::TYPE_BADGE)
-                ->options([
-                    'default' => ['label' => __('pages.templates.default')],
-                    'full_width' => ['label' => __('pages.templates.full_width')],
-                    'without_layout' => ['label' => __('pages.templates.without_layout')],
-                ]),
+                ->options(array_map(
+                    fn (array $template): array => ['label' => $template['label']],
+                    app(Theme::class)->pageTemplates(),
+                )),
             Column::make('status')->label(__('pages.fields.status'))->type(Column::TYPE_STATUS)->sortable()
                 ->options([
                     'published' => ['label' => __('pages.statuses.published'), 'color' => 'text-green-600'],
@@ -68,11 +68,7 @@ class PagesTable extends TableAbstract
                 ->label(__('pages.fields.template'))
                 ->icon('Layout2ColumnIcon')
                 ->type(Filter::TYPE_SELECT)
-                ->options([
-                    ['value' => 'default', 'label' => __('pages.templates.default')],
-                    ['value' => 'full_width', 'label' => __('pages.templates.full_width')],
-                    ['value' => 'without_layout', 'label' => __('pages.templates.without_layout')],
-                ]),
+                ->options(app(Theme::class)->pageTemplateOptions()),
         ];
     }
 

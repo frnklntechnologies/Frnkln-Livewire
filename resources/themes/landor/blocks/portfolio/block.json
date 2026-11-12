@@ -1,0 +1,28 @@
+{
+    "icon": "Image02Icon",
+    "section": true,
+    "defaultProps": {
+        "backText": "Projetos selecionados",
+        "items": [
+            { "title": "Edifício residencial", "location": "Vila Madalena, São Paulo", "year": "2019", "image": "{theme_assets}/img/portfolio/portfolio-thumb-1.jpg", "url": "/portfolio" },
+            { "title": "Centro empresarial", "location": "Faria Lima, São Paulo", "year": "2020", "image": "{theme_assets}/img/portfolio/portfolio-thumb-2.jpg", "url": "/portfolio" },
+            { "title": "Hotel Paradiso", "location": "Praia do Forte, Bahia", "year": "2019", "image": "{theme_assets}/img/portfolio/portfolio-thumb-3.jpg", "url": "/portfolio" },
+            { "title": "Residencial Jardins", "location": "Jardins, São Paulo", "year": "2021", "image": "{theme_assets}/img/portfolio/portfolio-thumb-4.jpg", "url": "/portfolio" }
+        ]
+    },
+    "fields": [
+        { "key": "backText", "type": "text", "help": "landor::blocks.fields.back_text_help" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                { "key": "title", "type": "text" },
+                { "key": "location", "type": "text" },
+                { "key": "year", "type": "text" },
+                { "key": "image", "type": "image" },
+                { "key": "url", "type": "url", "label": "landor::blocks.fields.link_url" }
+            ]
+        }
+    ]
+}

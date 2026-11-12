@@ -25,6 +25,17 @@ class ThemeValidator
             'minimum_core_version' => ['nullable', 'string', 'regex:/^\d+\.\d+\.\d+$/'],
             'supports' => ['nullable', 'array', 'list', 'max:50'],
             'supports.*' => ['string', 'max:64', 'regex:/^[a-z][a-z0-9\-]*$/'],
+            'namespace' => ['nullable', 'string', 'max:150', 'regex:/^[A-Z][A-Za-z0-9_]*(\\\\[A-Z][A-Za-z0-9_]*)*\\\\?$/'],
+            'class' => ['nullable', 'string', 'max:250'],
+            'inherit' => ['nullable', 'string', 'max:100', 'regex:/^[a-z0-9][a-z0-9\-]*$/'],
+            'required_plugins' => ['nullable', 'array', 'list', 'max:50'],
+            'required_plugins.*' => ['string', 'max:100', 'regex:/^[a-z0-9][a-z0-9\-]*$/'],
+            'presets' => ['nullable', 'array', 'list', 'max:50'],
+            'presets.*.id' => ['required', 'string', 'max:64', 'regex:/^[a-z0-9][a-z0-9\-]*$/', 'distinct'],
+            'presets.*.name' => ['required', 'string', 'max:150'],
+            'presets.*.description' => ['nullable', 'string', 'max:500'],
+            'presets.*.seeder' => ['required', 'string', 'max:250'],
+            'presets.*.screenshot' => ['nullable', 'string', 'max:250', 'regex:/^[A-Za-z0-9_\-\/]+\.(png|jpe?g|webp)$/'],
         ]);
 
         return $validator->fails() ? $validator->errors()->toArray() : [];

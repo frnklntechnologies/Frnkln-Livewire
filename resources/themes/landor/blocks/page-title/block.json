@@ -1,0 +1,19 @@
+{
+    "icon": "Heading01Icon",
+    "section": true,
+    "thumbnail": "{theme_assets}/img/hero/hero-gallery-4.jpg",
+    "variants": [
+        { "value": "image", "label": "landor::blocks.variants.page_title_image", "image": "{theme_assets}/img/hero/hero-gallery-4.jpg" },
+        { "value": "solid", "label": "landor::blocks.variants.page_title_solid" }
+    ],
+    "defaultProps": {
+        "title": "Sobre nós",
+        "subtitle": "",
+        "image": "{theme_assets}/img/hero/hero-gallery-4.jpg"
+    },
+    "fields": [
+        { "key": "title", "type": "text" },
+        { "key": "subtitle", "type": "textarea" },
+        { "key": "image", "type": "image", "label": "landor::blocks.fields.background_image" }
+    ]
+}

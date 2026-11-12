@@ -15,7 +15,7 @@ use Illuminate\Support\ViewErrorBag;
 use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
-    useTheme('consora');
+    useTheme('landor');
     view()->share('errors', new ViewErrorBag);
 
     Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'web']);
@@ -64,10 +64,10 @@ function builderPage(string $title, array $types): Page
 }
 
 test('the impact report counts theme blocks the target theme does not ship, nested ones included', function () {
-    builderPage('Home', ['consora/hero', 'old-theme/hero', ['old-theme/cta', 'core/text']]);
-    builderPage('Contato', ['consora/contact-form', 'core/heading']);
+    builderPage('Home', ['landor/hero-video', 'old-theme/hero', ['old-theme/cta', 'core/text']]);
+    builderPage('Contato', ['landor/contact-form', 'core/heading']);
 
-    $response = $this->actingAs($this->admin)->getJson(route('themes.impact', 'consora'));
+    $response = $this->actingAs($this->admin)->getJson(route('themes.impact', 'landor'));
 
     $response->assertOk()
         ->assertJsonPath('blocks', 2)
@@ -81,7 +81,7 @@ test('switching to a theme without builder blocks reports every theme block', fu
     File::ensureDirectoryExists($themesPath.'/plain');
     File::put($themesPath.'/plain/theme.json', json_encode(['id' => 'plain', 'name' => 'Plain']));
 
-    builderPage('Home', ['consora/hero', 'consora/cta', 'core/text']);
+    builderPage('Home', ['landor/hero-video', 'landor/about', 'core/text']);
 
     $validator = new ThemeValidator;
     $manager = new ThemeManager(new ThemeManifest(new Filesystem, $validator, $themesPath, $themesPath.'/manifest.php'), $validator);
@@ -94,7 +94,7 @@ test('switching to a theme without builder blocks reports every theme block', fu
 });
 
 test('only theme managers can read the impact report of an installed theme', function () {
-    $this->actingAs(User::factory()->create())->getJson(route('themes.impact', 'consora'))->assertForbidden();
+    $this->actingAs(User::factory()->create())->getJson(route('themes.impact', 'landor'))->assertForbidden();
     $this->actingAs($this->admin)->getJson(route('themes.impact', 'missing-theme'))->assertNotFound();
 });
 
@@ -102,7 +102,7 @@ test('blocks of an inactive theme are reported as unavailable, other blocks are 
     $registry = app(UiBlocksRegistry::class);
 
     expect($registry->isUnavailable('old-theme/hero'))->toBeTrue()
-        ->and($registry->isUnavailable('consora/hero'))->toBeFalse()
+        ->and($registry->isUnavailable('landor/hero-video'))->toBeFalse()
         ->and($registry->isUnavailable('core/text'))->toBeFalse()
         ->and($registry->isUnavailable('plugin/unknown'))->toBeFalse();
 });
@@ -127,6 +127,6 @@ test('the builder receives the installed theme names to explain unavailable bloc
     $this->actingAs($this->admin)->get(route('pages.builder', $page->uuid))
         ->assertOk()
         ->assertSee('installedThemes', false)
-        ->assertSee('Consora Business Consulting', false)
+        ->assertSee('Landor Real Estate', false)
         ->assertSee(e(__('pages.builder.unavailable.inactive_theme')), false);
 });

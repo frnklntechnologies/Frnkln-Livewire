@@ -33,8 +33,34 @@
                     />
                 </template>
 
+                {{-- Visual select: options with a preview image (theme block "variants"). --}}
+                <template x-if="field.type === 'select' && (field.options || []).some(option => option.image)">
+                    <div class="grid grid-cols-2 gap-2" role="radiogroup" :aria-label="field.label" data-variant-picker>
+                        <template x-for="option in field.options" :key="option.value">
+                            <button
+                                type="button"
+                                role="radio"
+                                :aria-checked="String(selectedElement.props?.[field.key] ?? '') === String(option.value) ? 'true' : 'false'"
+                                @click="updateBlockProps(selectedElement.id, { [field.key]: option.value })"
+                                :class="String(selectedElement.props?.[field.key] ?? '') === String(option.value) ? 'border-primary ring-1 ring-primary/30 bg-primary/5' : 'border-border hover:bg-muted/50'"
+                                class="flex flex-col gap-1.5 rounded-lg border p-1.5 text-left transition cursor-pointer"
+                            >
+                                <template x-if="option.image">
+                                    <img :src="option.image" alt="" loading="lazy" class="aspect-video w-full rounded-md border border-border object-cover bg-muted">
+                                </template>
+                                <template x-if="! option.image">
+                                    <span class="aspect-video w-full rounded-md border border-dashed border-border bg-muted/60 flex items-center justify-center text-muted-foreground">
+                                        <x-hugeicons-paint-board class="h-4 w-4" />
+                                    </span>
+                                </template>
+                                <span class="truncate text-[11px] font-medium" x-text="option.label"></span>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
                 {{-- Select --}}
-                <template x-if="field.type === 'select'">
+                <template x-if="field.type === 'select' && ! (field.options || []).some(option => option.image)">
                     <x-ui.combobox
                         size="sm"
                         :searchable="false"

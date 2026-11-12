@@ -2,7 +2,7 @@
     Standalone document loaded into the builder canvas iframe: the active theme layout (its own CSS/JS)
     wrapping a single rendered block, so the canvas shows exactly what the public site renders.
 --}}
-@extends('website::layouts.theme', [
+@extends('theme::layouts.base', [
     'title' => __('pages.builder.preview_title'),
     'menuItems' => [],
     'footerMenuItems' => [],

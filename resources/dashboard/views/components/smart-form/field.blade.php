@@ -39,7 +39,7 @@
     <div class="{{ $colSpanClass }}">
         <div class="space-y-1.5">
             @if(!in_array($type, ['checkbox', 'toggle']))
-                <label for="{{ $name }}" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                <label for="{{ $name }}" id="{{ $name }}-label" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                     {{ $label }}
                     @if($required)
                         <span class="text-red-500 ml-1">*</span>
@@ -102,6 +102,28 @@
                     >{{ $value }}</x-ui.textarea>
                     @break
 
+                @case('image_select')
+                    {{-- Visual choice (theme options): one card per option, with its preview image. --}}
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1" role="radiogroup" aria-labelledby="{{ $name }}-label">
+                        @foreach($field['options'] ?? [] as $opt)
+                            @php
+                                $val = (string) ($opt['value'] ?? '');
+                                $isChecked = (string) $value === $val;
+                                $optionId = $name.'_option_'.$loop->index;
+                            @endphp
+                            <div class="rounded-xl border bg-card/60 p-2 transition-colors has-checked:border-primary has-checked:ring-1 has-checked:ring-primary/30 hover:bg-muted/40">
+                                @if(! empty($opt['image']))
+                                    <label for="{{ $optionId }}" class="block cursor-pointer">
+                                        <img src="{{ $opt['image'] }}" alt="" loading="lazy" class="mb-2 aspect-video w-full rounded-lg border object-cover bg-muted">
+                                    </label>
+                                @endif
+                                <x-ui.radio :id="$optionId" :name="$name" :value="$val" :checked="$isChecked" :disabled="$disabled" :label="$opt['label'] ?? $val" />
+                            </div>
+                        @endforeach
+                    </div>
+                    @break
+
+                @case('font')
                 @case('select')
                     @php
                         $selectOptions = [];

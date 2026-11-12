@@ -6,6 +6,7 @@ use App\Models\Menu;
 use Frnkln\Tables\Actions\Action;
 use Frnkln\Tables\Columns\Column;
 use Frnkln\Tables\TableAbstract;
+use Frnkln\Themes\Theme;
 use Illuminate\Database\Eloquent\Builder;
 
 class MenusTable extends TableAbstract
@@ -25,9 +26,7 @@ class MenusTable extends TableAbstract
             Column::make('name')->label(__('menus.fields.name'))->searchable()->sortable(),
             Column::make('items_count')->label(__('menus.nodes'))->type(Column::TYPE_NUMBER)->sortable(),
             Column::make('location')->label(__('menus.fields.location'))->type(Column::TYPE_BADGE)
-                ->options([
-                    'main_navigation' => ['label' => __('menus.main_navigation')],
-                ]),
+                ->options(array_map(fn (string $label): array => ['label' => $label], app(Theme::class)->menuLocations())),
             Column::make('is_active')->label(__('menus.fields.status'))->type(Column::TYPE_STATUS)
                 ->options([
                     '1' => ['label' => __('menus.active'), 'color' => 'text-emerald-600'],

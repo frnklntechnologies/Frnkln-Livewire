@@ -12,12 +12,14 @@ use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\ValidateApiKey;
 use App\Services\ErrorReportingService;
 use Frnkln\Plugins\Http\Middleware\EnsurePluginEnabled;
+use Frnkln\Themes\View\ThemeErrorPages;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -57,6 +59,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->report(function (Throwable $e): void {
             app(ErrorReportingService::class)->report($e);
         });
+
+        // Public error pages (404, 403, 500, 503) rendered with the active theme's own layout.
+        $exceptions->render(fn (HttpExceptionInterface $e, Request $request) => app(ThemeErrorPages::class)->render($e, $request));
 
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
             if (! $request->expectsJson()) {

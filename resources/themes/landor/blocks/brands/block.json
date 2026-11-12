@@ -1,0 +1,25 @@
+{
+    "icon": "StarIcon",
+    "section": true,
+    "defaultProps": {
+        "items": [
+            { "image": "{theme_assets}/img/brand/brand-1.png", "name": "" },
+            { "image": "{theme_assets}/img/brand/brand-2.png", "name": "" },
+            { "image": "{theme_assets}/img/brand/brand-3.png", "name": "" },
+            { "image": "{theme_assets}/img/brand/brand-4.png", "name": "" },
+            { "image": "{theme_assets}/img/brand/brand-5.png", "name": "" },
+            { "image": "{theme_assets}/img/brand/brand-6.png", "name": "" }
+        ]
+    },
+    "fields": [
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "name",
+            "fields": [
+                { "key": "image", "type": "image", "label": "landor::blocks.fields.logo" },
+                { "key": "name", "type": "text" }
+            ]
+        }
+    ]
+}

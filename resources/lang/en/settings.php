@@ -105,6 +105,8 @@ return [
     'date_format' => 'Date format',
     'date_format_placeholder' => 'Select date format',
     'date_format_help' => 'Choose date format for your front theme.',
+    'show_admin_bar' => 'Admin bar on the site',
+    'show_admin_bar_help' => 'Shows, at the top of the site and only to signed-in staff, the bar with the Frnkln logo and shortcuts to edit the page, the theme, widgets, menus and CSS.',
     'custom_format' => 'Custom format',
     'custom_format_placeholder' => 'Eg: d-m-Y',
     'logo_favicon_title' => 'Logo & Favicon',

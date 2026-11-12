@@ -23,11 +23,11 @@ beforeEach(function () {
 test('member can view login and register pages with active theme layout', function () {
     $response = $this->get('/login');
     $response->assertOk();
-    $response->assertViewIs('website::plugins.members.auth.login');
+    $response->assertViewIs('theme::plugins.members.auth.login');
 
     $registerResponse = $this->get('/register');
     $registerResponse->assertOk();
-    $registerResponse->assertViewIs('website::plugins.members.auth.register');
+    $registerResponse->assertViewIs('theme::plugins.members.auth.register');
 });
 
 test('member pages render inside the active theme with the site menus and the form only once', function (string $path, string $formAction) {
@@ -38,10 +38,10 @@ test('member pages render inside the active theme with the site menus and the fo
     $html = $this->get($path)->assertOk()->getContent();
 
     expect($html)
-        ->toContain('theme-consulting')
-        ->toContain('vendor/themes/consora/css/main.css')
+        ->toContain('landor-theme')
+        ->toContain('vendor/themes/landor/css/main.css')
         ->toContain('tp-breadcrumb-title')
-        ->toContain('tp-contact-from')->toContain('tp-contact-input')->toContain('tp-btn')
+        ->toContain('tp-contect-box')->toContain('tp-contect-box-input')->toContain('tp-btn')
         ->toContain('Item do menu do site')
         ->not->toContain('data-slot="alert"')
         ->not->toContain("{' '}")
@@ -63,7 +63,7 @@ test('member pages use only the theme markup, not the plugin styling', function 
 test('themes without their own member pages fall back to the plugin views', function () {
     $emptyTheme = storage_path('framework/testing/theme-without-member-pages');
     File::ensureDirectoryExists($emptyTheme);
-    View::replaceNamespace('website', $emptyTheme);
+    View::replaceNamespace('theme', $emptyTheme);
     View::getFinder()->flush();
 
     $this->get('/login')
@@ -80,7 +80,7 @@ test('member portal pages render inside the active theme', function () {
     foreach (['/account/profile', '/account/profile/edit'] as $path) {
         $this->actingAs($member, 'member')->get($path)
             ->assertOk()
-            ->assertSee('theme-consulting', false)
+            ->assertSee('landor-theme', false)
             ->assertSee('tp-section-title', false)
             ->assertSee(route('member.logout'), false);
     }
@@ -130,14 +130,14 @@ test('member can login and access /account/profile and /account/profile/edit', f
     // /account/profile shows dashboard
     $accountResponse = $this->actingAs($member, 'member')->get('/account/profile');
     $accountResponse->assertOk();
-    $accountResponse->assertViewIs('website::plugins.members.portal.dashboard');
+    $accountResponse->assertViewIs('theme::plugins.members.portal.dashboard');
     $accountResponse->assertViewHas('member');
     expect($accountResponse->viewData('member')['email'])->toBe('john@member.test');
 
     // /account/profile/edit shows profile edit page
     $editResponse = $this->actingAs($member, 'member')->get('/account/profile/edit');
     $editResponse->assertOk();
-    $editResponse->assertViewIs('website::plugins.members.portal.profile');
+    $editResponse->assertViewIs('theme::plugins.members.portal.profile');
     $editResponse->assertViewHas('member');
     expect($editResponse->viewData('member')['email'])->toBe('john@member.test');
 });

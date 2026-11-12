@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Services\SettingsService;
+use Frnkln\Themes\Theme;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,8 +21,12 @@ class CustomCodeController extends Controller
     {
         Gate::authorize('settings.custom_code');
 
+        $theme = app(Theme::class);
+
         return view('dashboard::pages.settings.custom-css', [
             'value' => (string) $this->settings->get('custom_css', ''),
+            'themeValue' => (string) $this->settings->get(Theme::customCssKey($theme->id()), ''),
+            'themeName' => $theme->name(),
         ]);
     }
 
@@ -30,12 +35,16 @@ class CustomCodeController extends Controller
         Gate::authorize('settings.custom_code');
 
         $validated = $request->validate([
-            'value' => 'nullable|string',
+            'value' => 'nullable|string|max:200000',
+            'theme_value' => 'nullable|string|max:200000',
         ]);
 
-        $sanitized = $this->sanitizeCss($validated['value'] ?? '');
+        Setting::setValue('custom_css', $this->sanitizeCss($validated['value'] ?? ''));
 
-        Setting::setValue('custom_css', $sanitized);
+        // CSS of the active theme only: stored with the theme and printed only while it is active.
+        if ($request->has('theme_value')) {
+            Setting::setValue(Theme::customCssKey(app(Theme::class)->id()), $this->sanitizeCss($validated['theme_value'] ?? ''));
+        }
 
         return back()->with('success', __('settings.flash_custom_css_updated'));
     }

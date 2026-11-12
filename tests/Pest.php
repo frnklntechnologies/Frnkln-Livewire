@@ -1,9 +1,9 @@
 <?php
 
 use Frnkln\Themes\Blocks\ThemeBlockCatalog;
+use Frnkln\Themes\Theme;
 use Frnkln\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\View;
 use Tests\TestCase;
 
 /*
@@ -56,17 +56,16 @@ function something()
 }
 
 /**
- * Switch the public theme for the current test: active theme, `website::` views and the theme's
- * service provider (translations and builder blocks). Public routes keep the boot-time theme's
- * controller, which renders the `website::` views of whichever theme is active.
+ * Switch the public theme for the current test: active theme (the Theme runtime re-registers the `theme::`
+ * views and translations), the theme's optional service provider, its builder blocks and its boot().
+ * Public routes are core routes, so they render whichever theme is active.
  */
 function useTheme(string $themeId): void
 {
     $themeManager = app(ThemeManager::class);
     $themeManager->setActiveTheme($themeId);
 
-    View::replaceNamespace('website', resource_path("themes/{$themeId}/resources/views"));
-    View::getFinder()->flush();
     $themeManager->registerActiveProvider();
     app(ThemeBlockCatalog::class)->register($themeId);
+    app(Theme::class)->boot();
 }

@@ -2,6 +2,7 @@
 
 namespace Plugins\Blueprints\LocationRules;
 
+use Frnkln\Themes\Theme;
 use Plugins\Blueprints\Contracts\LocationRuleInterface;
 
 class PageTemplateRule implements LocationRuleInterface
@@ -29,13 +30,12 @@ class PageTemplateRule implements LocationRuleInterface
         ];
     }
 
+    /**
+     * Templates of the active theme (core templates plus the theme's own).
+     */
     public function getAvailableValues(): array
     {
-        return [
-            ['value' => 'default', 'label' => 'Default'],
-            ['value' => 'full_width', 'label' => 'Full Width'],
-            ['value' => 'without_layout', 'label' => 'Without Layout'],
-        ];
+        return app(Theme::class)->pageTemplateOptions();
     }
 
     public function matches(string $operator, string $targetValue, array $context): bool

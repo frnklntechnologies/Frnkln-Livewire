@@ -1,0 +1,22 @@
+{
+    "icon": "HelpCircleIcon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Dúvidas frequentes",
+        "heading": "Perguntas\n*frequentes!*",
+        "buttonText": "Fale com um corretor",
+        "buttonUrl": "/contato",
+        "category": "",
+        "limit": 6,
+        "emptyText": "Nenhuma pergunta cadastrada ainda."
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "buttonUrl", "type": "url" },
+        { "key": "category", "type": "text", "label": "landor::blocks.fields.faq_category", "help": "landor::blocks.fields.faq_category_help" },
+        { "key": "limit", "type": "number" },
+        { "key": "emptyText", "type": "text" }
+    ]
+}

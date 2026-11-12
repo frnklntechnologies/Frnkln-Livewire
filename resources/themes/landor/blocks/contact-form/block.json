@@ -1,0 +1,20 @@
+{
+    "icon": "MailSend01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Atendimento rápido",
+        "heading": "Orientação especializada para imóveis\nresidenciais e *comerciais*",
+        "image": "{theme_assets}/img/hero/hero-gallery-3.jpg",
+        "subjects": "Quero comprar um imóvel\nQuero vender meu imóvel\nQuero investir\nOutros assuntos",
+        "note": "Retornamos em até um dia útil.\nCampos obrigatórios estão marcados.",
+        "buttonText": "Agendar uma conversa"
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "image", "type": "image", "label": "landor::blocks.fields.background_image" },
+        { "key": "subjects", "type": "textarea", "help": "landor::blocks.fields.subjects_help" },
+        { "key": "note", "type": "textarea" },
+        { "key": "buttonText", "type": "text" }
+    ]
+}

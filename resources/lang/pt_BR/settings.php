@@ -105,6 +105,8 @@ return [
     'date_format' => 'Formato de data',
     'date_format_placeholder' => 'Selecione o formato de data',
     'date_format_help' => 'Escolha o formato de data para o seu tema frontal.',
+    'show_admin_bar' => 'Barra de administração no site',
+    'show_admin_bar_help' => 'Exibe no topo do site, só para a equipe logada, a barra com o logo Frnkln e atalhos para editar a página, o tema, widgets, menus e CSS.',
     'custom_format' => 'Personalizado',
     'custom_format_placeholder' => 'Ex: d-m-Y',
     'logo_favicon_title' => 'Logo & Favicon',

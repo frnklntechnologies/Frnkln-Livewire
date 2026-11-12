@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Pages;
 
 use App\Enums\PageStatus;
-use App\Enums\PageTemplate;
+use App\Rules\ThemePageTemplate;
 use App\Rules\UniqueSlugAcrossEntities;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -48,7 +48,7 @@ class StorePageRequest extends FormRequest
             ],
             'description' => ['nullable', 'string'],
             'content' => ['nullable', 'string'],
-            'template' => ['required', Rule::enum(PageTemplate::class)],
+            'template' => ['required', new ThemePageTemplate],
             'status' => ['required', Rule::enum(PageStatus::class)],
             'faq_schema' => ['nullable', 'array'],
             'faq_schema.*.question' => ['required', 'string'],

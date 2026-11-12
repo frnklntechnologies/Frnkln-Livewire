@@ -1,0 +1,29 @@
+{
+    "icon": "Image01Icon",
+    "section": true,
+    "defaultProps": {
+        "heading": "Legado",
+        "text": "Cada empreendimento Landor é mais que\num endereço. É um diálogo entre paisagem,\narquitetura e luz, pensado para pertencer,\npara durar e para inspirar.",
+        "items": [
+            { "image": "{theme_assets}/img/floting/floting-img-1.jpg", "label": "Moderno" },
+            { "image": "{theme_assets}/img/floting/floting-img-2.jpg", "label": "Cultura" },
+            { "image": "{theme_assets}/img/floting/floting-img-3.jpg", "label": "Momento" },
+            { "image": "{theme_assets}/img/floting/floting-img-4.jpg", "label": "Legado" },
+            { "image": "{theme_assets}/img/floting/floting-img-5.jpg", "label": "Paixão" }
+        ]
+    },
+    "fields": [
+        { "key": "heading", "type": "text" },
+        { "key": "text", "type": "textarea" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "label",
+            "help": "landor::blocks.fields.heritage_items_help",
+            "fields": [
+                { "key": "image", "type": "image" },
+                { "key": "label", "type": "text" }
+            ]
+        }
+    ]
+}

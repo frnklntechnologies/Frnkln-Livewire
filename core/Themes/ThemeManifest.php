@@ -20,7 +20,7 @@ class ThemeManifest
     /**
      * Shape version of each cached entry; a cache written by an older core is rebuilt instead of trusted.
      */
-    public const SCHEMA_VERSION = 2;
+    public const SCHEMA_VERSION = 3;
 
     protected ThemeBlockLoader $blockLoader;
 

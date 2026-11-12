@@ -1,0 +1,14 @@
+{
+    "icon": "LayoutGridIcon",
+    "section": true,
+    "defaultProps": {
+        "limit": 9,
+        "category": "",
+        "emptyText": "Nenhum artigo publicado ainda."
+    },
+    "fields": [
+        { "key": "category", "type": "category" },
+        { "key": "limit", "type": "number" },
+        { "key": "emptyText", "type": "text" }
+    ]
+}

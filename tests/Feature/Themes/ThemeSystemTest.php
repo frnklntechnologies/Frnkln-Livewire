@@ -188,6 +188,6 @@ test('users with only settings.general cannot activate or delete themes', functi
     $user = User::factory()->create();
     $user->givePermissionTo('settings.general');
 
-    $this->actingAs($user)->post(route('themes.activate', 'consora'))->assertForbidden();
-    $this->actingAs($user)->delete(route('themes.destroy', 'consora'))->assertForbidden();
+    $this->actingAs($user)->post(route('themes.activate', 'landor'))->assertForbidden();
+    $this->actingAs($user)->delete(route('themes.destroy', 'landor'))->assertForbidden();
 });

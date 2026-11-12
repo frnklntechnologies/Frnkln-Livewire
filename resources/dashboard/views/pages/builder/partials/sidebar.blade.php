@@ -74,9 +74,15 @@
                                 class="group p-3 rounded-xl border border-border bg-card hover:bg-accent/40 hover:border-primary/50 transition flex flex-col items-center justify-center text-center gap-2 cursor-grab active:cursor-grabbing shadow-xs select-none"
                                 title="{{ __('pages.builder.sidebar.click_to_add') }}"
                             >
-                                <div class="w-10 h-10 rounded-xl bg-muted/70 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition">
-                                    <span class="w-5 h-5 flex items-center justify-center" x-html="getBlockIconSvg(b.type)"></span>
-                                </div>
+                                {{-- Theme blocks may ship a preview image (block.json "thumbnail"); others show their icon. --}}
+                                <template x-if="b.thumbnail">
+                                    <img :src="b.thumbnail" alt="" loading="lazy" draggable="false" class="aspect-video w-full rounded-lg border border-border object-cover bg-muted" data-block-thumbnail>
+                                </template>
+                                <template x-if="! b.thumbnail">
+                                    <div class="w-10 h-10 rounded-xl bg-muted/70 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition">
+                                        <span class="w-5 h-5 flex items-center justify-center" x-html="getBlockIconSvg(b.type)"></span>
+                                    </div>
+                                </template>
                                 <span class="text-xs font-medium text-foreground group-hover:text-primary transition line-clamp-1" x-text="b.name"></span>
                             </div>
                         </template>
@@ -678,6 +684,29 @@
                             <span class="text-[10px] opacity-80 leading-snug block mt-0.5">{{ __('pages.builder.sidebar.template_without_layout_desc') }}</span>
                         </div>
                     </button>
+
+                    {{-- Templates declared by the active theme ({Studly}Theme::pageTemplates()). --}}
+                    @foreach(\Frnkln\Facades\Theme::extraPageTemplates() as $templateKey => $themeTemplate)
+                        <button
+                            type="button"
+                            @click="pageMeta.template = @js($templateKey); isDirty = true;"
+                            :class="pageMeta.template === @js($templateKey) ? 'border-primary bg-primary/10 text-primary ring-1 ring-primary/20' : 'border-border bg-muted/20 hover:bg-muted/50 text-muted-foreground hover:text-foreground'"
+                            class="w-full p-2.5 rounded-xl border text-left transition flex items-start gap-3 cursor-pointer"
+                        >
+                            <div :class="pageMeta.template === @js($templateKey) ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                <x-hugeicons-paint-board class="w-4 h-4" />
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold block truncate">{{ $themeTemplate['label'] }}</span>
+                                    <template x-if="pageMeta.template === @js($templateKey)">
+                                        <x-hugeicons-tick-02 class="w-3.5 h-3.5 text-primary shrink-0" />
+                                    </template>
+                                </div>
+                                <span class="text-[10px] opacity-80 leading-snug block mt-0.5">{{ __('pages.builder.sidebar.template_theme_desc') }}</span>
+                            </div>
+                        </button>
+                    @endforeach
                 </div>
             </div>
         </div>

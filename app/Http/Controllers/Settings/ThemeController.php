@@ -8,6 +8,7 @@ use App\Models\Setting;
 use App\Services\SettingsService;
 use Frnkln\Plugins\PluginManager;
 use Frnkln\Themes\Settings\ThemeSettingsForm;
+use Frnkln\Themes\View\AdminBar;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,9 +51,10 @@ class ThemeController extends Controller
             'settings' => [
                 'site_title' => $this->settings->get('theme.site_title'),
                 'site_description' => $this->settings->get('theme.site_description'),
+                'copyright' => $this->settings->get('theme.copyright'),
                 'seo_index' => filter_var($this->settings->get('theme.seo_index', true), FILTER_VALIDATE_BOOLEAN),
                 'seo_og_image' => $this->settings->get('theme.seo_og_image'),
-                'copyright' => $this->settings->get('theme.copyright'),
+                'show_admin_bar' => filter_var($this->settings->get(AdminBar::SETTING, true), FILTER_VALIDATE_BOOLEAN),
                 'date_format' => (string) $this->settings->get('theme.date_format', 'F j, Y'),
                 'site_logo' => $this->settings->get('theme.site_logo'),
                 'favicon' => $this->settings->get('theme.favicon'),
@@ -77,6 +79,7 @@ class ThemeController extends Controller
             'site_title' => 'nullable|string|max:255',
             'site_description' => 'nullable|string|max:1000',
             'seo_index' => 'boolean',
+            'show_admin_bar' => 'boolean',
             'seo_og_image' => 'nullable|string',
             'copyright' => 'nullable|string|max:255',
             'date_format' => 'nullable|string|max:50',
@@ -98,9 +101,10 @@ class ThemeController extends Controller
         $fields = [
             'site_title' => $validated['site_title'] ?? null,
             'site_description' => $validated['site_description'] ?? null,
+            'copyright' => $validated['copyright'] ?? null,
+            'show_admin_bar' => (bool) ($validated['show_admin_bar'] ?? true),
             'seo_index' => $validated['seo_index'] ?? true,
             'seo_og_image' => $validated['seo_og_image'] ?? null,
-            'copyright' => $validated['copyright'] ?? null,
             'date_format' => $validated['date_format'] ?? 'F j, Y',
             'site_logo' => $validated['site_logo'] ?? null,
             'favicon' => $validated['favicon'] ?? null,

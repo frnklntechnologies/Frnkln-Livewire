@@ -1,0 +1,18 @@
+{
+    "icon": "News01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nosso blog",
+        "heading": "Inspiração e\n*tendências*",
+        "limit": 3,
+        "category": "",
+        "emptyText": "Nenhum artigo publicado ainda."
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "category", "type": "category" },
+        { "key": "limit", "type": "number" },
+        { "key": "emptyText", "type": "text" }
+    ]
+}

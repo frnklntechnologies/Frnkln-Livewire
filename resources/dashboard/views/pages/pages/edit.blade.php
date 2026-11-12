@@ -283,11 +283,7 @@
                         <x-ui.card-content class="p-3.5">
                             <x-ui.combobox
                                 name="template"
-                                :options="[
-                                    ['value' => 'default', 'label' => __('pages.templates.default')],
-                                    ['value' => 'full_width', 'label' => __('pages.templates.full_width')],
-                                    ['value' => 'without_layout', 'label' => __('pages.templates.without_layout')],
-                                ]"
+                                :options="\Frnkln\Facades\Theme::pageTemplateOptions()"
                                 :value="old('template', $pageTemplate)"
                                 :searchable="false"
                                 class="w-full"

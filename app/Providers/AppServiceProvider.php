@@ -17,7 +17,6 @@ use App\Services\UiBlocksRegistry;
 use App\Support\SearchQuery;
 use Carbon\CarbonImmutable;
 use Frnkln\Core\Frnkln;
-use Frnkln\Themes\ThemeManager;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Foundation\Console\AboutCommand;
@@ -81,7 +80,7 @@ class AppServiceProvider extends ServiceProvider
         View::addNamespace('dashboard', resource_path('dashboard/views'));
         Blade::anonymousComponentPath(resource_path('dashboard/views/components'), '');
         Blade::anonymousComponentPath(resource_path('dashboard/views/components/ui'), 'ui');
-        View::addNamespace('website', app(ThemeManager::class)->path('resources/views'));
+        // The active theme's views (`theme::`, legacy alias `website::`) are registered by Frnkln\Themes\ThemeServiceProvider.
 
         // Register Frnkln CMS in Artisan about command
         AboutCommand::add('Frnkln CMS', fn () => [

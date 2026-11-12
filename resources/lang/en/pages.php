@@ -512,6 +512,7 @@ return [
             'template_default_desc' => 'Standard theme layout with header, navigation and footer.',
             'template_full_width_desc' => 'Full width content area without container constraints.',
             'template_without_layout_desc' => 'Completely clean blank canvas (ideal for standalone landing pages).',
+            'template_theme_desc' => 'Template of the active theme, with its own layout.',
             'public_url' => 'Public URL',
             'copy_url' => 'Copy URL',
             'url_copied' => 'Public URL copied to clipboard.',

@@ -55,7 +55,7 @@ test('a theme tab can be opened directly from the url', function () {
         ->assertViewHas('initialTab', 'theme-options');
 });
 
-test('saving stores the theme fields as theme settings and ignores undeclared keys', function () {
+test('saving stores the theme fields as options of the active theme and ignores undeclared keys', function () {
     $this->actingAs($this->admin)->put(route('settings.theme.update'), [
         ...$this->corePayload,
         'contact_phone' => '+55 21 3333-4444',
@@ -65,12 +65,13 @@ test('saving stores the theme fields as theme settings and ignores undeclared ke
         'injected_key' => 'x',
     ])->assertRedirect()->assertSessionHasNoErrors();
 
-    expect(Setting::getValue('theme.contact_phone'))->toBe('+55 21 3333-4444')
-        ->and(Setting::getValue('theme.contact_email'))->toBe('oi@empresa.com.br')
-        ->and(Setting::getValue('theme.header_cta_url'))->toBe('/orcamento')
+    expect(Setting::getValue('theme_options.landor.contact_phone'))->toBe('+55 21 3333-4444')
+        ->and(Setting::getValue('theme_options.landor.contact_email'))->toBe('oi@empresa.com.br')
+        ->and(Setting::getValue('theme_options.landor.header_cta_url'))->toBe('/orcamento')
         ->and(Setting::getValue('theme.site_title'))->toBe('Minha empresa')
-        ->and(Setting::query()->where('key', 'theme.topbar_text')->exists())->toBeFalse()
-        ->and(Setting::query()->where('key', 'theme.injected_key')->exists())->toBeFalse();
+        ->and(Setting::query()->where('key', 'theme.contact_phone')->exists())->toBeFalse()
+        ->and(Setting::query()->where('key', 'like', '%topbar_text%')->exists())->toBeFalse()
+        ->and(Setting::query()->where('key', 'like', '%injected_key%')->exists())->toBeFalse();
 });
 
 test('theme fields are validated by the theme schema', function () {
@@ -78,9 +79,11 @@ test('theme fields are validated by the theme schema', function () {
         ...$this->corePayload,
         'contact_email' => 'not-an-email',
         'header_cta_url' => 'javascript:alert(1)',
-    ])->assertSessionHasErrors(['contact_email', 'header_cta_url']);
+        'primary_color' => 'red; background: url(x)',
+        'body_font' => 'Inter; } body { display:none',
+    ])->assertSessionHasErrors(['contact_email', 'header_cta_url', 'primary_color', 'body_font']);
 
-    expect(Setting::query()->where('key', 'theme.header_cta_url')->exists())->toBeFalse();
+    expect(Setting::query()->where('key', 'theme_options.landor.header_cta_url')->exists())->toBeFalse();
 });
 
 test('schema defaults fill empty theme settings and saved values win', function () {
@@ -88,11 +91,12 @@ test('schema defaults fill empty theme settings and saved values win', function 
 
     expect($context->getThemeSettingsMap()['contact_phone'])->toBe('+55 11 4002-8922');
 
-    Setting::setValue('theme.contact_phone', '+55 31 2222-1111');
+    Setting::setValue('theme_options.landor.contact_phone', '+55 31 2222-1111');
     Cache::forget('theme_settings_map');
     Setting::clearRuntimeCache();
 
-    expect($context->getThemeSettingsMap()['contact_phone'])->toBe('+55 31 2222-1111');
+    expect($context->getThemeSettingsMap()['contact_phone'])->toBe('+55 31 2222-1111')
+        ->and(theme_option('contact_phone'))->toBe('+55 31 2222-1111');
 });
 
 test('switching the active theme switches the tabs and keeps the other theme values stored', function () {
@@ -105,7 +109,7 @@ test('switching the active theme switches the tabs and keeps the other theme val
     ]]]);
 
     try {
-        Setting::setValue('theme.contact_phone', '+55 11 9999-0000');
+        Setting::setValue('theme_options.landor.contact_phone', '+55 11 9999-0000');
 
         $manager = app(ThemeManager::class);
         $manager->reset();
@@ -118,10 +122,10 @@ test('switching the active theme switches the tabs and keeps the other theme val
 
         $this->actingAs($this->admin)->put(route('settings.theme.update'), [...$this->corePayload, 'brand_tagline' => 'Novo slogan'])
             ->assertSessionHasNoErrors();
-        expect(Setting::getValue('theme.brand_tagline'))->toBe('Novo slogan')
-            ->and(Setting::getValue('theme.contact_phone'))->toBe('+55 11 9999-0000');
+        expect(Setting::getValue("theme_options.{$themeId}.brand_tagline"))->toBe('Novo slogan')
+            ->and(Setting::getValue('theme_options.landor.contact_phone'))->toBe('+55 11 9999-0000');
 
-        $manager->setActiveTheme('consora');
+        $manager->setActiveTheme('landor');
         expect(ThemeSettingsForm::forActiveTheme()->getValues()['contact_phone'])->toBe('+55 11 9999-0000');
     } finally {
         File::deleteDirectory($path);
@@ -180,6 +184,6 @@ test('invalid schemas are rejected with clear errors and do not add tabs', funct
     }
 });
 
-test('the consora schema is valid', function () {
-    expect(app(ThemeValidator::class)->validateSettingsSchema(resource_path('themes/consora')))->toBe([]);
+test('the landor options schema is valid', function () {
+    expect(app(ThemeValidator::class)->validateSettingsSchema(resource_path('themes/landor')))->toBe([]);
 });

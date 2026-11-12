@@ -1,0 +1,26 @@
+{
+    "icon": "Building06Icon",
+    "section": true,
+    "defaultProps": {
+        "heading": "Somos uma incorporadora independente que\ncria, investe e administra empreendimentos,\ngerando valor de longo prazo *com inovação*",
+        "image": "{theme_assets}/img/about/about-thumb-2.jpg",
+        "personImage": "{theme_assets}/img/about/about-parson.png",
+        "text": "Há mais de duas décadas desenvolvemos residenciais, edifícios comerciais e projetos de uso misto. Unimos conhecimento de mercado, engenharia de qualidade e um atendimento que coloca o cliente no centro de cada decisão.",
+        "highlight": "Vamos construir algo memorável!",
+        "ctaText": "Tem alguma dúvida? Fale direto com o nosso time.",
+        "phone": "",
+        "buttonText": "Fale conosco",
+        "buttonUrl": "/contato"
+    },
+    "fields": [
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "image", "type": "image" },
+        { "key": "personImage", "type": "image" },
+        { "key": "text", "type": "textarea" },
+        { "key": "highlight", "type": "text" },
+        { "key": "ctaText", "type": "textarea" },
+        { "key": "phone", "type": "text", "help": "landor::blocks.fields.phone_help" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "buttonUrl", "type": "url" }
+    ]
+}

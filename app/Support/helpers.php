@@ -1,6 +1,7 @@
 <?php
 
 use Frnkln\Plugins\Hooks\HookManager;
+use Frnkln\Themes\Theme;
 use Illuminate\Support\Facades\Lang;
 
 if (! function_exists('trans_fb')) {
@@ -25,5 +26,16 @@ if (! function_exists('hook')) {
     function hook(string $slot, array $data = []): string
     {
         return app(HookManager::class)->render($slot, $data);
+    }
+}
+
+if (! function_exists('theme_option')) {
+    /**
+     * Option of the active theme (declared in its config/options.json), translated for the current locale
+     * and falling back to the declared default.
+     */
+    function theme_option(string $key, mixed $default = null): mixed
+    {
+        return app(Theme::class)->option($key, $default);
     }
 }

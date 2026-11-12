@@ -693,14 +693,21 @@
                             <x-ui.card-header>
                                 <x-ui.card-title>{{ __('menus.menu_settings') }}</x-ui.card-title>
                             </x-ui.card-header>
-                            <x-ui.card-content class="space-y-4 p-3.5">
-                                <x-ui.checkbox
-                                    id="main_navigation"
+                            <x-ui.card-content class="space-y-2 p-3.5">
+                                {{-- Locations rendered by the active theme ({Studly}Theme::menuLocations() plus the core ones). --}}
+                                <x-ui.label for="location">{{ __('menus.location') }}</x-ui.label>
+                                <x-ui.combobox
+                                    id="location"
                                     name="location"
-                                    value="main_navigation"
-                                    :checked="$menuLocation === 'main_navigation'"
-                                    label="{{ __('menus.main_navigation') }}"
+                                    :options="[
+                                        ['value' => '', 'label' => __('menus.no_location')],
+                                        ...collect(\Frnkln\Facades\Theme::menuLocations())->map(fn ($label, $value) => ['value' => $value, 'label' => $label])->values()->all(),
+                                    ]"
+                                    :value="$menuLocation"
+                                    :searchable="false"
+                                    class="w-full"
                                 />
+                                <p class="text-xs text-muted-foreground">{{ __('menus.location_help') }}</p>
                             </x-ui.card-content>
                         </x-ui.card>
                     </div>

@@ -176,10 +176,15 @@ class ThemeManager
     {
         $this->discover();
 
-        $success = $this->lifecycleManager->activate($themeId, $this->themes);
+        $previousThemeId = $this->active();
+
+        $success = $this->lifecycleManager->activate($themeId, $this->themes, $previousThemeId);
         if ($success) {
             $this->activeTheme = $themeId;
             $this->activeResolved = true;
+
+            // Same process (console, tests, the activation request): views and declarations follow the new theme.
+            app(Theme::class)->reset();
         }
 
         return $success;
@@ -194,6 +199,10 @@ class ThemeManager
 
         $this->activeTheme = $themeId;
         $this->activeResolved = true;
+
+        if (app()->resolved(Theme::class)) {
+            app(Theme::class)->reset();
+        }
     }
 
     protected function resolveActive(): void
@@ -258,8 +267,14 @@ class ThemeManager
         $this->themes = [];
         $this->activeResolved = false;
         $this->activeTheme = null;
+        // Themes installed since boot need their src/ namespace registered too.
+        $this->autoloadRegistered = false;
         Cache::forget('theme.active');
         $this->manifest->rebuild();
+
+        if (app()->resolved(Theme::class)) {
+            app(Theme::class)->reset();
+        }
     }
 
     /**

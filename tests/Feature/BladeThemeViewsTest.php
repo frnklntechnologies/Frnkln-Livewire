@@ -18,7 +18,7 @@ beforeEach(function () {
 });
 
 test('the active theme renders a plain page with its title and sanitized content', function () {
-    $html = Blade::render('@include("website::page", ["page" => $page, "menuItems" => [], "footerMenuItems" => [], "theme" => ["site_title" => "Consora"]])', [
+    $html = Blade::render('@include("website::page", ["page" => $page, "menuItems" => [], "footerMenuItems" => [], "theme" => ["site_title" => "Landor"]])', [
         'page' => [
             'title' => 'Termos de Uso',
             'description' => 'Condições de uso da plataforma.',
@@ -31,11 +31,11 @@ test('the active theme renders a plain page with its title and sanitized content
     expect($html)
         ->toContain('Termos de Uso')
         ->toContain('Estes são os termos oficiais de uso da plataforma.')
-        ->toContain('consora-content');
+        ->toContain('landor-content');
 });
 
 test('public homepage route serves blade content directly', function () {
     auth()->logout();
 
-    $this->get('/')->assertOk()->assertSee('Orientação estratégica para');
+    $this->get('/')->assertOk()->assertSee('Definindo o padrão em');
 });

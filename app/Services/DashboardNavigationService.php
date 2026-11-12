@@ -317,6 +317,7 @@ class DashboardNavigationService
 
         $appearanceItems = [
             ['title' => __('common.sidebar.themes', ['default' => 'Temas']), 'href' => '/'.$adminDir.'/themes', 'icon' => 'paint-board', 'permission' => 'settings.theme'],
+            ['title' => __('common.sidebar.widgets', ['default' => 'Widgets']), 'href' => '/'.$adminDir.'/themes/widgets', 'icon' => 'layout-right', 'permission' => 'settings.theme'],
             ['title' => __('common.sidebar.menus', ['default' => 'Menus']), 'href' => '/'.$adminDir.'/menus', 'icon' => 'menu-01', 'permission' => 'menus.view'],
             ['title' => __('common.sidebar.custom_css', ['default' => 'CSS Personalizado']), 'href' => '/'.$adminDir.'/custom-css', 'icon' => 'code', 'permission' => 'settings.custom_code'],
             ['title' => __('common.sidebar.custom_html', ['default' => 'HTML Personalizado']), 'href' => '/'.$adminDir.'/custom-html', 'icon' => 'code', 'permission' => 'settings.custom_code'],

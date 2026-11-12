@@ -19,6 +19,7 @@ use App\Http\Controllers\Platform\PlatformController;
 use App\Http\Controllers\Platform\PluginController;
 use App\Http\Controllers\Platform\RoleController;
 use App\Http\Controllers\Platform\ThemesController;
+use App\Http\Controllers\Platform\ThemeWidgetsController;
 use App\Http\Controllers\Platform\UserController;
 use App\Http\Controllers\RevisionController;
 use App\Http\Controllers\SearchController;
@@ -88,6 +89,17 @@ Route::middleware(['auth:web', 'verified'])->prefix(Helpers::adminPrefix())->gro
 
     Route::prefix('themes')->name('themes.')->group(function () {
         Route::get('/', [ThemesController::class, 'index'])->name('index');
+
+        // Widgets of the active theme's widget areas (Appearance → Widgets).
+        Route::get('/widgets', [ThemeWidgetsController::class, 'index'])->name('widgets.index');
+        Route::post('/widgets', [ThemeWidgetsController::class, 'store'])->name('widgets.store');
+        Route::post('/widgets/reorder', [ThemeWidgetsController::class, 'reorder'])->middleware('throttle:60,1')->name('widgets.reorder');
+        Route::put('/widgets/{widget}', [ThemeWidgetsController::class, 'update'])->name('widgets.update');
+        Route::delete('/widgets/{widget}', [ThemeWidgetsController::class, 'destroy'])->middleware('throttle:frnkln.destructive')->name('widgets.destroy');
+
+        // Demo content (presets of theme.json).
+        Route::post('/{id}/presets/{preset}', [ThemesController::class, 'importPreset'])->middleware('throttle:frnkln.destructive')->name('presets.import');
+
         Route::get('/{id}/screenshot', [ThemesController::class, 'screenshot'])->name('screenshot');
         Route::get('/{id}/impact', [ThemesController::class, 'impact'])->middleware('throttle:60,1')->name('impact');
         Route::post('/{id}/activate', [ThemesController::class, 'activate'])->middleware('throttle:frnkln.destructive')->name('activate');

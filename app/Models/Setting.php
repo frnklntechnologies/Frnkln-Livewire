@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\Traits\Auditable;
 use Frnkln\Plugins\Facades\Hook;
 use Frnkln\Plugins\Hooks\HookManager;
+use Frnkln\Themes\Options\ThemeOptions;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -85,6 +86,10 @@ class Setting extends Model
                 Cache::forget('theme_settings');
                 Cache::forget('theme_settings_map');
                 Cache::forget('theme.active');
+            }
+
+            if (str_starts_with($setting->key, ThemeOptions::PREFIX.'.') && app()->bound(ThemeOptions::class)) {
+                app(ThemeOptions::class)->flush();
             }
 
             // Notify plugins that a setting was saved/deleted so they can clear their own caches

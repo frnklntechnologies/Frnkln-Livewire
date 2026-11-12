@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Platform;
 use App\Http\Controllers\Concerns\LogsAuditEvents;
 use App\Http\Controllers\Controller;
 use App\Services\ThemeSwitchImpactService;
+use Frnkln\Themes\Services\ThemePresetService;
 use Frnkln\Themes\ThemeManager;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -15,7 +16,10 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
+use InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Throwable;
 
 class ThemesController extends Controller
 {
@@ -25,7 +29,7 @@ class ThemesController extends Controller
         protected readonly ThemeManager $themeManager,
     ) {}
 
-    public function index(Request $request): View
+    public function index(Request $request, ThemePresetService $presets): View
     {
         $this->authorizeThemesAccess();
 
@@ -46,10 +50,43 @@ class ThemesController extends Controller
             ];
         })->values();
 
+        $user = Auth::user();
+
         return view('dashboard::pages.themes.index', [
             'themes' => $themes,
             'activeTheme' => $activeThemeId,
+            'presets' => $activeThemeId ? $presets->presets($activeThemeId) : [],
+            'canImportPresets' => (bool) $user?->hasRole('Super Admin'),
         ]);
+    }
+
+    /**
+     * Import demo content of the active theme (a preset of its theme.json). Overwrites pages, menus, posts and
+     * theme options with the demo ones, so only Super Admins can run it.
+     */
+    public function importPreset(string $id, string $preset, ThemePresetService $presets): RedirectResponse
+    {
+        $this->authorizeThemesManage();
+        abort_unless(Auth::user()?->hasRole('Super Admin'), 403);
+        abort_if(! preg_match('/^[a-z0-9][a-z0-9\-]*$/', $id) || ! preg_match('/^[a-z0-9][a-z0-9\-]*$/', $preset), 404);
+
+        if (! $this->themeManager->has($id)) {
+            return back()->with('error', __('themes.flash_not_found'));
+        }
+
+        try {
+            $imported = $presets->import($id, $preset);
+        } catch (InvalidArgumentException|RuntimeException $exception) {
+            return back()->with('error', $exception->getMessage());
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->with('error', __('themes.presets.flash_failed'));
+        }
+
+        $this->auditLog('theme_preset_imported', ['theme_id' => $id, 'preset' => $imported['id']]);
+
+        return back()->with('success', __('themes.presets.flash_imported', ['name' => $imported['name']]));
     }
 
     /**
@@ -77,20 +114,20 @@ class ThemesController extends Controller
         $success = $this->themeManager->activate($id);
 
         if (! $success) {
-            return back()->with('error', __('themes.flash_activate_failed'));
+            return back()->with('error', $this->themeManager->getLastError() ?: __('themes.flash_activate_failed'));
         }
 
         // Auto-publish theme assets upon activation
         try {
             $this->themeManager->publishAssets($id);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             logger()->warning("Failed to auto-publish assets for theme [{$id}]: ".$e->getMessage());
         }
 
         // Clear compiled views so new theme templates take effect immediately
         try {
             Artisan::call('view:clear');
-        } catch (\Throwable) {
+        } catch (Throwable) {
             // Ignore in restricted environments
         }
 
@@ -98,7 +135,7 @@ class ThemesController extends Controller
         if (app()->routesAreCached()) {
             try {
                 Artisan::call('route:clear');
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 // Ignore in restricted environments
             }
         }

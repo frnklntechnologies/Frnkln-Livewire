@@ -1,0 +1,25 @@
+{
+    "icon": "Target02Icon",
+    "section": true,
+    "defaultProps": {
+        "heading": "Criamos oportunidades que\nelevam a forma como as\n*pessoas vivem*",
+        "images": [
+            { "image": "{theme_assets}/img/misson/misson-img-1.jpg" },
+            { "image": "{theme_assets}/img/misson/misson-img-2.jpg" },
+            { "image": "{theme_assets}/img/misson/misson-img-3.jpg" },
+            { "image": "{theme_assets}/img/misson/misson-img-4.jpg" },
+            { "image": "{theme_assets}/img/misson/misson-img-5.jpg" }
+        ]
+    },
+    "fields": [
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        {
+            "key": "images",
+            "type": "repeater",
+            "help": "landor::blocks.fields.mission_images_help",
+            "fields": [
+                { "key": "image", "type": "image" }
+            ]
+        }
+    ]
+}

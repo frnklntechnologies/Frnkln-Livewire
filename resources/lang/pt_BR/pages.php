@@ -512,6 +512,7 @@ return [
             'template_default_desc' => 'Layout padrão do tema com cabeçalho, navegação e rodapé.',
             'template_full_width_desc' => 'Área de conteúdo 100% ampla sem restrições de largura.',
             'template_without_layout_desc' => 'Tela limpa sem cabeçalho e rodapé (ideal para landing pages).',
+            'template_theme_desc' => 'Template do tema ativo, com o layout próprio dele.',
             'public_url' => 'URL Pública',
             'copy_url' => 'Copiar URL',
             'url_copied' => 'URL pública copiada para a área de transferência.',

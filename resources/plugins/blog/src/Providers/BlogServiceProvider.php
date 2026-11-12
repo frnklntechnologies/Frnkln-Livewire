@@ -6,6 +6,8 @@ use App\Services\DashboardService;
 use App\Services\UiBlocksRegistry;
 use Frnkln\Plugins\Facades\Hook;
 use Frnkln\Shortcode\ShortcodeManager;
+use Frnkln\Themes\Routing\SlugResolverRegistry;
+use Frnkln\Themes\Widgets\WidgetRegistry;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +17,9 @@ use Plugins\Blog\Console\Commands\PublishScheduledPosts;
 use Plugins\Blog\Dashboard\BlogDashboardStats;
 use Plugins\Blog\Models\Category;
 use Plugins\Blog\Models\Post;
+use Plugins\Blog\Routing\PostSlugResolver;
+use Plugins\Blog\Widgets\CategoriesWidget;
+use Plugins\Blog\Widgets\RecentPostsWidget;
 
 class BlogServiceProvider extends ServiceProvider
 {
@@ -39,6 +44,12 @@ class BlogServiceProvider extends ServiceProvider
                 $this->loadRoutesFrom($pluginPath.'/routes/api.php');
             });
         }
+
+        // Public site: posts on the core slug route, rendered by the active theme, and its widgets.
+        $this->app->make(SlugResolverRegistry::class)->register('blog.posts', PostSlugResolver::class, 20);
+        $widgets = $this->app->make(WidgetRegistry::class);
+        $widgets->register(RecentPostsWidget::class);
+        $widgets->register(CategoriesWidget::class);
 
         // Hook: inject blog categories into platform menus
         Hook::addFilter('menus.available_items', function (array $items) {

@@ -44,7 +44,7 @@ class StoreMenuRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'location' => ['nullable', 'string', 'max:255'],
+            'location' => ['nullable', 'string', 'max:100', 'regex:/^[a-z][a-z0-9_]*$/'],
             'is_active' => ['boolean'],
             'items' => ['nullable', 'array'],
             'items.*.title' => ['required_with:items', 'string', 'max:255'],

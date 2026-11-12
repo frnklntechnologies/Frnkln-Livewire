@@ -1,10 +1,11 @@
 {{--
-    Member area inside the active theme: the theme layout provides header, menus, footer and styles; the
-    theme's own page-title section (when it has one) introduces the page. Colors follow the theme through
-    --color-brand-primary / --color-brand-accent (the token names of theme.json), with the plugin defaults
-    as fallback.
+    Member area inside the active theme: the theme's default layout provides header, menus, footer and styles;
+    the theme's page-title partial (theme::partials.page-title, when it has one) introduces the page. Colors
+    follow the theme through --color-brand-primary / --color-brand-accent (the token names of theme.json),
+    with the plugin defaults as fallback.
 --}}
 @php
+    $hasThemePageTitle = view()->exists('theme::partials.page-title');
     $isMember = auth('member')->check();
     $memberLinks = $isMember
         ? [
@@ -14,22 +15,19 @@
         : [];
 @endphp
 
-@extends('website::layouts.theme', [
+@extends(\Frnkln\Facades\Theme::layout('default'), [
     'title' => $title,
     'description' => $subtitle,
-    'menuItems' => $menuItems ?? [],
-    'footerMenuItems' => $footerMenuItems ?? [],
-    'theme' => $theme ?? [],
 ])
 
 @section('content')
-    @if(view()->exists('website::blocks.page-title'))
-        @include('website::blocks.page-title', ['props' => ['title' => $title, 'subtitle' => $subtitle]])
+    @if($hasThemePageTitle)
+        @include('theme::partials.page-title', ['title' => $title, 'subtitle' => $subtitle])
     @endif
 
     <section class="members-area" data-plugin-area style="--member-primary: var(--color-brand-primary, #063A2F); --member-accent: var(--color-brand-accent, #B4F234);">
         <div class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-            @unless(view()->exists('website::blocks.page-title'))
+            @unless($hasThemePageTitle)
                 <div class="mb-10 text-center">
                     <h1 class="text-3xl font-extrabold text-[var(--member-primary)] sm:text-4xl">{{ $title }}</h1>
                     @if($subtitle)

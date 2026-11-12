@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Page;
+use Frnkln\Plugins\PluginManager;
 use Frnkln\Themes\Blocks\ThemeBlockCatalog;
 use Frnkln\Themes\ThemeManager;
 
@@ -56,6 +57,24 @@ class ThemeSwitchImpactService
             'blocks' => $blocks,
             'pages_count' => count($pages),
             'pages' => array_slice($pages, 0, self::PAGE_LIMIT),
+            ...$this->requiredPlugins($themeId),
+        ];
+    }
+
+    /**
+     * Plugins the theme requires (theme.json `required_plugins`): the disabled ones are enabled on activation,
+     * the missing ones block it.
+     *
+     * @return array{plugins_to_enable: array<int, string>, plugins_missing: array<int, string>}
+     */
+    public function requiredPlugins(string $themeId): array
+    {
+        $required = array_values(array_filter((array) ($this->themes->get($themeId)['manifest']['required_plugins'] ?? []), 'is_string'));
+        $plugins = app(PluginManager::class);
+
+        return [
+            'plugins_to_enable' => array_values(array_filter($required, fn (string $plugin): bool => $plugins->has($plugin) && ! $plugins->isEnabled($plugin))),
+            'plugins_missing' => array_values(array_filter($required, fn (string $plugin): bool => ! $plugins->has($plugin))),
         ];
     }
 

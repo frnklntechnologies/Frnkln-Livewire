@@ -1,0 +1,394 @@
+/*
+ * Frnkln public-site admin bar (core/Themes/View/views/admin-bar.blade.php).
+ * Fixed to the top like the WordPress admin bar, styled with the dashboard (shadcn) tokens of
+ * resources/dashboard/css/app.css, in the user's light/dark appearance (data-appearance: light | dark | system).
+ * The page is pushed down by --frnkln-admin-bar-height, which themes also use to move their fixed headers.
+ * Everything is scoped to #frnkln-admin-bar and reset locally so any theme stylesheet can coexist with it.
+ */
+html:has(#frnkln-admin-bar) {
+    --frnkln-admin-bar-height: 40px;
+    margin-top: var(--frnkln-admin-bar-height) !important;
+    scroll-padding-top: var(--frnkln-admin-bar-height);
+}
+
+@media (max-width: 782px) {
+    html:has(#frnkln-admin-bar) {
+        --frnkln-admin-bar-height: 46px;
+    }
+}
+
+/* Dashboard tokens (light) */
+#frnkln-admin-bar {
+    --fab-background: oklch(1 0 0 / 0.86);
+    --fab-foreground: oklch(0.165 0 0);
+    --fab-muted-foreground: oklch(0.552 0 0);
+    --fab-accent: oklch(0.968 0 0);
+    --fab-accent-foreground: oklch(0.274 0 0);
+    --fab-border: oklch(0.922 0 0);
+    --fab-primary: oklch(0.274 0 0);
+    --fab-primary-foreground: oklch(0.985 0 0);
+    --fab-ring: oklch(0.708 0 0);
+    --fab-radius: 0.5rem;
+}
+
+/* Dashboard tokens (dark) */
+#frnkln-admin-bar[data-appearance="dark"] {
+    --fab-background: oklch(0.165 0 0 / 0.86);
+    --fab-foreground: oklch(0.985 0 0);
+    --fab-muted-foreground: oklch(0.71 0 0);
+    --fab-accent: oklch(0.24 0 0);
+    --fab-accent-foreground: oklch(0.985 0 0);
+    --fab-border: oklch(0.27 0 0);
+    --fab-primary: oklch(0.985 0 0);
+    --fab-primary-foreground: oklch(0.205 0 0);
+    --fab-ring: oklch(0.439 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+    #frnkln-admin-bar[data-appearance="system"] {
+        --fab-background: oklch(0.165 0 0 / 0.86);
+        --fab-foreground: oklch(0.985 0 0);
+        --fab-muted-foreground: oklch(0.71 0 0);
+        --fab-accent: oklch(0.24 0 0);
+        --fab-accent-foreground: oklch(0.985 0 0);
+        --fab-border: oklch(0.27 0 0);
+        --fab-primary: oklch(0.985 0 0);
+        --fab-primary-foreground: oklch(0.205 0 0);
+        --fab-ring: oklch(0.439 0 0);
+    }
+}
+
+#frnkln-admin-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: var(--frnkln-admin-bar-height, 40px);
+    margin: 0;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--fab-border);
+    background: var(--fab-background);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+    color: var(--fab-foreground);
+    font: 500 13px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: normal;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+}
+
+#frnkln-admin-bar *,
+#frnkln-admin-bar *::before,
+#frnkln-admin-bar *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    float: none;
+    border: 0 solid transparent;
+    background: none;
+    box-shadow: none;
+    font: inherit;
+    line-height: 1;
+    letter-spacing: inherit;
+    text-transform: none;
+}
+
+#frnkln-admin-bar ul {
+    list-style: none;
+}
+
+#frnkln-admin-bar a,
+#frnkln-admin-bar a:hover,
+#frnkln-admin-bar a:focus {
+    text-decoration: none !important;
+}
+
+#frnkln-admin-bar .fab-start,
+#frnkln-admin-bar .fab-end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+#frnkln-admin-bar .fab-end {
+    flex: none;
+}
+
+/* Brand: animated Frnkln logo + name, links to the dashboard */
+#frnkln-admin-bar .fab-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 8px 0 4px;
+    border-radius: var(--fab-radius);
+    color: var(--fab-foreground) !important;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+#frnkln-admin-bar .fab-brand:hover,
+#frnkln-admin-bar .fab-brand:focus-visible {
+    background: var(--fab-accent);
+    outline: none;
+}
+
+#frnkln-admin-bar .fab-logo {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    overflow: visible;
+    color: var(--fab-foreground);
+}
+
+#frnkln-admin-bar .fab-brand-name {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+}
+
+#frnkln-admin-bar .fab-separator {
+    width: 1px;
+    height: 18px;
+    flex: none;
+    background: var(--fab-border);
+}
+
+#frnkln-admin-bar .fab-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#frnkln-admin-bar .fab-nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* Buttons (ghost / primary), like <x-ui.button size="sm"> */
+#frnkln-admin-bar .fab-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--fab-radius);
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#frnkln-admin-bar .fab-button--ghost {
+    color: var(--fab-muted-foreground) !important;
+}
+
+#frnkln-admin-bar .fab-button--ghost:hover,
+#frnkln-admin-bar .fab-button--ghost:focus-visible {
+    background: var(--fab-accent);
+    color: var(--fab-accent-foreground) !important;
+}
+
+#frnkln-admin-bar .fab-button--primary {
+    background: var(--fab-primary);
+    color: var(--fab-primary-foreground) !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+}
+
+#frnkln-admin-bar .fab-button--primary:hover {
+    background: color-mix(in oklch, var(--fab-primary) 90%, transparent);
+}
+
+#frnkln-admin-bar .fab-button:focus-visible,
+#frnkln-admin-bar .fab-brand:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--fab-ring) 50%, transparent);
+}
+
+/* Theme badge, like <x-ui.badge variant="outline"> */
+#frnkln-admin-bar .fab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    max-width: 200px;
+    padding: 0 8px;
+    border: 1px solid var(--fab-border);
+    border-radius: 999px;
+    color: var(--fab-muted-foreground);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#frnkln-admin-bar .fab-badge .fab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#frnkln-admin-bar .fab-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    margin-left: 2px;
+    border-radius: 999px;
+    background: var(--fab-accent);
+    color: var(--fab-accent-foreground);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#frnkln-admin-bar .fab-icon {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
+#frnkln-admin-bar .fab-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Small screens: icons only, taller touch targets (like WordPress). */
+@media (max-width: 782px) {
+    #frnkln-admin-bar .fab-label,
+    #frnkln-admin-bar .fab-brand-name,
+    #frnkln-admin-bar .fab-badge {
+        display: none;
+    }
+
+    #frnkln-admin-bar .fab-button,
+    #frnkln-admin-bar .fab-brand {
+        height: 34px;
+        padding: 0 10px;
+    }
+
+    #frnkln-admin-bar .fab-icon,
+    #frnkln-admin-bar .fab-logo {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/*
+ * Logo animation (same motion as the dashboard logo, resources/dashboard/css/components/app-logo.css):
+ * the three bars slide out and back in, once when the page loads and again on hover. The hover uses a copy of the
+ * keyframes so the browser restarts the animation.
+ */
+#frnkln-admin-bar .app-logo-fx {
+    --gap: 72;
+    --dir: 1;
+    --w: 321;
+    isolation: isolate;
+}
+
+#frnkln-admin-bar .app-logo-rail {
+    --d: calc(var(--w) + var(--gap));
+    transform-box: fill-box;
+    transform-origin: center;
+    will-change: transform;
+    backface-visibility: hidden;
+    animation: frnkln-bar-logo-slide 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+#frnkln-admin-bar .app-logo-rail--2 { --dir: -1; animation-delay: 0.38s; }
+#frnkln-admin-bar .app-logo-rail--3 { --w: 196.167; animation-delay: 0.46s; }
+
+#frnkln-admin-bar .app-logo-ghost {
+    transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0);
+    opacity: 0.9;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    animation: frnkln-bar-logo-ghost 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: inherit;
+}
+
+#frnkln-admin-bar .fab-brand:hover .app-logo-rail,
+#frnkln-admin-bar .fab-brand:focus-visible .app-logo-rail {
+    animation-name: frnkln-bar-logo-slide-again;
+    animation-delay: 0s;
+}
+
+#frnkln-admin-bar .fab-brand:hover .app-logo-rail--2,
+#frnkln-admin-bar .fab-brand:focus-visible .app-logo-rail--2 { animation-delay: 0.08s; }
+
+#frnkln-admin-bar .fab-brand:hover .app-logo-rail--3,
+#frnkln-admin-bar .fab-brand:focus-visible .app-logo-rail--3 { animation-delay: 0.16s; }
+
+#frnkln-admin-bar .fab-brand:hover .app-logo-ghost,
+#frnkln-admin-bar .fab-brand:focus-visible .app-logo-ghost {
+    animation-name: frnkln-bar-logo-ghost-again;
+}
+
+@keyframes frnkln-bar-logo-slide {
+    0% { transform: translate3d(0, 0, 0); }
+    48% { transform: translate3d(calc(var(--d) * var(--dir) * 1px), 0, 0); }
+    62% { transform: translate3d(calc(var(--d) * var(--dir) * 0.88px), 0, 0); }
+    78% { transform: translate3d(calc(var(--d) * var(--dir) * 0.32px), 0, 0); }
+    90% { transform: translate3d(calc(var(--d) * var(--dir) * -0.015px), 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes frnkln-bar-logo-slide-again {
+    0% { transform: translate3d(0, 0, 0); }
+    48% { transform: translate3d(calc(var(--d) * var(--dir) * 1px), 0, 0); }
+    62% { transform: translate3d(calc(var(--d) * var(--dir) * 0.88px), 0, 0); }
+    78% { transform: translate3d(calc(var(--d) * var(--dir) * 0.32px), 0, 0); }
+    90% { transform: translate3d(calc(var(--d) * var(--dir) * -0.015px), 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes frnkln-bar-logo-ghost {
+    0% { opacity: 0.9; transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); }
+    24% { opacity: 0.35; }
+    48% { opacity: 0.1; }
+    68% { opacity: 0.45; }
+    88% { opacity: 0.82; }
+    100% { opacity: 0.9; transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); }
+}
+
+@keyframes frnkln-bar-logo-ghost-again {
+    0% { opacity: 0.9; transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); }
+    24% { opacity: 0.35; }
+    48% { opacity: 0.1; }
+    68% { opacity: 0.45; }
+    88% { opacity: 0.82; }
+    100% { opacity: 0.9; transform: translate3d(calc(var(--d) * var(--dir) * -1px), 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #frnkln-admin-bar .app-logo-rail,
+    #frnkln-admin-bar .app-logo-ghost {
+        animation: none !important;
+    }
+
+    #frnkln-admin-bar .app-logo-rail {
+        transform: none !important;
+    }
+}
+
+@media print {
+    #frnkln-admin-bar {
+        display: none;
+    }
+
+    html:has(#frnkln-admin-bar) {
+        margin-top: 0 !important;
+    }
+}

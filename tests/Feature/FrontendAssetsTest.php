@@ -34,16 +34,16 @@ test('import map maps every vendored library and versions own modules', function
 
     $httpModule = url('_assets/dashboard/js/lib/http.js');
     expect($imports[$httpModule])->toMatch('#^'.preg_quote($httpModule, '#').'\?v=[0-9a-f]{12}$#')
-        ->and($imports)->not->toHaveKey(url('_assets/themes/consora/js/app.js'));
+        ->and($imports)->not->toHaveKey(url('_assets/themes/landor/js/app.js'));
 });
 
 test('theme entries only expose the theme modules and no dashboard manifest', function () {
-    $html = $this->assets->render(['resources/themes/consora/resources/js/app.js'])->toHtml();
-    $imports = $this->assets->importMap('resources/themes/consora/resources/js/app.js')['imports'];
+    $html = $this->assets->render(['resources/themes/landor/resources/js/app.js'])->toHtml();
+    $imports = $this->assets->importMap('resources/themes/landor/resources/js/app.js')['imports'];
 
     expect($html)->not->toContain('lazy-components-manifest')
         ->and(array_keys($imports))->each->not->toContain('/_assets/dashboard/')
-        ->and($imports)->toHaveKey(url('_assets/themes/consora/js/app.js'));
+        ->and($imports)->toHaveKey(url('_assets/themes/landor/js/app.js'));
 });
 
 test('lazy components are discovered in the dashboard and in plugins', function () {
@@ -97,7 +97,7 @@ test('module route serves javascript and caches versioned urls immutably', funct
     expect($response->headers->get('Cache-Control'))->toContain('immutable')
         ->and($response->getFile()->getRealPath())->toBe(realpath(resource_path('dashboard/js/lib/http.js')));
 
-    expect($this->get('/_assets/themes/consora/js/app.js')->headers->get('Cache-Control'))->toContain('no-cache');
+    expect($this->get('/_assets/themes/landor/js/app.js')->headers->get('Cache-Control'))->toContain('no-cache');
 });
 
 test('module route refuses traversal and files that are not modules', function (string $path) {

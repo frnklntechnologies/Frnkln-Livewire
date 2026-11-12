@@ -20,12 +20,31 @@
                 @csrf
                 @method('PUT')
 
-                <x-ui.code-editor
-                    name="value"
-                    :value="$value ?? ''"
-                    language="css"
-                    height="500px"
-                />
+                {{-- Site-wide CSS: printed for every theme. --}}
+                <x-ui.card>
+                    <x-card-head icon="globe" :title="__('appearance.editors.css_global_title')" :description="__('appearance.editors.css_global_desc')" />
+                    <x-ui.card-content class="space-y-4">
+                        <x-ui.code-editor
+                            name="value"
+                            :value="$value ?? ''"
+                            language="css"
+                            height="360px"
+                        />
+                    </x-ui.card-content>
+                </x-ui.card>
+
+                {{-- Active theme CSS: stored with the theme, printed after the site-wide CSS only while it is active. --}}
+                <x-ui.card>
+                    <x-card-head icon="paint-board" :title="__('appearance.editors.css_theme_title', ['theme' => $themeName])" :description="__('appearance.editors.css_theme_desc')" />
+                    <x-ui.card-content class="space-y-4">
+                        <x-ui.code-editor
+                            name="theme_value"
+                            :value="$themeValue ?? ''"
+                            language="css"
+                            height="360px"
+                        />
+                    </x-ui.card-content>
+                </x-ui.card>
 
                 <div class="flex justify-start">
                     <x-ui.button

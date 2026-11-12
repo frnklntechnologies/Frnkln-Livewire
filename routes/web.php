@@ -2,7 +2,6 @@
 
 use App\Auth\Controllers\CheckEmailController;
 use App\Auth\Controllers\SocialAuthController;
-use Frnkln\Facades\Frnkln;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,12 +25,9 @@ Route::post('auth/check-email', CheckEmailController::class)
     ->middleware('throttle:10,1');
 
 // Load separated route files
-// Dashboard must be loaded BEFORE the theme routes because they contain
-// the /{slug} catch-all route which must be registered last.
+// Dashboard must be loaded BEFORE the public website routes because they end
+// with the /{slug} catch-all route, which must be registered last.
 require __DIR__.'/dashboard.php';
 
-// The active theme already falls back to config('frnkln.themes.default').
-$activeThemeRoute = Frnkln::getTheme()->path('routes/web.php');
-if (file_exists($activeThemeRoute)) {
-    require $activeThemeRoute;
-}
+// Public website (core-owned; the active theme may add extra routes in its routes/web.php).
+require __DIR__.'/website.php';

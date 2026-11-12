@@ -1,0 +1,50 @@
+{
+    "icon": "Mail01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Contato",
+        "heading": "Como nos\n*encontrar*",
+        "phoneLabel": "Ligue para nós",
+        "emailLabel": "Atendimento",
+        "chatText": "Converse no WhatsApp",
+        "chatUrl": "https://wa.me/5511400289220",
+        "offices": [
+            { "name": "São Paulo", "address": "Av. Brigadeiro Faria Lima, 3000\nItaim Bibi, São Paulo – SP", "hours": "Segunda a sexta, das 9h às 18h", "email": "sp@landor.com.br", "image": "{theme_assets}/img/hero/hero-gallery-1.jpg" },
+            { "name": "Rio de Janeiro", "address": "Av. Atlântica, 1500\nCopacabana, Rio de Janeiro – RJ", "hours": "Segunda a sexta, das 9h às 18h", "email": "rj@landor.com.br", "image": "{theme_assets}/img/hero/hero-gallery-2.jpg" },
+            { "name": "Curitiba", "address": "Rua XV de Novembro, 700\nCentro, Curitiba – PR", "hours": "Segunda a sexta, das 9h às 18h", "email": "pr@landor.com.br", "image": "{theme_assets}/img/hero/hero-gallery-3.jpg" }
+        ],
+        "mapHeading": "Adoramos ouvir\n*você*",
+        "mapAddress": "Av. Brigadeiro Faria Lima, 3000, São Paulo",
+        "formTag": "Landor",
+        "formHeading": "Fale com a gente",
+        "buttonText": "Enviar mensagem",
+        "privacyText": "Ao enviar, você concorda com os nossos termos de uso."
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "phoneLabel", "type": "text" },
+        { "key": "emailLabel", "type": "text" },
+        { "key": "chatText", "type": "text" },
+        { "key": "chatUrl", "type": "url" },
+        {
+            "key": "offices",
+            "type": "repeater",
+            "itemLabel": "name",
+            "help": "landor::blocks.fields.offices_help",
+            "fields": [
+                { "key": "name", "type": "text" },
+                { "key": "address", "type": "textarea" },
+                { "key": "hours", "type": "text" },
+                { "key": "email", "type": "text" },
+                { "key": "image", "type": "image" }
+            ]
+        },
+        { "key": "mapHeading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "mapAddress", "type": "text", "help": "landor::blocks.fields.map_address_help" },
+        { "key": "formTag", "type": "text" },
+        { "key": "formHeading", "type": "text" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "privacyText", "type": "text" }
+    ]
+}

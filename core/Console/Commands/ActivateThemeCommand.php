@@ -26,7 +26,7 @@ class ActivateThemeCommand extends Command
         $success = $themeManager->activate($name);
 
         if (! $success) {
-            $this->error("Failed to activate theme [{$name}].");
+            $this->error($themeManager->getLastError() ?: "Failed to activate theme [{$name}].");
 
             return 1;
         }

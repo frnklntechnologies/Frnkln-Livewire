@@ -169,7 +169,7 @@ test('public theme page blade view integrates visual builder content when use_bu
         "page" => $page,
         "menuItems" => [],
         "footerMenuItems" => [],
-        "theme" => ["site_title" => "Consora"],
+        "theme" => ["site_title" => "Landor"],
     ])', ['page' => $page]);
 
     expect($html)
@@ -210,7 +210,7 @@ test('public theme index blade view renders builder content when homepage has bu
         "page" => $page,
         "menuItems" => [],
         "footerMenuItems" => [],
-        "theme" => ["site_title" => "Consora"],
+        "theme" => ["site_title" => "Landor"],
         "posts" => [],
         "sliders" => [],
     ])', ['page' => $page]);

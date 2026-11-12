@@ -6,7 +6,9 @@ use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Setting;
 use Frnkln\Plugins\Facades\Hook;
-use Frnkln\Themes\Settings\ThemeSettingsForm;
+use Frnkln\Themes\Options\SiteTranslations;
+use Frnkln\Themes\Options\ThemeOptions;
+use Frnkln\Themes\Theme;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
@@ -45,22 +47,28 @@ class ThemeContextService
     }
 
     /**
-     * Retrieve all theme.* settings as a flat unprefixed key => value map.
+     * Everything theme views read from `$theme`: the site-wide `theme.*` settings (unprefixed, with the site texts
+     * translated for the current locale) merged with the active theme's options (declared defaults filling the gaps).
      *
      * @return array<string, mixed>
      */
     public function getThemeSettingsMap(): array
     {
-        $settings = $this->storedThemeSettingsMap();
+        return [
+            ...$this->storedThemeSettingsMap(),
+            ...SiteTranslations::for(app()->getLocale()),
+            ...app(ThemeOptions::class)->all(),
+        ];
+    }
 
-        // Defaults declared by the active theme's settings schema fill the fields left empty.
-        foreach (ThemeSettingsForm::forActiveTheme()?->defaults() ?? [] as $key => $default) {
-            if (($settings[$key] ?? null) === null || $settings[$key] === '') {
-                $settings[$key] = $default;
-            }
-        }
-
-        return $settings;
+    /**
+     * Resolved tree of a menu (normalized URLs, nested children).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function menuTree(Menu $menu): array
+    {
+        return $this->resolveMenuTree($menu);
     }
 
     /**
@@ -179,15 +187,19 @@ class ThemeContextService
             config('app.locale'),
             config('app.fallback_locale'),
             ...config('app.available_locales', []),
+            ...array_keys(ThemeOptions::locales()),
         ]));
+
+        // Locations of the active theme ({Studly}Theme::menuLocations()) are cached the same way.
+        $locations = array_unique(['main_menu', 'footer_menu', 'main_navigation', 'footer', ...array_keys(app(Theme::class)->menuLocations())]);
 
         foreach ($locales as $locale) {
             Cache::forget("theme_main_menu_{$locale}");
             Cache::forget("theme_footer_menu_{$locale}");
-            Cache::forget("theme_menu_main_menu_{$locale}");
-            Cache::forget("theme_menu_footer_menu_{$locale}");
-            Cache::forget("theme_menu_main_navigation_{$locale}");
-            Cache::forget("theme_menu_footer_{$locale}");
+
+            foreach ($locations as $location) {
+                Cache::forget("theme_menu_{$location}_{$locale}");
+            }
         }
     }
 

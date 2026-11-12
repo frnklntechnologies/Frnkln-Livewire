@@ -1,0 +1,28 @@
+{
+    "icon": "Building05Icon",
+    "section": true,
+    "defaultProps": {
+        "items": [
+            { "title": "Edifício Aurora", "year": "2019", "image": "{theme_assets}/img/project/project-thumb.jpg", "tags": "Residencial\nAlto padrão\nPronto para morar", "url": "/contato" },
+            { "title": "Apartamentos Modernos", "year": "2020", "image": "{theme_assets}/img/project/project-thumb-2.jpg", "tags": "Residencial\nLançamento", "url": "/contato" },
+            { "title": "Residencial de Luxo", "year": "2021", "image": "{theme_assets}/img/project/project-thumb-3.jpg", "tags": "Alto padrão\nLazer completo", "url": "/contato" },
+            { "title": "Centro Comercial Faria", "year": "2022", "image": "{theme_assets}/img/project/project-thumb-4.jpg", "tags": "Comercial\nSalas e lajes", "url": "/contato" },
+            { "title": "Villa Jardim", "year": "2023", "image": "{theme_assets}/img/project/project-thumb-5.jpg", "tags": "Casas\nCondomínio fechado", "url": "/contato" },
+            { "title": "Torre Horizonte", "year": "2024", "image": "{theme_assets}/img/project/project-thumb-6.jpg", "tags": "Uso misto\nEm obras", "url": "/contato" }
+        ]
+    },
+    "fields": [
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                { "key": "title", "type": "text" },
+                { "key": "year", "type": "text" },
+                { "key": "image", "type": "image" },
+                { "key": "tags", "type": "textarea", "help": "landor::blocks.fields.tags_help" },
+                { "key": "url", "type": "url", "label": "landor::blocks.fields.link_url" }
+            ]
+        }
+    ]
+}

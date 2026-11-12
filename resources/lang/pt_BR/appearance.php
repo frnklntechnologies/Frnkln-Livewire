@@ -18,6 +18,10 @@ return [
     'editors' => [
         'css_title' => 'CSS Personalizado',
         'css_desc' => 'Adicione CSS personalizado ao seu site',
+        'css_global_title' => 'CSS do site',
+        'css_global_desc' => 'Aplicado em todos os temas.',
+        'css_theme_title' => 'CSS do tema :theme',
+        'css_theme_desc' => 'Salvo com o tema ativo e aplicado depois do CSS do site, só enquanto este tema estiver ativo.',
         'js_title' => 'JS Personalizado',
         'js_desc' => 'Adicione JavaScript personalizado ao seu site',
         'html_title' => 'HTML Personalizado',

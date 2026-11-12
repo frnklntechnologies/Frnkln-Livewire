@@ -5,10 +5,17 @@ use Illuminate\Support\Facades\Route;
 use Plugins\Blog\Http\Controllers\BlogSettingsController;
 use Plugins\Blog\Http\Controllers\CategoryController;
 use Plugins\Blog\Http\Controllers\PostController;
+use Plugins\Blog\Http\Controllers\PublicPostController;
 use Plugins\Blog\Http\Controllers\ReportController;
 use Plugins\Blog\Http\Controllers\TagController;
 
 $adminDir = Helpers::adminPrefix();
+
+// Public: post view counter, called once per page load by the theme script.
+Route::middleware(['web', 'throttle:60,1'])
+    ->post('/api/posts/{id}/view', [PublicPostController::class, 'trackView'])
+    ->whereNumber('id')
+    ->name('post.view');
 
 Route::middleware(['web', 'auth', 'verified'])->prefix($adminDir.'/settings')->name('settings.')->group(function () {
     Route::get('/blog', [BlogSettingsController::class, 'edit'])->name('blog');

@@ -31,7 +31,7 @@
     >
         {{-- Theme Header Preview (when template !== 'without_layout') --}}
         <div x-show="pageMeta.template !== 'without_layout'" class="pointer-events-none select-none w-full overflow-hidden shrink-0">
-            @includeIf('website::components.navbar', ['menuItems' => $menuItems ?? []])
+            @includeIf('theme::partials.navbar', ['menuItems' => $menuItems ?? []])
         </div>
 
         {{-- Builder Interactive Canvas Area --}}
@@ -423,7 +423,7 @@
 
         {{-- Theme Footer Preview (when template !== 'without_layout') --}}
         <div x-show="pageMeta.template !== 'without_layout'" class="pointer-events-none select-none w-full overflow-hidden shrink-0">
-            @includeIf('website::components.footer', ['footerMenuItems' => $footerMenuItems ?? [], 'theme' => $theme ?? []])
+            @includeIf('theme::partials.footer', ['footerMenuItems' => $footerMenuItems ?? [], 'theme' => $theme ?? []])
         </div>
     </div>
 

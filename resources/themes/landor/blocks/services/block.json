@@ -1,0 +1,37 @@
+{
+    "icon": "Briefcase01Icon",
+    "section": true,
+    "defaultProps": {
+        "tag": "Nossos serviços",
+        "heading": "Conheça um pouco dos\nserviços que *oferecemos*",
+        "buttonText": "Ver todos os serviços",
+        "buttonUrl": "/servicos",
+        "openItem": 2,
+        "items": [
+            { "title": "Incorporação imobiliária", "text": "Do estudo de viabilidade ao lançamento: projetos que unem arquitetura, funcionalidade e valorização no longo prazo.", "image": "{theme_assets}/img/services/services-img-1.jpg", "tags": "Residencial\nComercial\nLançamentos", "url": "/servicos" },
+            { "title": "Vendas e marketing", "text": "Estratégias de lançamento, estande, campanhas digitais e equipe comercial treinada para vender com transparência.", "image": "{theme_assets}/img/services/services-img-2.jpg", "tags": "Lançamentos\nCorretagem\nMarketing", "url": "/servicos" },
+            { "title": "Gestão de obras", "text": "Planejamento, controle de custos e qualidade em cada etapa, com cronograma acompanhado de perto.", "image": "{theme_assets}/img/services/services-img-3.jpg", "tags": "Engenharia\nQualidade\nPrazos", "url": "/servicos" },
+            { "title": "Investimento e capital", "text": "Estruturação de investimentos imobiliários com análise de risco, retorno e liquidez para cada perfil.", "image": "{theme_assets}/img/services/services-img-4.jpg", "tags": "Investidores\nRenda\nPatrimônio", "url": "/servicos" },
+            { "title": "Arquitetura e design", "text": "Projetos autorais que equilibram estética, conforto e eficiência, do conceito ao detalhamento.", "image": "{theme_assets}/img/services/services-img-2.jpg", "tags": "Arquitetura\nInteriores\nPaisagismo", "url": "/servicos" }
+        ]
+    },
+    "fields": [
+        { "key": "tag", "type": "text" },
+        { "key": "heading", "type": "textarea", "help": "landor::blocks.fields.highlight_help" },
+        { "key": "buttonText", "type": "text" },
+        { "key": "buttonUrl", "type": "url" },
+        { "key": "openItem", "type": "number", "help": "landor::blocks.fields.open_item_help" },
+        {
+            "key": "items",
+            "type": "repeater",
+            "itemLabel": "title",
+            "fields": [
+                { "key": "title", "type": "text" },
+                { "key": "text", "type": "textarea" },
+                { "key": "image", "type": "image" },
+                { "key": "tags", "type": "textarea", "help": "landor::blocks.fields.tags_help" },
+                { "key": "url", "type": "url", "label": "landor::blocks.fields.link_url" }
+            ]
+        }
+    ]
+}

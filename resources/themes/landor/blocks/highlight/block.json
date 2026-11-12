@@ -1,0 +1,24 @@
+{
+    "icon": "Award01Icon",
+    "section": true,
+    "defaultProps": {
+        "image": "{theme_assets}/img/hero/hero-gallery-2.jpg",
+        "showAwards": true,
+        "quote": "“ A estratégia da equipe nos ajudou a crescer mais rápido do que imaginávamos. As vendas do lançamento superaram a meta em seis meses. ”",
+        "author": "Diretor de incorporação",
+        "title": "Comunicação\ntransparente",
+        "value": "99",
+        "suffix": "%",
+        "label": "Nível de satisfação"
+    },
+    "fields": [
+        { "key": "image", "type": "image", "label": "landor::blocks.fields.background_image" },
+        { "key": "showAwards", "type": "toggle" },
+        { "key": "quote", "type": "textarea" },
+        { "key": "author", "type": "text" },
+        { "key": "title", "type": "textarea" },
+        { "key": "value", "type": "number" },
+        { "key": "suffix", "type": "text" },
+        { "key": "label", "type": "text" }
+    ]
+}

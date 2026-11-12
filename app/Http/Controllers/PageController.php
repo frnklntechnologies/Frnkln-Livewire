@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\PageStatus;
-use App\Enums\PageTemplate;
 use App\Http\Controllers\Concerns\DispatchesCrudNotifications;
 use App\Http\Controllers\Concerns\HasPageEditLock;
 use App\Http\Controllers\Concerns\HasSharedPageProps;
@@ -11,6 +10,7 @@ use App\Http\Controllers\Concerns\RedirectsAfterSave;
 use App\Http\Requests\Pages\StorePageRequest;
 use App\Http\Requests\Pages\UpdatePageRequest;
 use App\Models\Page;
+use App\Rules\ThemePageTemplate;
 use App\Tables\PagesTable;
 use Frnkln\Plugins\Facades\Hook;
 use Frnkln\Support\Locks\EditLockManager;
@@ -222,7 +222,7 @@ class PageController extends Controller
                 'required',
                 'string',
                 Rule::when($request->field === 'status', [Rule::enum(PageStatus::class)]),
-                Rule::when($request->field === 'template', [Rule::enum(PageTemplate::class)]),
+                Rule::when($request->field === 'template', [new ThemePageTemplate]),
                 Rule::when($request->field === 'title', ['max:255']),
             ],
         ]);

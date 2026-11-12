@@ -26,7 +26,12 @@ use Illuminate\Support\Str;
 class ThemeBlockSchema
 {
     /** Keys a block.json may declare; anything else (e.g. `type`, `view`, `category`) is rejected. */
-    public const BLOCK_KEYS = ['name', 'description', 'icon', 'section', 'defaultProps', 'fields'];
+    public const BLOCK_KEYS = ['name', 'description', 'icon', 'section', 'defaultProps', 'fields', 'variants', 'thumbnail'];
+
+    /**
+     * Prop holding the chosen variant of blocks that declare `variants` (Amerce-style visual styles).
+     */
+    public const VARIANT_PROP = 'variant';
 
     public const FIELD_KEYS = ['key', 'type', 'label', 'help', 'options', 'fields', 'itemLabel'];
 
@@ -114,6 +119,42 @@ class ThemeBlockSchema
 
         $normalizedFields = self::normalizeFields($fields, 'fields', $themeId, false, $errors);
 
+        // Variants: visual styles of the block (`"variants": [{"value": "dark", "label": "…", "image": "{theme_assets}/…"}]`),
+        // offered as the first field and received by the view in $props['variant'].
+        if (array_key_exists('variants', $data)) {
+            $variants = self::normalizeOptionList($data['variants'], 'variants', $errors) ?? [];
+            $assetsUrl = '/vendor/themes/'.$themeId;
+
+            foreach ($variants as $index => $variant) {
+                $image = $data['variants'][$index]['image'] ?? null;
+                if ($image !== null && (! is_string($image) || mb_strlen($image) > 500)) {
+                    $errors[] = "variants.{$index}.image must be a path or URL.";
+                } elseif (is_string($image)) {
+                    $variants[$index]['image'] = str_replace(self::ASSETS_PLACEHOLDER, $assetsUrl, $image);
+                }
+            }
+
+            if (in_array(self::VARIANT_PROP, array_column($normalizedFields, 'key'), true)) {
+                $errors[] = 'A block with "variants" cannot declare its own "'.self::VARIANT_PROP.'" field.';
+            }
+
+            if ($variants !== []) {
+                array_unshift($normalizedFields, [
+                    'key' => self::VARIANT_PROP,
+                    'type' => 'select',
+                    'label' => "{$themeId}::blocks.fields.variant",
+                    'options' => $variants,
+                ]);
+                $defaultProps[self::VARIANT_PROP] ??= $variants[0]['value'];
+            }
+        }
+
+        $thumbnail = $data['thumbnail'] ?? null;
+        if ($thumbnail !== null && (! is_string($thumbnail) || mb_strlen($thumbnail) > 500)) {
+            $errors[] = '"thumbnail" must be a path or URL of the block preview image.';
+            $thumbnail = null;
+        }
+
         foreach ($normalizedFields as $field) {
             if (! array_key_exists($field['key'], $defaultProps)) {
                 $errors[] = "Field \"{$field['key']}\" has no matching entry in defaultProps.";
@@ -133,6 +174,7 @@ class ThemeBlockSchema
             'section' => $section,
             'defaultProps' => self::replaceAssetsPlaceholder($defaultProps, '/vendor/themes/'.$themeId),
             'fields' => $normalizedFields,
+            'thumbnail' => is_string($thumbnail) ? str_replace(self::ASSETS_PLACEHOLDER, '/vendor/themes/'.$themeId, $thumbnail) : null,
         ], 'errors' => []];
     }
 
