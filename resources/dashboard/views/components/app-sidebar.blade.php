@@ -92,6 +92,9 @@
                                     $itemHref = $item['href'] ?? '#';
                                     $subItems = $item['items'] ?? [];
                                     $subGroups = $item['groups'] ?? [];
+                                    // Only the most specific sibling link is active (e.g. Widgets, not Themes, on /themes/widgets).
+                                    $siblingHrefs = array_values(array_filter([...array_column($subItems, 'href'), ...collect($subGroups)->flatMap(fn ($group) => array_column($group['items'] ?? [], 'href'))->all()], 'is_string'));
+                                    $isSubActive = fn (string $url): bool => $navService->isActiveAmong($url, $siblingHrefs, $adminDir);
                                     $hasSubs = !empty($subItems) || !empty($subGroups);
                                     $iconName = $item['icon'] ?? 'folder-01';
 
@@ -167,7 +170,7 @@
                                                         @php
                                                             $subTitle = $formatTitle($sub['title'] ?? '');
                                                             $subHref = $sub['href'] ?? '#';
-                                                            $subActive = $isActive($subHref);
+                                                            $subActive = $isSubActive($subHref);
                                                         @endphp
                                                         <a
                                                             href="{{ $subHref }}"
@@ -184,7 +187,7 @@
                                                 @php
                                                     $subTitle = $formatTitle($sub['title'] ?? '');
                                                     $subHref = $sub['href'] ?? '#';
-                                                    $subActive = $isActive($subHref);
+                                                    $subActive = $isSubActive($subHref);
                                                 @endphp
                                                 <a
                                                     href="{{ $subHref }}"
@@ -221,7 +224,7 @@
                                                             <a
                                                                 href="{{ $sub['href'] ?? '#' }}"
                                                                 wire:navigate
-                                                                class="flex items-center gap-2 px-2 py-1.5 text-xs rounded-md transition-colors hover:bg-accent hover:text-accent-foreground {{ $isActive($sub['href'] ?? '#') ? 'bg-accent font-semibold' : '' }}"
+                                                                class="flex items-center gap-2 px-2 py-1.5 text-xs rounded-md transition-colors hover:bg-accent hover:text-accent-foreground {{ $isSubActive($sub['href'] ?? '#') ? 'bg-accent font-semibold' : '' }}"
                                                             >
                                                                 <span class="truncate">{{ $formatTitle($sub['title'] ?? '') }}</span>
                                                             </a>
@@ -232,7 +235,7 @@
                                                     <a
                                                         href="{{ $sub['href'] ?? '#' }}"
                                                         wire:navigate
-                                                        class="flex items-center gap-2 px-2 py-1.5 text-xs rounded-md transition-colors hover:bg-accent hover:text-accent-foreground {{ $isActive($sub['href'] ?? '#') ? 'bg-accent font-semibold' : '' }}"
+                                                        class="flex items-center gap-2 px-2 py-1.5 text-xs rounded-md transition-colors hover:bg-accent hover:text-accent-foreground {{ $isSubActive($sub['href'] ?? '#') ? 'bg-accent font-semibold' : '' }}"
                                                     >
                                                         <span class="truncate">{{ $formatTitle($sub['title'] ?? '') }}</span>
                                                     </a>
@@ -391,6 +394,9 @@
                                 $itemHref = $item['href'] ?? '#';
                                 $subItems = $item['items'] ?? [];
                                 $subGroups = $item['groups'] ?? [];
+                                // Only the most specific sibling link is active (e.g. Widgets, not Themes, on /themes/widgets).
+                                $siblingHrefs = array_values(array_filter([...array_column($subItems, 'href'), ...collect($subGroups)->flatMap(fn ($group) => array_column($group['items'] ?? [], 'href'))->all()], 'is_string'));
+                                $isSubActive = fn (string $url): bool => $navService->isActiveAmong($url, $siblingHrefs, $adminDir);
                                 $hasSubs = !empty($subItems) || !empty($subGroups);
                                 $iconName = $item['icon'] ?? 'folder-01';
                                 $isItemActive = $isActive($itemHref);
@@ -419,7 +425,7 @@
                                                     <a
                                                         href="{{ $sub['href'] ?? '#' }}"
                                                         wire:navigate
-                                                        class="block rounded-md px-2 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent {{ $isActive($sub['href'] ?? '#') ? 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold' : '' }}"
+                                                        class="block rounded-md px-2 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent {{ $isSubActive($sub['href'] ?? '#') ? 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold' : '' }}"
                                                     >
                                                         {{ $formatTitle($sub['title'] ?? '') }}
                                                     </a>
@@ -430,7 +436,7 @@
                                             <a
                                                 href="{{ $sub['href'] ?? '#' }}"
                                                 wire:navigate
-                                                class="block rounded-md px-2 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent {{ $isActive($sub['href'] ?? '#') ? 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold' : '' }}"
+                                                class="block rounded-md px-2 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent {{ $isSubActive($sub['href'] ?? '#') ? 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold' : '' }}"
                                             >
                                                 {{ $formatTitle($sub['title'] ?? '') }}
                                             </a>

@@ -45,6 +45,7 @@ class ThemeWidgetsController extends Controller
                     return [
                         'model' => $placed,
                         'name' => $widget?->name() ?? $placed->widget,
+                        'icon' => $widget?->icon() ?? 'package',
                         'available' => (bool) $widget?->isAvailable(),
                         'fields' => $widget?->fields() ?? [],
                         'settings' => $widget ? $widget->settings((array) $placed->settings) : (array) $placed->settings,
@@ -60,7 +61,11 @@ class ThemeWidgetsController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    /**
+     * Place a widget at the end of an area (button "+") or where it was dropped (drag and drop sends the
+     * position and expects JSON, then the page saves the new order).
+     */
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $this->authorizeWidgets();
 
@@ -72,7 +77,7 @@ class ThemeWidgetsController extends Controller
         $themeId = $this->theme->id();
         $widget = $this->registry->get($validated['widget']);
 
-        ThemeWidget::query()->create([
+        $placed = ThemeWidget::query()->create([
             'theme' => $themeId,
             'sidebar' => $validated['sidebar'],
             'widget' => $validated['widget'],
@@ -80,7 +85,13 @@ class ThemeWidgetsController extends Controller
             'settings' => $widget?->settings([]) ?? [],
         ]);
 
-        return back()->with('success', __('themes.widgets.flash_added', ['name' => $widget?->name()]));
+        $message = __('themes.widgets.flash_added', ['name' => $widget?->name()]);
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $message, 'uuid' => $placed->uuid], 201);
+        }
+
+        return back()->with('success', $message);
     }
 
     public function update(Request $request, ThemeWidget $widget): RedirectResponse

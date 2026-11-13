@@ -28,6 +28,20 @@ it('matches nested paths on segment boundaries', function () {
         ->and($service->isActive('/admin/blog/po', 'admin'))->toBeFalse();
 });
 
+it('marks only the most specific sibling active (Widgets, not Themes, on the widgets page)', function () {
+    $siblings = ['/admin/themes', '/admin/themes/widgets', '/admin/menus'];
+
+    $service = navActiveService('admin/themes/widgets');
+    expect($service->isActiveAmong('/admin/themes/widgets', $siblings, 'admin'))->toBeTrue()
+        ->and($service->isActiveAmong('/admin/themes', $siblings, 'admin'))->toBeFalse()
+        ->and($service->isActiveAmong('/admin/menus', $siblings, 'admin'))->toBeFalse();
+
+    // Other pages under /themes (e.g. the screenshot route) still light Themes.
+    $service = navActiveService('admin/themes');
+    expect($service->isActiveAmong('/admin/themes', $siblings, 'admin'))->toBeTrue()
+        ->and($service->isActiveAmong('/admin/themes/widgets', $siblings, 'admin'))->toBeFalse();
+});
+
 test('formatTitle keeps already-translated labels that contain dots', function () {
     $service = app(DashboardNavigationService::class);
 

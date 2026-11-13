@@ -13,10 +13,8 @@ if (! $enableLocaleSelector) {
 }
 
 $currentLocale = app()->getLocale();
-$languages = [
-    'en' => 'English',
-    'pt_BR' => 'Português (Brasil)',
-];
+// Panel languages (config/frnkln.php → locales), posted to the panel-only route locale.update.
+$languages = (array) config('frnkln.locales', ['en' => 'English', 'pt_BR' => 'Português (Brasil)']);
 $currentLabel = $languages[$currentLocale] ?? $currentLocale;
 @endphp
 

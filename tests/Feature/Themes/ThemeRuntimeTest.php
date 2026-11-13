@@ -7,7 +7,6 @@ use Frnkln\Support\Helpers;
 use Frnkln\Themes\Assets\ThemeAssets;
 use Frnkln\Themes\Options\ThemeOptions;
 use Frnkln\Themes\Settings\ThemeFonts;
-use Frnkln\Themes\Settings\ThemeSettingsForm;
 use Frnkln\Themes\Theme;
 use Illuminate\Support\ViewErrorBag;
 use Plugins\Blog\Models\Post;
@@ -73,26 +72,53 @@ describe('options', function () {
             ->and(theme_option('undeclared', 'fallback'))->toBe('fallback');
     });
 
-    test('themes have no translations: one value per option and site text, whatever the locale', function () {
+    test('theme options have no translations: one value whatever the locale being edited', function () {
         $admin = User::factory()->create();
         Permission::firstOrCreate(['name' => 'settings.general', 'guard_name' => 'web']);
         $admin->givePermissionTo('settings.general');
 
-        $this->actingAs($admin)->get(route('settings.theme', ['locale' => 'en']))->assertOk()
-            ->assertDontSee('data-theme-locale-switcher', false)
-            ->assertDontSee('hugeicons-translate', false);
-
         $this->actingAs($admin)->put(route('settings.theme.update'), [
-            'site_title' => 'Imobiliária Exemplo', 'seo_index' => '1', 'theme_locale' => 'en', 'header_cta_text' => 'Agende uma visita',
+            'site_title' => 'Site', 'seo_index' => '1', 'site_locale' => 'en', 'header_cta_text' => 'Agende uma visita',
         ])->assertSessionHasNoErrors();
 
-        expect(Setting::getValue('theme.site_title'))->toBe('Imobiliária Exemplo')
-            ->and(Setting::getValue('theme_options.landor.header_cta_text'))->toBe('Agende uma visita')
-            ->and(Setting::query()->where('key', 'like', 'site_i18n.%')->exists())->toBeFalse()
+        expect(Setting::getValue('theme_options.landor.header_cta_text'))->toBe('Agende uma visita')
             ->and(Setting::query()->where('key', 'like', 'theme_options.landor.header_cta_text.%')->exists())->toBeFalse()
             ->and(collect(app(ThemeOptions::class)->fields('landor'))->pluck('translatable')->filter()->all())->toBe([]);
 
-        $this->withSession(['locale' => 'en'])->get('/')->assertOk()->assertSee('<title>Imobiliária Exemplo', false);
+        $this->withSession(['locale' => 'en'])->get('/')->assertOk()->assertSee('Agende uma visita');
+    });
+
+    test('site texts are translated per locale in Settings → Theme', function () {
+        $admin = User::factory()->create();
+        Permission::firstOrCreate(['name' => 'settings.general', 'guard_name' => 'web']);
+        $admin->givePermissionTo('settings.general');
+        Setting::setValue('theme.site_title', 'Imobiliária Exemplo');
+
+        $this->actingAs($admin)->get(route('settings.theme', ['locale' => 'en']))->assertOk()
+            ->assertViewHas('siteLocale', 'en')
+            ->assertSee('data-site-locale-switcher', false)
+            ->assertSee('placeholder="Imobiliária Exemplo"', false);
+
+        $this->actingAs($admin)->put(route('settings.theme.update'), [
+            'site_title' => 'Example Realty', 'copyright' => '', 'seo_index' => '1', 'site_locale' => 'en',
+        ])->assertSessionHasNoErrors();
+
+        expect(Setting::getValue('theme.site_title'))->toBe('Imobiliária Exemplo')
+            ->and(Setting::getValue('site_i18n.en.site_title'))->toBe('Example Realty')
+            ->and(Setting::query()->where('key', 'site_i18n.en.copyright')->exists())->toBeFalse();
+    });
+
+    test('site texts are shown in the visitor locale and fall back to the default locale', function () {
+        Setting::setValue('theme.site_title', 'Imobiliária Exemplo');
+        Setting::setValue('theme.site_description', 'Descrição em português');
+        Setting::setValue('site_i18n.en.site_title', 'Example Realty');
+
+        $this->get('/')->assertSee('<title>Imobiliária Exemplo', false);
+
+        $html = $this->withSession(['locale' => 'en'])->get('/')->assertOk()->getContent();
+
+        expect($html)->toContain('<title>Example Realty')
+            ->toContain('content="Descrição em português"');
     });
 
     test('each theme has its own custom css, printed after the site css only while it is active', function () {
@@ -183,9 +209,21 @@ describe('public routing', function () {
         expect($post->fresh()->views)->toBe(1);
     });
 
-    test('the locale route only accepts the configured site locales', function () {
-        $this->from('/')->post(route('locale.update'), ['locale' => 'en'])->assertRedirect('/')->assertSessionHas('locale', 'en');
-        $this->from('/')->post(route('locale.update'), ['locale' => 'xx'])->assertSessionHasErrors('locale');
+    test('the language route belongs to the panel only, and works on its sign-in screens', function () {
+        $admin = trim(Helpers::adminPrefix(), '/');
+        $route = app('router')->getRoutes()->getByName('locale.update');
+
+        expect($route->uri())->toBe("{$admin}/locale")
+            ->and($route->gatherMiddleware())->toContain('throttle:30,1');
+
+        // The public site has no language route.
+        $response = $this->post('/locale', ['locale' => 'en'])->assertSessionMissing('locale');
+        expect($response->status())->toBeIn([404, 405]);
+
+        // Guests switch the language of the panel sign-in screen.
+        $this->from(route('login'))->post(route('locale.update'), ['locale' => 'en'])
+            ->assertRedirect(route('login'))->assertSessionHas('locale', 'en');
+        $this->post(route('locale.update'), ['locale' => 'xx'])->assertSessionHasErrors('locale');
     });
 
     test('robots.txt is served by the core', function () {

@@ -7,8 +7,8 @@ use App\Models\Page;
 use App\Models\Setting;
 use App\Services\SettingsService;
 use Frnkln\Plugins\PluginManager;
+use Frnkln\Themes\Options\SiteTranslations;
 use Frnkln\Themes\Settings\ThemeSettingsForm;
-use Frnkln\Themes\View\AdminBar;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,14 +47,21 @@ class ThemeController extends Controller
         $validTabs = [...self::CORE_TABS, ...array_column($themeTabs, 'id')];
         $initialTab = in_array($tab, $validTabs, true) ? $tab : 'theme-options';
 
+        // Site texts (title, description, copyright) are translatable; the theme options are not.
+        $siteLocale = $this->siteLocale($request->query('locale'));
+        $isTranslating = $siteLocale !== SiteTranslations::defaultLocale();
+        $siteTexts = [];
+        $siteTextDefaults = [];
+        foreach (SiteTranslations::FIELDS as $field) {
+            $siteTextDefaults[$field] = $this->settings->get("theme.{$field}");
+            $siteTexts[$field] = $isTranslating ? $this->settings->get(SiteTranslations::key($field, $siteLocale)) : $siteTextDefaults[$field];
+        }
+
         return view('dashboard::pages.settings.theme', [
             'settings' => [
-                'site_title' => $this->settings->get('theme.site_title'),
-                'site_description' => $this->settings->get('theme.site_description'),
-                'copyright' => $this->settings->get('theme.copyright'),
+                ...$siteTexts,
                 'seo_index' => filter_var($this->settings->get('theme.seo_index', true), FILTER_VALIDATE_BOOLEAN),
                 'seo_og_image' => $this->settings->get('theme.seo_og_image'),
-                'show_admin_bar' => filter_var($this->settings->get(AdminBar::SETTING, true), FILTER_VALIDATE_BOOLEAN),
                 'date_format' => (string) $this->settings->get('theme.date_format', 'F j, Y'),
                 'site_logo' => $this->settings->get('theme.site_logo'),
                 'favicon' => $this->settings->get('theme.favicon'),
@@ -66,20 +73,34 @@ class ThemeController extends Controller
             'initialTab' => $initialTab,
             'themeTabs' => $themeTabs,
             'themeValues' => $themeForm?->getValues() ?? [],
+            'siteLocale' => $siteLocale,
+            'siteLocales' => SiteTranslations::locales(),
+            'defaultSiteLocale' => SiteTranslations::defaultLocale(),
+            'isTranslating' => $isTranslating,
+            'siteTextDefaults' => $siteTextDefaults,
         ]);
+    }
+
+    /**
+     * Locale whose site texts are edited (the default locale when absent or unknown).
+     */
+    protected function siteLocale(mixed $locale): string
+    {
+        return is_string($locale) && array_key_exists($locale, SiteTranslations::locales()) ? $locale : SiteTranslations::defaultLocale();
     }
 
     public function update(Request $request): RedirectResponse
     {
         Gate::authorize('settings.general');
 
+        $siteLocale = $this->siteLocale($request->input('site_locale'));
+        $isTranslating = $siteLocale !== SiteTranslations::defaultLocale();
         $themeForm = ThemeSettingsForm::forActiveTheme();
 
         $validated = $request->validate([
             'site_title' => 'nullable|string|max:255',
             'site_description' => 'nullable|string|max:1000',
             'seo_index' => 'boolean',
-            'show_admin_bar' => 'boolean',
             'seo_og_image' => 'nullable|string',
             'copyright' => 'nullable|string|max:255',
             'date_format' => 'nullable|string|max:50',
@@ -98,11 +119,19 @@ class ThemeController extends Controller
             $this->assignHomepage($validated['homepage_id']);
         }
 
+        // Site texts of another locale are translations; the default locale keeps them in theme.{field}.
+        $siteTexts = [];
+        foreach (SiteTranslations::FIELDS as $field) {
+            $siteTexts[$field] = $validated[$field] ?? null;
+        }
+
+        if ($isTranslating) {
+            SiteTranslations::save($siteLocale, $siteTexts);
+            $siteTexts = [];
+        }
+
         $fields = [
-            'site_title' => $validated['site_title'] ?? null,
-            'site_description' => $validated['site_description'] ?? null,
-            'copyright' => $validated['copyright'] ?? null,
-            'show_admin_bar' => (bool) ($validated['show_admin_bar'] ?? true),
+            ...$siteTexts,
             'seo_index' => $validated['seo_index'] ?? true,
             'seo_og_image' => $validated['seo_og_image'] ?? null,
             'date_format' => $validated['date_format'] ?? 'F j, Y',

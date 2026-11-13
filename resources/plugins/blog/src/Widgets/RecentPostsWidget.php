@@ -48,4 +48,9 @@ class RecentPostsWidget extends AbstractWidget
     {
         return 'blog::theme-widgets.recent-posts';
     }
+
+    public function icon(): string
+    {
+        return 'news';
+    }
 }

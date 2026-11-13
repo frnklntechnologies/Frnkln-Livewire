@@ -48,4 +48,9 @@ class CategoriesWidget extends AbstractWidget
     {
         return 'blog::theme-widgets.categories';
     }
+
+    public function icon(): string
+    {
+        return 'folder-01';
+    }
 }

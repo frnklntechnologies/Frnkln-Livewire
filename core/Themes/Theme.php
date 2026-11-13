@@ -7,7 +7,6 @@ use App\Services\ThemeContextService;
 use Frnkln\Themes\Assets\ThemeAssets;
 use Frnkln\Themes\Options\ThemeOptions;
 use Frnkln\Themes\Settings\ThemeFonts;
-use Frnkln\Themes\View\AdminBar;
 use Frnkln\Themes\Widgets\WidgetManager;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\View;
@@ -494,15 +493,15 @@ class Theme
     }
 
     /**
-     * Footer markup: the footer assets, the custom HTML of Appearance → Custom HTML (sanitized on save,
-     * editable only with the settings.custom_code permission) and the admin bar of signed-in staff.
+     * Footer markup: the footer assets and the custom HTML of Appearance → Custom HTML (sanitized on save,
+     * editable only with the settings.custom_code permission). The staff admin bar is not part of it: the core
+     * injects it in every public page (App\Http\Middleware\InjectAdminBar), whatever the theme.
      */
     public function footer(): HtmlString
     {
         $parts = [
             (string) $this->assets()->render(ThemeAssets::FOOTER),
             (string) Setting::getValue('custom_html', ''),
-            (string) app(AdminBar::class)->render(),
         ];
 
         return new HtmlString(implode("\n", array_filter($parts, fn (string $part): bool => trim($part) !== '')));

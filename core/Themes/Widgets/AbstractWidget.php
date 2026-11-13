@@ -31,6 +31,14 @@ abstract class AbstractWidget
     }
 
     /**
+     * Hugeicons name shown in Appearance → Widgets.
+     */
+    public function icon(): string
+    {
+        return 'package';
+    }
+
+    /**
      * Settings fields (same shape as theme option fields).
      *
      * @return array<int, array<string, mixed>>
@@ -123,7 +131,7 @@ abstract class AbstractWidget
     }
 
     /**
-     * @return array{key: string, name: string, description: string|null, fields: array<int, array<string, mixed>>}
+     * @return array{key: string, name: string, description: string|null, icon: string, fields: array<int, array<string, mixed>>}
      */
     public function toArray(): array
     {
@@ -131,6 +139,7 @@ abstract class AbstractWidget
             'key' => $this->key(),
             'name' => $this->name(),
             'description' => $this->description(),
+            'icon' => $this->icon(),
             'fields' => $this->fields(),
         ];
     }

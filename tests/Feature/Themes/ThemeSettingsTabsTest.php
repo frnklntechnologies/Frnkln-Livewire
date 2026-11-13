@@ -187,3 +187,25 @@ test('invalid schemas are rejected with clear errors and do not add tabs', funct
 test('the landor options schema is valid', function () {
     expect(app(ThemeValidator::class)->validateSettingsSchema(resource_path('themes/landor')))->toBe([]);
 });
+
+test('the theme settings form can be submitted: no native validation can silently block it', function () {
+    $html = $this->actingAs($this->admin)->get(route('settings.theme'))->assertOk()->getContent();
+
+    // Links such as "/contato" are valid for the server but not for a native type="url" input, which would block
+    // the submit without any message when the field sits in a hidden tab.
+    expect($html)->toMatch('#<form method="POST" action="[^"]*/settings/theme" novalidate#')
+        ->toMatch('#<input[^>]*type="text"[^>]*name="header_cta_url"|<input[^>]*name="header_cta_url"[^>]*type="text"#')
+        ->not->toMatch('#<input[^>]*type="url"[^>]*name="header_cta_url"#');
+});
+
+test('saving the page with the values it shows passes validation', function () {
+    $form = ThemeSettingsForm::forActiveTheme();
+
+    $this->actingAs($this->admin)->put(route('settings.theme.update'), [
+        ...$this->corePayload,
+        ...array_map(fn ($value) => is_bool($value) ? (int) $value : $value, $form->getValues()),
+    ])->assertSessionHasNoErrors();
+
+    expect(Setting::getValue('theme_options.landor.header_cta_url'))->toBe('/contato')
+        ->and(Setting::getValue('theme_options.landor.body_font'))->toBe('Manrope');
+});

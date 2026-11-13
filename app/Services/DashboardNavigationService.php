@@ -120,6 +120,31 @@ class DashboardNavigationService
     }
 
     /**
+     * Whether a link is the active one among its siblings: it matches the current page and no sibling matches it
+     * more specifically (e.g. /themes/widgets wins over /themes on the widgets page, so only one item is active).
+     *
+     * @param  array<int, string>  $siblingUrls
+     */
+    public function isActiveAmong(string $url, array $siblingUrls, ?string $adminDir = null): bool
+    {
+        if (! $this->isActive($url, $adminDir)) {
+            return false;
+        }
+
+        $length = strlen(trim(parse_url($url, PHP_URL_PATH) ?? '', '/'));
+
+        foreach ($siblingUrls as $sibling) {
+            if ($sibling !== $url
+                && strlen(trim(parse_url($sibling, PHP_URL_PATH) ?? '', '/')) > $length
+                && $this->isActive($sibling, $adminDir)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Settings pages the user can open, grouped as Core and Plugins (empty groups are omitted).
      * Shared by the settings hub and the settings sidebar; memoized for the current request.
      *

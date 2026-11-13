@@ -29,7 +29,7 @@ class ThemeSettingsSchema
      */
     public const RESERVED_FIELDS = [
         'site_title', 'site_description', 'seo_index', 'seo_og_image', 'copyright', 'date_format',
-        'site_logo', 'favicon', 'social_links', 'homepage_id', 'active', 'tab', 'locale', 'show_admin_bar',
+        'site_logo', 'favicon', 'social_links', 'homepage_id', 'active', 'tab', 'locale',
         // Stored per theme by Appearance → Custom CSS.
         'custom_css',
     ];

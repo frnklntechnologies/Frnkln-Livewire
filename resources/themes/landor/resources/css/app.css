@@ -275,43 +275,6 @@
   color: var(--tp-body-color);
 }
 
-/* Header language switch (the template has none). */
-.landor-locale {
-  align-items: center;
-  gap: 6px;
-}
-
-.landor-locale form {
-  display: inline;
-}
-
-.landor-locale button {
-  border: 0;
-  background: none;
-  padding: 0 2px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: inherit;
-  opacity: 0.55;
-  cursor: pointer;
-}
-
-.landor-locale button.is-active,
-.landor-locale button:hover {
-  opacity: 1;
-}
-
-.landor-locale form + form::before {
-  content: '/';
-  margin-right: 6px;
-  opacity: 0.4;
-}
-
-.header-sticky .landor-locale button.tp-text-white {
-  color: var(--tp-white-color);
-}
-
 /* Burger lines on the transparent (dark) header. */
 .landor-bar-white span {
   background-color: var(--tp-white-color) !important;

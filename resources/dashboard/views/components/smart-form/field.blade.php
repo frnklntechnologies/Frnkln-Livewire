@@ -53,9 +53,26 @@
                 @case('email')
                 @case('password')
                 @case('number')
-                @case('url')
                     <x-ui.input
                         :type="$type"
+                        :name="$name"
+                        :id="$name"
+                        :value="$value"
+                        :placeholder="$placeholder"
+                        :disabled="$disabled"
+                        :readonly="$readonly"
+                        :required="$required" />
+                    @break
+
+                {{-- Links accept site paths (/contato), anchors and mailto:/tel:, which a native type="url" input
+                     rejects (silently blocking the submit when the field sits in a hidden tab). The format is
+                     validated on the server. --}}
+                @case('url')
+                    <x-ui.input
+                        type="text"
+                        inputmode="url"
+                        autocomplete="off"
+                        spellcheck="false"
                         :name="$name"
                         :id="$name"
                         :value="$value"

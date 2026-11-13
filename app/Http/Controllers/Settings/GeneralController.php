@@ -8,6 +8,7 @@ use App\Services\SettingsService;
 use App\Support\Registration;
 use DateTimeZone;
 use Frnkln\Plugins\PluginManager;
+use Frnkln\Themes\View\AdminBar;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,6 +39,7 @@ class GeneralController extends Controller
                 'default_locale' => (string) $this->settings->get('general.default_locale', config('app.locale', 'en')),
                 'enable_locale_selector' => filter_var($this->settings->get('general.enable_locale_selector', true), FILTER_VALIDATE_BOOLEAN),
                 'allow_registration' => filter_var($this->settings->get(Registration::SETTING_KEY, false), FILTER_VALIDATE_BOOLEAN),
+                'show_admin_bar' => AdminBar::isEnabled(),
                 'enable_visual_builder' => filter_var($this->settings->get('general.enable_visual_builder', true), FILTER_VALIDATE_BOOLEAN),
                 'default_visual_builder' => filter_var($this->settings->get('general.default_visual_builder', false), FILTER_VALIDATE_BOOLEAN),
                 'layout_style' => (string) $this->settings->get('general.layout_style', 'sidebar'),
@@ -69,6 +71,7 @@ class GeneralController extends Controller
             'default_locale' => 'required|string|in:en,pt_BR',
             'enable_locale_selector' => 'required|boolean',
             'allow_registration' => 'boolean',
+            'show_admin_bar' => 'boolean',
             'enable_visual_builder' => 'boolean',
             'default_visual_builder' => 'boolean',
             'layout_style' => 'required|string|in:sidebar,header',
@@ -86,6 +89,7 @@ class GeneralController extends Controller
             'default_locale' => $validated['default_locale'],
             'enable_locale_selector' => $validated['enable_locale_selector'],
             'allow_registration' => $validated['allow_registration'] ?? false,
+            'show_admin_bar' => (bool) ($validated['show_admin_bar'] ?? true),
             'enable_visual_builder' => $validated['enable_visual_builder'] ?? true,
             'default_visual_builder' => $validated['default_visual_builder'] ?? false,
             'layout_style' => $validated['layout_style'],

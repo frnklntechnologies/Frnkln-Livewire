@@ -58,10 +58,10 @@
                         <table class="w-full caption-bottom text-sm border-collapse">
                             <thead class="bg-muted/40 [&_tr]:border-b">
                                 <tr class="border-b">
-                                    <th class="h-10 px-4 text-left align-middle font-medium text-foreground w-[280px]">{{ __('settings.template') }}</th>
-                                    <th class="h-10 px-4 text-left align-middle font-medium text-foreground w-[180px] hidden md:table-cell">Slug</th>
-                                    <th class="h-10 px-4 text-left align-middle font-medium text-foreground">{{ __('settings.description') }}</th>
-                                    <th class="h-10 px-4 text-right align-middle font-medium text-foreground w-[120px]">{{ __('settings.actions') }}</th>
+                                    <th class="h-9 px-4 text-left align-middle font-medium text-foreground w-[280px]">{{ __('settings.template') }}</th>
+                                    <th class="h-9 px-4 text-left align-middle font-medium text-foreground w-[180px] hidden md:table-cell">Slug</th>
+                                    <th class="h-9 px-4 text-left align-middle font-medium text-foreground">{{ __('settings.description') }}</th>
+                                    <th class="h-9 px-4 text-right align-middle font-medium text-foreground w-[120px]">{{ __('settings.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="[&_tr:last-child]:border-0">
@@ -76,7 +76,7 @@
                                         class="border-b transition-colors hover:bg-accent/40"
                                         x-show="!searchQuery || '{{ strtolower(addslashes($name . ' ' . $slug . ' ' . $desc)) }}'.includes(searchQuery.toLowerCase().trim())"
                                     >
-                                        <td class="p-4 align-middle font-medium">
+                                        <td class="px-4 py-2 align-middle font-medium">
                                             <a
                                                 href="/{{ $adminDir }}/settings/mail/templates/{{ $id }}/edit"
                                                 wire:navigate
@@ -85,21 +85,21 @@
                                                 {{ $name }}
                                             </a>
                                         </td>
-                                        <td class="p-4 align-middle hidden md:table-cell">
+                                        <td class="px-4 py-2 align-middle hidden md:table-cell">
                                             <code class="text-xs bg-muted px-1.5 py-0.5 rounded text-muted-foreground font-mono">
                                                 {{ $slug }}
                                             </code>
                                         </td>
-                                        <td class="p-4 align-middle text-xs text-muted-foreground">
+                                        <td class="px-4 py-2 align-middle text-xs text-muted-foreground">
                                             {{ $desc }}
                                         </td>
-                                        <td class="p-4 align-middle text-right">
+                                        <td class="px-4 py-2 align-middle text-right">
                                             <div class="flex items-center justify-end gap-1.5">
                                                 <x-ui.button
                                                     type="button"
                                                     variant="ghost"
-                                                    size="icon"
-                                                    class="w-7 text-muted-foreground hover:text-foreground"
+                                                    size="icon-sm"
+                                                    class="text-muted-foreground hover:text-foreground"
                                                     data-tooltip="{{ __('settings.quick_preview') }}" aria-label="{{ __('settings.quick_preview') }}"
                                                     @click="openPreview({{ $id }}, '{{ addslashes($name) }}')"
                                                 >

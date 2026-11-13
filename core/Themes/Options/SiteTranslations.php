@@ -41,7 +41,7 @@ class SiteTranslations
      */
     public static function locales(): array
     {
-        return ThemeOptions::locales();
+        return (array) config('frnkln.locales', ['pt_BR' => 'Português (Brasil)', 'en' => 'English']);
     }
 
     /**

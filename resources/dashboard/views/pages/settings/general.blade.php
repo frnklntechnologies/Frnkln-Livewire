@@ -16,6 +16,7 @@
     $currentLocale = old('default_locale', $settings['default_locale'] ?? config('app.locale', 'pt_BR'));
     $enableLocaleSelector = old('enable_locale_selector', $settings['enable_locale_selector'] ?? true);
     $allowRegistration = (bool) old('allow_registration', $settings['allow_registration'] ?? false);
+    $showAdminBar = (bool) old('show_admin_bar', $settings['show_admin_bar'] ?? true);
     $enableVisualBuilder = old('enable_visual_builder', $settings['enable_visual_builder'] ?? true);
     $defaultVisualBuilder = old('default_visual_builder', $settings['default_visual_builder'] ?? false);
     $layoutStyle = old('layout_style', $settings['layout_style'] ?? 'sidebar');
@@ -213,6 +214,24 @@
                                     name="allow_registration"
                                     id="allow_registration"
                                     :checked="$allowRegistration" />
+                            </div>
+                        </div>
+
+                        {{-- Admin bar on the public site (signed-in staff only) --}}
+                        <div class="rounded-xl border border-border/80 bg-card/60 p-4 transition-colors" data-setting="show_admin_bar">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="space-y-0.5">
+                                    <label for="show_admin_bar" class="text-sm font-medium cursor-pointer">
+                                        {{ __('settings.show_admin_bar') }}
+                                    </label>
+                                    <p class="text-xs text-muted-foreground">
+                                        {{ __('settings.show_admin_bar_help') }}
+                                    </p>
+                                </div>
+                                <x-ui.switch
+                                    name="show_admin_bar"
+                                    id="show_admin_bar"
+                                    :checked="$showAdminBar" />
                             </div>
                         </div>
 

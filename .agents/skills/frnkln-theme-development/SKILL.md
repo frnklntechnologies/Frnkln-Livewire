@@ -1,6 +1,6 @@
 ---
 name: frnkln-theme-development
-description: 'Guide for developing frontend themes in Frnkln (resources/themes/{theme-id}), modeled on Amerce/Botble: core-owned public routing, the {Studly}Theme declarations class (assets, page templates, menu locations, widget areas), theme:: views with parent-theme fallback, per-theme translatable options (config/options.json) with CSS variables, widgets, builder blocks with variants, demo presets, child themes and required plugins.'
+description: 'Guide for developing frontend themes in Frnkln (resources/themes/{theme-id}), modeled on Amerce/Botble: core-owned public routing, the {Studly}Theme declarations class (assets, page templates, menu locations, widget areas), theme:: views with parent-theme fallback, per-theme options (config/options.json, no translations) with CSS variables, widgets, builder blocks with variants, demo presets, child themes and required plugins.'
 license: MIT
 metadata:
   author: frnkln
@@ -83,11 +83,11 @@ Relative asset paths resolve to `public/vendor/themes/{id}` with `?v={version}`;
 ## 4. Rendering (the `Theme` facade, `Frnkln\Facades\Theme`)
 
 - Core routes: `/` → `theme::index` (or `page` for a plain non-builder homepage), `/{slug}` → resolvers in
-  `SlugResolverRegistry` (pages: `templates.{template}` then `page`; blog plugin: `post` then `page`), `POST /locale`, `/robots.txt`.
+  `SlugResolverRegistry` (pages: `templates.{template}` then `page`; blog plugin: `post` then `page`), `/robots.txt` (no language route: the language switcher is panel-only, `POST /{admin}/locale`).
 - Plugins add public content with `app(SlugResolverRegistry::class)->register('name', MyResolver::class, $priority)`.
 - Pages extend `Theme::layout($page['template'])`. The core composer gives every `theme::` view `$theme`, `$menuItems`, `$footerMenuItems`, `$siteTitle`.
-- Head/footer: `@themeHead` (assets, Google Fonts of changed font options, `:root` tokens + option variables, Appearance custom CSS: site-wide then the active theme's own, `theme_options.{theme}.custom_css`) and `@themeFooter` (footer scripts, Appearance custom HTML, admin bar).
-- Admin bar: signed-in staff get a floating bar (`Frnkln\Themes\View\AdminBar`) with links filtered by permission. Resolvers set the "edit this" link through `PublicContent::$edit` (`{url, label, permission}`); views can hide the bar with `Theme::set(AdminBar::HIDE_REGION, true)`.
+- Head/footer: `@themeHead` (assets, Google Fonts of changed font options, `:root` tokens + option variables, Appearance custom CSS: site-wide then the active theme's own, `theme_options.{theme}.custom_css`) and `@themeFooter` (footer scripts, Appearance custom HTML).
+- Admin bar (core, injected before </body> of every public page by `InjectAdminBar` (app/Http/Middleware), whatever the theme; brand = Admin Title): signed-in staff get a bar fixed to the top (`FrnklnThemesViewAdminBar`, dashboard tokens, light/dark) with the animated logo, shortcuts (theme options, widgets, menus, pages, posts, media), a "New" menu, the "edit this" button and the user menu (photo, account, notifications, sign out), filtered by permission and toggled in Settings → General (`general.show_admin_bar`). Resolvers set the "edit this" link through `PublicContent::$edit` (`{url, label, permission}`); views can hide the bar with `Theme::set(AdminBar::HIDE_REGION, true)`; fixed theme headers use `--frnkln-admin-bar-height`. Themes have no language switcher or translations.
 - Regions: `Theme::set('key', $v)` / `Theme::get('key')`; body classes: `Theme::bodyClass('extra')`.
 - Plugin views: `Theme::pluginView('members', 'auth.login')`.
 - Errors: `theme::errors.{404,403,500,503}` are rendered by the core for public, non-JSON requests.
@@ -95,14 +95,13 @@ Relative asset paths resolve to `public/vendor/themes/{id}` with `?v={version}`;
 ## 5. Options (config/options.json)
 
 Sections become tabs in Settings → Theme; values are stored per theme as `theme_options.{theme}.{field}`
-(`.{locale}` suffix for translations). Read with `theme_option('field')` or `$theme['field']`.
+with a single value: **theme options have no translations**. Read with `theme_option('field')` or `$theme['field']`.
 
-Field keys: `name, label, type, default, placeholder, help, span, options, required, translatable, css_var, fallback`.
+Field keys: `name, label, type, default, placeholder, help, span, options, required, css_var, fallback`.
 Types include `text, textarea, url, email, select, image, color, toggle, font, image_select …`.
 
-- `translatable: true` → one value per site locale (`config('frnkln.locales')`); empty translations fall back.
-  The site texts of the core tab (site title, description, copyright) translate the same way (`SiteTranslations`,
-  `site_i18n.{locale}.{field}`); Settings → Theme edits one locale at a time (`?locale=`).
+- Only the site texts of the core tab (site title, description, copyright) are translatable — they belong to the
+  site, not to the theme (`SiteTranslations`, `site_i18n.{locale}.{field}`; Settings → Theme `?locale=`).
 - `css_var` (string or list) → printed in `:root` when the value differs from the default (colors validated as hex, fonts sanitized and loaded from Google Fonts).
 - Activation copies shared option values (and widgets of same-id sidebars) from the previous theme without overwriting.
 

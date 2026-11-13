@@ -187,7 +187,7 @@ class ThemeContextService
             config('app.locale'),
             config('app.fallback_locale'),
             ...config('app.available_locales', []),
-            ...array_keys(ThemeOptions::locales()),
+            ...array_keys(SiteTranslations::locales()),
         ]));
 
         // Locations of the active theme ({Studly}Theme::menuLocations()) are cached the same way.

@@ -7,14 +7,12 @@ use Illuminate\Support\Facades\DB;
 return new class extends Migration
 {
     /**
-     * Themes no longer have translations: drop the per-locale theme option values
-     * (`theme_options.{theme}.{field}.{locale}`) and the translated site texts (`site_i18n.{locale}.{field}`).
-     * The single (default-locale) values are kept.
+     * Theme options no longer have translations: drop their per-locale values
+     * (`theme_options.{theme}.{field}.{locale}`) and keep the single value. The translated site texts
+     * (`site_i18n.*`) belong to the site, not to themes, and are kept.
      */
     public function up(): void
     {
-        DB::table('settings')->where('key', 'like', 'site_i18n.%')->delete();
-
         $localeKeys = DB::table('settings')
             ->where('key', 'like', 'theme_options.%')
             ->pluck('key')

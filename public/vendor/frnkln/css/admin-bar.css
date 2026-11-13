@@ -6,20 +6,21 @@
  * Everything is scoped to #frnkln-admin-bar and reset locally so any theme stylesheet can coexist with it.
  */
 html:has(#frnkln-admin-bar) {
-    --frnkln-admin-bar-height: 40px;
+    --frnkln-admin-bar-height: 44px;
     margin-top: var(--frnkln-admin-bar-height) !important;
     scroll-padding-top: var(--frnkln-admin-bar-height);
 }
 
 @media (max-width: 782px) {
     html:has(#frnkln-admin-bar) {
-        --frnkln-admin-bar-height: 46px;
+        --frnkln-admin-bar-height: 48px;
     }
 }
 
 /* Dashboard tokens (light) */
 #frnkln-admin-bar {
     --fab-background: oklch(1 0 0 / 0.86);
+    --fab-surface: oklch(1 0 0);
     --fab-foreground: oklch(0.165 0 0);
     --fab-muted-foreground: oklch(0.552 0 0);
     --fab-accent: oklch(0.968 0 0);
@@ -34,6 +35,7 @@ html:has(#frnkln-admin-bar) {
 /* Dashboard tokens (dark) */
 #frnkln-admin-bar[data-appearance="dark"] {
     --fab-background: oklch(0.165 0 0 / 0.86);
+    --fab-surface: oklch(0.205 0 0);
     --fab-foreground: oklch(0.985 0 0);
     --fab-muted-foreground: oklch(0.71 0 0);
     --fab-accent: oklch(0.24 0 0);
@@ -47,6 +49,7 @@ html:has(#frnkln-admin-bar) {
 @media (prefers-color-scheme: dark) {
     #frnkln-admin-bar[data-appearance="system"] {
         --fab-background: oklch(0.165 0 0 / 0.86);
+        --fab-surface: oklch(0.205 0 0);
         --fab-foreground: oklch(0.985 0 0);
         --fab-muted-foreground: oklch(0.71 0 0);
         --fab-accent: oklch(0.24 0 0);
@@ -68,7 +71,7 @@ html:has(#frnkln-admin-bar) {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    height: var(--frnkln-admin-bar-height, 40px);
+    height: var(--frnkln-admin-bar-height, 44px);
     margin: 0;
     padding: 0 12px;
     border-bottom: 1px solid var(--fab-border);
@@ -126,7 +129,7 @@ html:has(#frnkln-admin-bar) {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 28px;
+    height: 32px;
     padding: 0 8px 0 4px;
     border-radius: var(--fab-radius);
     color: var(--fab-foreground) !important;
@@ -180,7 +183,7 @@ html:has(#frnkln-admin-bar) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 28px;
+    height: 32px;
     padding: 0 10px;
     border-radius: var(--fab-radius);
     white-space: nowrap;
@@ -234,19 +237,204 @@ html:has(#frnkln-admin-bar) {
     text-overflow: ellipsis;
 }
 
+/* User: photo (or initials) opening the account menu */
+#frnkln-admin-bar .fab-user {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    margin-left: 2px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+}
+
+#frnkln-admin-bar .fab-user:hover,
+#frnkln-admin-bar .fab-dropdown[open] > .fab-user {
+    box-shadow: 0 0 0 2px var(--fab-border);
+}
+
 #frnkln-admin-bar .fab-avatar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     flex: none;
-    margin-left: 2px;
+    overflow: hidden;
+    border: 1px solid var(--fab-border);
     border-radius: 999px;
     background: var(--fab-accent);
     color: var(--fab-accent-foreground);
     font-size: 11px;
     font-weight: 600;
+}
+
+#frnkln-admin-bar .fab-avatar--lg {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+}
+
+#frnkln-admin-bar .fab-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+
+#frnkln-admin-bar .fab-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--fab-surface);
+    border-radius: 999px;
+    background: oklch(0.637 0.237 25.331);
+}
+
+/* Dropdowns (native <details>): "New" and the user menu, like <x-ui.dropdown> */
+#frnkln-admin-bar .fab-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#frnkln-admin-bar .fab-dropdown > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+#frnkln-admin-bar .fab-dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+#frnkln-admin-bar .fab-dropdown[open] > .fab-button--ghost {
+    background: var(--fab-accent);
+    color: var(--fab-accent-foreground) !important;
+}
+
+#frnkln-admin-bar .fab-caret {
+    width: 12px;
+    height: 12px;
+    opacity: 0.6;
+    transition: transform 0.15s ease;
+}
+
+#frnkln-admin-bar .fab-dropdown[open] .fab-caret {
+    transform: rotate(180deg);
+}
+
+#frnkln-admin-bar .fab-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 200px;
+    padding: 4px;
+    border: 1px solid var(--fab-border);
+    border-radius: 0.75rem;
+    background: var(--fab-surface);
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.25), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+    animation: fab-menu-in 0.14s ease-out;
+}
+
+#frnkln-admin-bar .fab-dropdown--end .fab-menu {
+    left: auto;
+    right: 0;
+}
+
+#frnkln-admin-bar .fab-menu--user {
+    min-width: 240px;
+}
+
+#frnkln-admin-bar .fab-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+}
+
+#frnkln-admin-bar .fab-menu-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+#frnkln-admin-bar .fab-menu-name {
+    overflow: hidden;
+    color: var(--fab-foreground);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#frnkln-admin-bar .fab-menu-email {
+    overflow: hidden;
+    color: var(--fab-muted-foreground);
+    font-size: 12px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#frnkln-admin-bar .fab-menu-separator {
+    display: block;
+    height: 1px;
+    margin: 2px 0;
+    background: var(--fab-border);
+}
+
+#frnkln-admin-bar .fab-menu-form {
+    display: block;
+}
+
+#frnkln-admin-bar .fab-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 0.5rem;
+    color: var(--fab-foreground) !important;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+#frnkln-admin-bar .fab-menu-item .fab-icon {
+    color: var(--fab-muted-foreground);
+}
+
+#frnkln-admin-bar .fab-menu-item:hover,
+#frnkln-admin-bar .fab-menu-item:focus-visible {
+    background: var(--fab-accent);
+    outline: none;
+}
+
+#frnkln-admin-bar .fab-count {
+    margin-left: auto;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: oklch(0.637 0.237 25.331);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+@keyframes fab-menu-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
 }
 
 #frnkln-admin-bar .fab-icon {
@@ -275,7 +463,7 @@ html:has(#frnkln-admin-bar) {
 
     #frnkln-admin-bar .fab-button,
     #frnkln-admin-bar .fab-brand {
-        height: 34px;
+        height: 36px;
         padding: 0 10px;
     }
 

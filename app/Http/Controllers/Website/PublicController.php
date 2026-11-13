@@ -5,14 +5,10 @@ namespace App\Http\Controllers\Website;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Services\PublicContentService;
-use Frnkln\Themes\Options\ThemeOptions;
 use Frnkln\Themes\Routing\SlugResolverRegistry;
 use Frnkln\Themes\Theme;
 use Frnkln\Themes\View\AdminBar;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Validation\Rule;
 
 /**
  * Public site routes owned by the core (Amerce/Botble model): themes only provide views, so every theme
@@ -70,20 +66,6 @@ class PublicController extends Controller
         }
 
         return $this->theme->scope($content->views, $content->data, $content->fallback);
-    }
-
-    /**
-     * Switch the public site locale.
-     */
-    public function locale(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'locale' => ['required', 'string', Rule::in(array_keys(ThemeOptions::locales()))],
-        ]);
-
-        $request->session()->put('locale', $validated['locale']);
-
-        return redirect()->back();
     }
 
     public function robots(): Response

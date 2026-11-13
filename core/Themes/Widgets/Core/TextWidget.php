@@ -43,4 +43,9 @@ class TextWidget extends AbstractWidget
     {
         return 'theme-widgets::text';
     }
+
+    public function icon(): string
+    {
+        return 'text';
+    }
 }

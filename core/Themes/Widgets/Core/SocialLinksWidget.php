@@ -40,4 +40,9 @@ class SocialLinksWidget extends AbstractWidget
     {
         return 'theme-widgets::social-links';
     }
+
+    public function icon(): string
+    {
+        return 'share-08';
+    }
 }

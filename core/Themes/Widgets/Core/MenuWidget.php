@@ -54,6 +54,11 @@ class MenuWidget extends AbstractWidget
         return 'theme-widgets::menu';
     }
 
+    public function icon(): string
+    {
+        return 'menu-01';
+    }
+
     /**
      * @return array<int, array{value: string, label: string}>
      */

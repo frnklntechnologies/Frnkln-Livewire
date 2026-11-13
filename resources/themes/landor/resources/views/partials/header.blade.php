@@ -22,8 +22,6 @@
     $phone = trim((string) ($theme['contact_phone'] ?? ''));
     $ctaUrl = Landor::url($theme['header_cta_url'] ?? '', url('/contato'));
     $ctaText = ($theme['header_cta_text'] ?? null) ?: __('landor::theme.get_in_touch');
-    $locales = ['pt_BR' => 'PT', 'en' => 'EN'];
-    $currentLocale = app()->getLocale();
 @endphp
 
 <header @if(! $isDark) id="header-sticky" @endif @class(['tp-bg-white tp-header-transparent z-index-10' => ! $isDark])>
@@ -67,17 +65,6 @@
                     </div>
                     <div class="col-xl-3 col-lg-6 col-md-6 col-5">
                         <div class="tp-header-cta tp-flex-center tp-justify-end">
-                            @if(Route::has('locale.update'))
-                                <div class="landor-locale d-none d-lg-flex mr-25">
-                                    @foreach($locales as $locale => $label)
-                                        <form method="POST" action="{{ route('locale.update') }}">
-                                            @csrf
-                                            <input type="hidden" name="locale" value="{{ $locale }}">
-                                            <button type="submit" @class(['is-active' => $currentLocale === $locale, 'tp-text-white' => $isDark]) aria-pressed="{{ $currentLocale === $locale ? 'true' : 'false' }}">{{ $label }}</button>
-                                        </form>
-                                    @endforeach
-                                </div>
-                            @endif
                             @if($phone)
                                 <div class="tp-cta-phone tp-header-cta-phone mr-30 d-none d-xl-inline-block">
                                     <a class="tp-flex-center" href="{{ Landor::tel($phone) }}">

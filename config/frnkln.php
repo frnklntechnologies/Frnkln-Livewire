@@ -109,11 +109,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Public Site Locales
+    | Locales
     |--------------------------------------------------------------------------
     |
-    | Locales visitors can switch to (POST /locale) and that translatable theme
-    | options keep one value for. The default locale stores the base value.
+    | Languages of the dashboard switcher (POST /{admin}/locale) and of the
+    | translatable site texts (title, description, copyright in Settings → Theme).
+    | Themes have no translations. The default locale stores the base value.
     |
     */
     'locales' => [

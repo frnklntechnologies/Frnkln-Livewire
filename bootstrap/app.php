@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureApiEnabled;
 use App\Http\Middleware\EnsureSessionNotLocked;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleAppearance;
+use App\Http\Middleware\InjectAdminBar;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ServerTimingMiddleware;
 use App\Http\Middleware\SetLocale;
@@ -39,6 +40,8 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureUserIsActive::class,
             EnsureSessionNotLocked::class,
             AjaxFormResponse::class,
+            // Public-site admin bar for signed-in staff, injected in any theme's pages.
+            InjectAdminBar::class,
         ]);
 
         if (env('APP_ENV') === 'local') {

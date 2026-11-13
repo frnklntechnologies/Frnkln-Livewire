@@ -30,16 +30,6 @@ class ThemeOptions
     }
 
     /**
-     * Locales visitors can switch the public site to (POST /locale).
-     *
-     * @return array<string, string> locale => label
-     */
-    public static function locales(): array
-    {
-        return (array) config('frnkln.locales', ['pt_BR' => 'Português (Brasil)', 'en' => 'English']);
-    }
-
-    /**
      * Options of a theme (the active one by default), with the declared defaults filling the gaps.
      *
      * @return array<string, mixed>

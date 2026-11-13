@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DashboardPartialsController;
 use App\Http\Controllers\EditLockController;
 use App\Http\Controllers\KanbanController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LockScreenController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PageBuilderController;
@@ -36,6 +37,12 @@ use Illuminate\Support\Facades\Route;
 | the configured admin directory (default 'admin') and require authentication.
 |
 */
+
+// Panel language (language switcher of the dashboard and of its sign-in screens, which run under the same prefix,
+// so it cannot require authentication). Exclusive to the panel: the public site has no language switcher.
+Route::post(Helpers::adminPrefix().'/locale', [LocaleController::class, 'update'])
+    ->middleware('throttle:30,1')
+    ->name('locale.update');
 
 Route::middleware(['auth:web', 'verified'])->prefix(Helpers::adminPrefix())->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');

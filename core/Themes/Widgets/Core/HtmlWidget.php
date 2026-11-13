@@ -45,4 +45,9 @@ class HtmlWidget extends AbstractWidget
     {
         return 'theme-widgets::html';
     }
+
+    public function icon(): string
+    {
+        return 'source-code';
+    }
 }

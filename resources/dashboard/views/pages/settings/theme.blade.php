@@ -5,7 +5,6 @@
     $copyright = old('copyright', $settings['copyright'] ?? '');
     $dateFormat = old('date_format', $settings['date_format'] ?? 'F j, Y');
     $seoIndex = (bool) old('seo_index', $settings['seo_index'] ?? true);
-    $showAdminBar = (bool) old('show_admin_bar', $settings['show_admin_bar'] ?? true);
     $siteLogo = old('site_logo', $settings['site_logo'] ?? '');
     $favicon = old('favicon', $settings['favicon'] ?? '');
     $seoOgImage = old('seo_og_image', $settings['seo_og_image'] ?? '');
@@ -113,15 +112,48 @@
             </div>
         </div>
 
-        <form method="POST" action="/{{ $adminDir }}/settings/theme" @submit="isSubmitting = true" @ajax-form-done="isSubmitting = false" class="space-y-6">
+        {{-- novalidate: fields live in tabs that are hidden while another is open, and the browser silently blocks
+             the submit on an invalid hidden field. The server validates and the errors show under each field. --}}
+        <form method="POST" action="/{{ $adminDir }}/settings/theme" novalidate @submit="isSubmitting = true" @ajax-form-done="isSubmitting = false" class="space-y-6">
             @csrf
             @method('PUT')
 
             {{-- Hidden SEO Index input --}}
             <input type="hidden" name="seo_index" :value="seoIndex" />
 
+            {{-- Language of the site texts being edited (title, description, copyright). Theme options have no translations. --}}
+            <input type="hidden" name="site_locale" value="{{ $siteLocale }}">
+
             {{-- Tab 1: Theme Options --}}
             <div x-show="activeTab === 'theme-options'" class="space-y-6">
+                <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border bg-card/60 transition-colors" data-site-locale-switcher>
+                    <div class="min-w-0">
+                        <p class="text-sm font-medium">{{ __('settings.site_locale') }}</p>
+                        <p class="text-xs text-muted-foreground">{{ __('settings.site_locale_help') }}</p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-1 rounded-lg border bg-muted/40 p-1">
+                        @foreach($siteLocales as $localeCode => $localeLabel)
+                            <a
+                                href="{{ route('settings.theme', ['locale' => $localeCode]) }}"
+                                @class([
+                                    'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                                    'bg-background text-foreground shadow-xs' => $siteLocale === $localeCode,
+                                    'text-muted-foreground hover:text-foreground' => $siteLocale !== $localeCode,
+                                ])
+                                @if($siteLocale === $localeCode) aria-current="true" @endif
+                            >{{ $localeLabel }}@if($localeCode === $defaultSiteLocale) *@endif</a>
+                        @endforeach
+                    </div>
+                </div>
+
+                @if($isTranslating)
+                    <x-ui.alert variant="info">
+                        <x-hugeicons-translate class="size-4" />
+                        <x-ui.alert-title>{{ __('settings.translating_title', ['locale' => $siteLocales[$siteLocale] ?? $siteLocale]) }}</x-ui.alert-title>
+                        <x-ui.alert-description>{{ __('settings.translating_description') }}</x-ui.alert-description>
+                    </x-ui.alert>
+                @endif
+
                 <x-ui.card>
                     <x-card-head
                         icon="paint-board"
@@ -131,23 +163,25 @@
                         <div class="space-y-3">
                             <label for="site_title" class="text-sm font-medium text-foreground">
                                 {{ __('settings.site_title') }}
+                                <x-hugeicons-translate class="ml-1 inline h-3.5 w-3.5 text-muted-foreground" aria-label="{{ __('settings.translatable_field') }}" />
                             </label>
                             <x-ui.input
                                 id="site_title"
                                 name="site_title"
                                 value="{{ $siteTitle }}"
-                                placeholder="{{ __('settings.site_title_placeholder') }}" />
+                                placeholder="{{ $isTranslating ? ($siteTextDefaults['site_title'] ?? '') : __('settings.site_title_placeholder') }}" />
                         </div>
 
                         <div class="space-y-3">
                             <label for="site_description" class="text-sm font-medium text-foreground">
                                 {{ __('settings.site_description') }}
+                                <x-hugeicons-translate class="ml-1 inline h-3.5 w-3.5 text-muted-foreground" aria-label="{{ __('settings.translatable_field') }}" />
                             </label>
                             <x-ui.textarea
                                 id="site_description"
                                 name="site_description"
                                 rows="3"
-                                placeholder="{{ __('settings.site_description_placeholder') }}"
+                                placeholder="{{ $isTranslating ? ($siteTextDefaults['site_description'] ?? '') : __('settings.site_description_placeholder') }}"
                                 class="min-h-[100px]"
                             >{{ $siteDescription }}</x-ui.textarea>
                         </div>
@@ -199,28 +233,16 @@
                         <div class="space-y-3">
                             <label for="copyright" class="text-sm font-medium text-foreground">
                                 {{ __('settings.copyright') }}
+                                <x-hugeicons-translate class="ml-1 inline h-3.5 w-3.5 text-muted-foreground" aria-label="{{ __('settings.translatable_field') }}" />
                             </label>
                             <x-ui.input
                                 id="copyright"
                                 name="copyright"
                                 value="{{ $copyright }}"
-                                placeholder="{{ __('settings.copyright_placeholder') }}" />
+                                placeholder="{{ $isTranslating ? ($siteTextDefaults['copyright'] ?? '') : __('settings.copyright_placeholder') }}" />
                             <p class="text-xs text-muted-foreground">
                                 {{ __('settings.copyright_help') }}
                             </p>
-                        </div>
-
-                        {{-- Admin bar on the public site (signed-in staff only) --}}
-                        <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border bg-card/60 transition-colors" data-setting="show_admin_bar">
-                            <div class="min-w-0 space-y-1">
-                                <label for="show_admin_bar" class="text-sm font-medium text-foreground">
-                                    {{ __('settings.show_admin_bar') }}
-                                </label>
-                                <p class="text-xs text-muted-foreground">
-                                    {{ __('settings.show_admin_bar_help') }}
-                                </p>
-                            </div>
-                            <x-ui.switch id="show_admin_bar" name="show_admin_bar" :checked="$showAdminBar" />
                         </div>
 
                         {{-- Date Format (Combobox / Command) --}}

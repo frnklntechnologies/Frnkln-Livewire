@@ -21,7 +21,6 @@ if (is_file($themeRoutes)) {
 }
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
-Route::post('locale', [PublicController::class, 'locale'])->middleware('throttle:30,1')->name('locale.update');
 Route::get('robots.txt', [PublicController::class, 'robots'])->name('robots');
 
 // Public slug catch-all: pages and content resolved by plugins (blog posts…). Must stay last.

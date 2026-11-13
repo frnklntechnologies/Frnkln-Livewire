@@ -131,6 +131,29 @@ describe('widgets', function () {
         expect(ThemeWidget::query()->count())->toBe(1);
     });
 
+    test('the page lists the available widgets next to the theme areas, ready for drag and drop', function () {
+        ThemeWidget::factory()->in('landor', 'blog_sidebar')->widget('menu', ['title' => 'Links úteis'])->create();
+
+        $html = $this->actingAs($this->admin)->get(route('themes.widgets.index'))->assertOk()->getContent();
+
+        expect($html)->toContain('data-alpine-lazy="themeWidgets"')
+            ->toContain(__('themes.widgets.available_title'))
+            ->toContain(__('themes.widgets.areas_title'))
+            ->toContain('data-widget-key="text"')->toContain('data-widget-key="blog_recent_posts"')
+            ->toContain('data-widget-list="blog_sidebar"')
+            ->toContain('data-widget-empty')
+            ->toContain('Links úteis');
+    });
+
+    test('dropping a widget creates it and returns its uuid for the new order', function () {
+        $response = $this->actingAs($this->admin)
+            ->postJson(route('themes.widgets.store'), ['sidebar' => 'blog_sidebar', 'widget' => 'text'])
+            ->assertCreated()
+            ->assertJsonStructure(['message', 'uuid']);
+
+        expect(ThemeWidget::query()->where('uuid', $response->json('uuid'))->value('widget'))->toBe('text');
+    });
+
     test('widget requests are validated and authorized', function () {
         $this->actingAs($this->admin)->post(route('themes.widgets.store'), ['sidebar' => 'unknown', 'widget' => 'text'])->assertSessionHasErrors('sidebar');
         $this->actingAs($this->admin)->post(route('themes.widgets.store'), ['sidebar' => 'blog_sidebar', 'widget' => 'nope'])->assertSessionHasErrors('widget');
@@ -224,13 +247,13 @@ describe('child themes and declarations', function () {
         try {
             Setting::setValue('theme.active', 'landor');
             Setting::setValue('theme_options.landor.contact_phone', '+55 11 1111-1111');
-            Setting::setValue('theme_options.landor.header_cta_text.en', 'Talk to us');
+            Setting::setValue('theme_options.landor.header_cta_text', 'Fale com a gente');
             ThemeWidget::factory()->in('landor', 'blog_sidebar')->widget('text', ['title' => 'Copiado', 'text' => 'x'])->create();
 
             expect(app(ThemeManager::class)->activate('zz-copy'))->toBeTrue();
 
             expect(Setting::getValue('theme_options.zz-copy.contact_phone'))->toBe('+55 11 1111-1111')
-                ->and(Setting::getValue('theme_options.zz-copy.header_cta_text.en'))->toBe('Talk to us')
+                ->and(Setting::getValue('theme_options.zz-copy.header_cta_text'))->toBe('Fale com a gente')
                 ->and(ThemeWidget::query()->where('theme', 'zz-copy')->where('sidebar', 'blog_sidebar')->count())->toBe(1);
 
             // Values the target already has are never overwritten.
@@ -326,41 +349,111 @@ describe('admin bar', function () {
         $this->actingAs(User::factory()->create())->get('/sobre')->assertOk()->assertDontSee('data-frnkln-admin-bar', false);
     });
 
-    test('the bar is fixed to the top with the animated Frnkln logo and pushes the theme headers down', function () {
+    test('the bar is fixed to the top with the animated logo and the Admin Title, and pushes the theme headers down', function () {
+        Setting::setValue('general.admin_title', 'Painel Imobiliária');
         Page::create(['title' => 'Sobre', 'slug' => 'sobre', 'status' => 'published', 'content' => '<p>x</p>']);
 
         $html = $this->actingAs($this->admin)->get('/sobre')->assertOk()->getContent();
 
         expect($html)->toContain('id="frnkln-admin-bar"')
-            ->toContain('frnkln-admin-bar__logo')
+            ->toContain('fab-logo')
             ->toContain('app-logo-rail--3')
-            ->toContain('>Frnkln</span>')
-            ->toContain($this->admin->name);
+            ->toContain('<span class="fab-brand-name">Painel Imobiliária</span>')
+            ->not->toContain('<span class="fab-brand-name">Frnkln</span>')
+            ->and(substr_count($html, 'data-frnkln-admin-bar'))->toBe(1)
+            ->and(strrpos($html, 'id="frnkln-admin-bar"'))->toBeLessThan(strrpos($html, '</body>'));
 
+        expect($html)
+            ->toContain('title="'.e($this->admin->name).'"')
+            ->toContain('data-appearance="system"');
+
+        $this->actingAs($this->admin)->withUnencryptedCookie('appearance', 'dark')->get('/sobre')->assertSee('data-appearance="dark"', false);
+
+        // Dashboard (shadcn) tokens, light and dark.
         $css = file_get_contents(public_path('vendor/frnkln/css/admin-bar.css'));
         expect($css)->toContain('position: fixed;')->toContain('top: 0;')
-            ->toContain('--frnkln-admin-bar-height: 32px;')
+            ->toContain('--frnkln-admin-bar-height: 44px;')
+            ->toContain('--fab-border: oklch(0.922 0 0);')
+            ->toContain('#frnkln-admin-bar[data-appearance="dark"]')
             ->toContain('@keyframes frnkln-bar-logo-slide');
 
         expect(file_get_contents(resource_path('themes/landor/resources/css/app.css')))
             ->toContain('html:has(#frnkln-admin-bar) .header-sticky');
     });
 
-    test('the admin bar can be turned off in Settings → Theme', function () {
-        Permission::firstOrCreate(['name' => 'settings.general', 'guard_name' => 'web']);
+    test('the bar offers content shortcuts, a "New" menu and the user menu with photo, but no css link', function () {
+        $this->admin->update(['avatar' => 'https://example.com/foto.jpg']);
         Page::create(['title' => 'Sobre', 'slug' => 'sobre', 'status' => 'published', 'content' => '<p>x</p>']);
 
+        $html = $this->actingAs($this->admin)->get('/sobre')->assertOk()->getContent();
+
+        expect($html)->toContain('data-admin-bar-link="pages"')
+            ->toContain('data-admin-bar-link="posts"')
+            ->toContain('data-admin-bar-link="media"')
+            ->toContain('data-admin-bar-new="page"')->toContain(route('pages.create'))
+            ->toContain('data-admin-bar-new="post"')->toContain(route('blog.posts.create'))
+            ->toContain('<img src="https://example.com/foto.jpg"')
+            ->toContain('data-admin-bar-user="account"')->toContain(route('profile.edit'))
+            ->toContain('data-admin-bar-user="notifications"')
+            ->toContain('data-admin-bar-user="logout"')->toContain('action="'.route('logout').'"')
+            ->toContain('vendor/frnkln/js/admin-bar.js')
+            ->not->toContain('data-admin-bar-link="css"')
+            ->not->toContain(route('settings.custom-css'));
+    });
+
+    test('users without a photo get their initials', function () {
+        $this->admin->update(['name' => 'Ana Fernandes', 'avatar' => null]);
+        Page::create(['title' => 'Sobre', 'slug' => 'sobre', 'status' => 'published', 'content' => '<p>x</p>']);
+
+        $html = $this->actingAs($this->admin)->get('/sobre')->assertOk()->getContent();
+
+        expect($html)->toMatch('#<span class="fab-avatar">\s*AF\s*</span>#');
+    });
+
+    test('the bar is core: it shows on any theme, even one that prints no theme directives', function () {
+        makeFixtureTheme('zz-bare', [], [
+            'resources/views/layouts/default.blade.php' => "<!DOCTYPE html><html><head><title>Bare</title></head><body class=\"bare-theme\">@yield('content')</body></html>",
+            'resources/views/page.blade.php' => "@extends('theme::layouts.default')\n@section('content')<h1>{{ \$page['title'] }}</h1>@endsection",
+        ]);
+
+        try {
+            useTheme('zz-bare');
+            Page::create(['title' => 'Página nua', 'slug' => 'pagina-nua', 'status' => 'published', 'content' => '<p>x</p>']);
+
+            $this->actingAs($this->admin)->get('/pagina-nua')->assertOk()
+                ->assertSee('<h1>Página nua</h1>', false)
+                ->assertSee('data-frnkln-admin-bar', false)
+                ->assertSee('vendor/frnkln/css/admin-bar.css', false);
+
+            // Visitors, the dashboard and JSON requests never get it.
+            auth()->logout();
+            $this->get('/pagina-nua')->assertOk()->assertDontSee('data-frnkln-admin-bar', false);
+            $this->actingAs($this->admin)->get(route('dashboard'))->assertDontSee('data-frnkln-admin-bar', false);
+        } finally {
+            cleanupTheme('zz-bare');
+        }
+    });
+
+    test('the admin bar is turned on or off in Settings → General, not in Settings → Theme', function () {
+        Permission::firstOrCreate(['name' => 'settings.general', 'guard_name' => 'web']);
+        Page::create(['title' => 'Sobre', 'slug' => 'sobre', 'status' => 'published', 'content' => '<p>x</p>']);
+        $general = ['timezone' => 'UTC', 'default_locale' => 'pt_BR', 'enable_locale_selector' => '1', 'layout_style' => 'sidebar'];
+
         $this->actingAs($this->admin)->get(route('settings.theme'))->assertOk()
+            ->assertDontSee('data-setting="show_admin_bar"', false);
+
+        $this->actingAs($this->admin)->get(route('settings.general'))->assertOk()
             ->assertSee('data-setting="show_admin_bar"', false)
             ->assertSee(__('settings.show_admin_bar'));
 
-        $this->actingAs($this->admin)->put(route('settings.theme.update'), ['site_title' => 'Site', 'seo_index' => '1', 'show_admin_bar' => '0'])
+        $this->actingAs($this->admin)->put(route('settings.general.update'), [...$general, 'show_admin_bar' => '0'])
             ->assertSessionHasNoErrors();
 
-        expect(Setting::getValue('theme.show_admin_bar'))->toBeIn([false, '0', 0, '']);
+        expect(Setting::getValue('general.show_admin_bar'))->toBeIn([false, '0', 0, ''])
+            ->and(Setting::query()->where('key', 'theme.show_admin_bar')->exists())->toBeFalse();
         $this->actingAs($this->admin)->get('/sobre')->assertOk()->assertDontSee('data-frnkln-admin-bar', false);
 
-        $this->actingAs($this->admin)->put(route('settings.theme.update'), ['site_title' => 'Site', 'seo_index' => '1', 'show_admin_bar' => '1'])
+        $this->actingAs($this->admin)->put(route('settings.general.update'), [...$general, 'show_admin_bar' => '1'])
             ->assertSessionHasNoErrors();
         $this->actingAs($this->admin)->get('/sobre')->assertOk()->assertSee('data-frnkln-admin-bar', false);
     });

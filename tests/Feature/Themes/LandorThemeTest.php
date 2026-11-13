@@ -132,7 +132,10 @@ test('header and footer use the menus and panel settings', function () {
         ->toContain('Agende uma visita')
         ->toContain('Seu novo <br> <span>endereço</span>')
         ->toContain('© '.date('Y').' Minha Imobiliária')
-        ->toContain('https://instagram.com/imob');
+        ->toContain('https://instagram.com/imob')
+        // The theme has no translations: no language switcher in the header.
+        ->not->toContain('landor-locale')
+        ->not->toContain('name="locale"');
 });
 
 test('titles escape editor content and only turn asterisks into highlights', function () {
